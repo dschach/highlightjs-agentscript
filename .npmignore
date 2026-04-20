@@ -1,0 +1,8 @@
+*
+demo/** #unnecessary, but included to be sure
+
+!dist/**/*
+!package.json
+!src/**/*
+!test/**/*
+!assets/*

@@ -1,0 +1,28 @@
+topic contextual_search:
+   description: "Search with context-specific descriptions"
+
+   actions:
+      perform_search:
+         description: "Search the knowledge base"
+         inputs:
+            query: string
+               description: "Search query text adapted to the current search context"
+            filters: string
+               description: "Context-specific filter criteria object"
+         outputs:
+            results: list[object]
+               description: "List of context-relevant search result objects"
+               complex_data_type_name: "lightning__textType"
+         target: "flow://PerformSearch"
+
+   reasoning:
+      instructions:->
+         | Context-Aware Search Interface
+
+           Search descriptions adapt based on what you're looking for.
+
+      actions:
+         # When searching for accounts
+         contextual_search: @actions.perform_search
+            with query=...
+            with filters=...

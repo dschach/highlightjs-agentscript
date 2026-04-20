@@ -1,0 +1,44 @@
+{
+	"name": "highlightjs-agentscript",
+	"version": "0.0.0",
+	"description": "Agentscript Language of Salesforce highlighting plugin for highlight.js",
+	"main": "src/languages/agentscript.js",
+	"scripts": {
+		"test": "mocha --reporter spec",
+		"mocha": "mocha test/markup",
+		"prettier:verify": "prettier --list-different \"{test,src,demo,scripts}/**/*\"",
+		"prettier": "prettier --write \"{test,src,demo,scripts}/**/*\""
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/highlightjs/highlightjs-agentscript.git"
+	},
+	"keywords": [
+		"Agentscript",
+		"Salesforce",
+		"hljs",
+		"highlightjs",
+		"highlight.js"
+	],
+	"files": [
+		"assets",
+		"dist",
+		"src",
+		"CHANGELOG.md"
+	],
+	"author": "David Schach (https://github.com/dschach)",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/highlightjs/highlightjs-agentscript/issues"
+	},
+	"homepage": "https://github.com/highlightjs/highlightjs-agentscript#readme",
+	"dependencies": {
+		"@highlightjs/cdn-assets": "^11.11.1"
+	},
+	"devDependencies": {
+		"minimist": "^1.2.8",
+		"mocha": "^11.7.5",
+		"prettier": "3.8.1",
+		"should": "^13.2.3"
+	}
+}
