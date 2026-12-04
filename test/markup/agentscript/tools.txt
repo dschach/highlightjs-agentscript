@@ -1,0 +1,31 @@
+start_agent agent_router:
+    model_config:
+        model: "model://sfdc_ai__DefaultEinsteinHyperClassifier"
+    reasoning:
+        instructions: ->
+            | Select the best tool to call based on the user's intent.
+        actions:
+            go_to_order: @utils.transition to @subagent.Order_Management
+                description: "Handles order lookup."
+                available when @variables.verified == True and @variables.is_business_hours == True
+            consult_specialist: @subagent.specialist
+            go_to_crm: @utils.transition to @connected_subagent.CRM_Agent
+            capture_info: @utils.setVariables
+                with first_name = ...
+            escalate_to_human: @utils.escalate
+                available when @variables.in_business_hours
+            end_conversation: @utils.end_session
+            get_menu: @actions.Get_Menu
+                with location=...
+
+                when @connection.messaging
+                    render: @response_formats.messaging_rich_link
+
+                when @connection.customer_web_client
+                    render: @connection.customer_web_client.response_formats.es_type_message
+                        show_and_return: True
+            chained: @actions.GetOrder
+                with orderNumber = ...
+                set @variables.orderDetails = @outputs.orderDetails
+                run @actions.ScheduleOrder
+                    with orderDetails = @variables.orderDetails

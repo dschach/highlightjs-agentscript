@@ -1,0 +1,27 @@
+subagent Prompts:
+    description: |
+        A multiline string. It's not code: if, run, @variables, and # stay text.
+        It ends at the next line that is not indented deeper.
+    label: "Prompts"
+    reasoning:
+        instructions: ->
+            | You are assessing the customer's timing.
+              Follow these rules to decide what to ask:
+
+              Ask: "Is {! @variables.Lead_Record.Timing } still correct?"
+
+            if @variables.is_late == True:
+                | Apologize for the delay on order #{!@variables.order_id}.
+                | Question {!@variables.index + 1} of {!len(@variables.questions)}.
+            | Always use {!@actions.lookup_order} to find orders.
+        actions:
+            lookup_order: @actions.lookup_order
+
+subagent Pipes:
+    description: | Text on the same line as the pipe.
+    reasoning:
+        instructions:|
+            Welcome to our service!
+            I'll help you with whatever you need.
+    after_reasoning:
+        set @variables.done = True

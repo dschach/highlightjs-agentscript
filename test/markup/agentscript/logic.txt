@@ -1,0 +1,20 @@
+reasoning:
+    instructions: ->
+        # Logic instructions
+        set @variables.num_turns = @variables.num_turns + 1
+        if @variables.tracking_number is not None and @variables.tracking_number != "":
+            run @actions.Get_Tracking_Updates
+                with tracking_number=@variables.tracking_number
+                with carrier = ...
+                set @variables.status = @outputs.status
+        else if not @variables.verified or (@variables.count >= 10 and @variables.total <= 5):
+            transition to @subagent.Identity
+        else:
+            set @variables.SkiSeason = concat(@variables.FirstMonth, @variables.LastMonth, sep="-")
+            set @variables.count = len(@system_variables.uploaded_files[0:5]) - 1
+            set @variables.name = json_path(@variables.all_accounts, "$[2].data.Name")
+            set @variables.fourth = @variables.all_accounts[3].data.Name
+
+    after_reasoning:->
+        if @variables.case_type == "urgent":
+            transition to @subagent.case_creation

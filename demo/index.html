@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Agent Script for Highlight.js: demo</title>
+		<link
+			id="theme"
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
+		<style>
+			:root {
+				color-scheme: light dark;
+				font-family: system-ui, sans-serif;
+			}
+			body {
+				margin: 0 auto;
+				max-width: 64rem;
+				padding: 1.5rem;
+			}
+			header {
+				align-items: baseline;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				justify-content: space-between;
+			}
+			h1 {
+				font-size: 1.5rem;
+				margin: 0;
+			}
+			h2 {
+				font-size: 1.125rem;
+				margin: 2rem 0 0.5rem;
+			}
+			label {
+				font-size: 0.875rem;
+			}
+			pre {
+				margin: 0;
+			}
+			pre code.hljs,
+			textarea {
+				border: 1px solid #8884;
+				border-radius: 6px;
+				box-sizing: border-box;
+				font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+				font-size: 0.8125rem;
+				line-height: 1.5;
+				padding: 1rem;
+				tab-size: 4;
+			}
+			textarea {
+				height: 12rem;
+				margin-bottom: 0.5rem;
+				resize: vertical;
+				width: 100%;
+			}
+			#status {
+				font-size: 0.875rem;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Agent Script for Highlight.js</h1>
+			<label>
+				Theme
+				<select id="theme-picker">
+					<option value="github">GitHub</option>
+					<option value="github-dark">GitHub Dark</option>
+					<option value="vs">Visual Studio</option>
+					<option value="atom-one-dark">Atom One Dark</option>
+					<option value="monokai-sublime">Monokai Sublime</option>
+					<option value="stackoverflow-light">Stack Overflow Light</option>
+				</select>
+			</label>
+		</header>
+
+		<p id="status">Loading...</p>
+
+		<h2>Sample agent</h2>
+		<pre><code class="language-agentscript"># An order support agent
+system:
+    instructions: "You are a friendly agent that helps customers with their orders."
+    messages:
+        welcome: "Hi {!@variables.first_name}! How can I help with your order?"
+        error: "Sorry, something went wrong."
+
+config:
+    developer_name: "Order_Support"
+    agent_label: "Order Support"
+    runtime:
+        streaming: True
+
+access:
+    default_agent_user: "agent@example.com"
+
+language:
+    default_locale: "en_US"
+
+variables:
+    first_name: mutable string = ""
+        description: "The customer's first name."
+    order_id: mutable string
+        description: "The order number that the customer gives."
+    verified: mutable boolean = False
+    attempts: mutable number = 0
+    order_lines: mutable list[object] = None
+    session_id: linked string
+        source: @MessagingSession.Id
+
+connection messaging:
+    escalation_message: "One moment while I connect you to a representative."
+    outbound_route_type: "OmniChannelFlow"
+    outbound_route_name: "agent_support_flow"
+
+start_agent agent_router:
+    description: "Welcome the user and route the request."
+    reasoning:
+        instructions: ->
+            | Select the best tool to call based on the user's intent.
+        actions:
+            go_to_identity: @utils.transition to @subagent.Identity
+                description: "Verifies the user's identity."
+                available when @variables.verified == False
+            go_to_orders: @utils.transition to @subagent.Order_Status
+                description: "Answers questions about orders."
+                available when @variables.verified == True
+            escalate: @utils.escalate
+                description: "Connects the user to a human representative."
+
+subagent Order_Status:
+    description: |
+        Looks up an order and tells the customer its status.
+    reasoning:
+        instructions: ->
+            set @variables.attempts = @variables.attempts + 1
+            if @variables.order_id is None or @variables.order_id == "":
+                | Ask the customer for their order number.
+            else:
+                run @actions.get_order
+                    with order_id=@variables.order_id
+                    set @variables.order_lines = @outputs.lines
+                | Tell the customer that order {!@variables.order_id} has
+                  {!len(@variables.order_lines)} items.
+                  If they want to return an item, use {!@actions.start_return}.
+        actions:
+            capture_order: @utils.setVariables
+                with order_id = ...
+            start_return: @actions.create_return
+                with order_id=@variables.order_id
+
+                when @connection.messaging
+                    render: @response_formats.messaging_rich_link
+                        show_and_return: True
+    after_reasoning:
+        if @variables.attempts > 3 and not @variables.verified:
+            transition to @subagent.Identity
+    actions:
+        get_order:
+            description: "Gets an order and its lines."
+            inputs:
+                order_id: string
+                    is_required: True
+            outputs:
+                lines: list[object]
+                    is_displayable: True
+            target: "flow://Get_Order"
+        create_return:
+            description: "Starts a return."
+            inputs:
+                order_id: string
+            outputs:
+                case_number: string
+            target: "apex://ReturnService"</code></pre>
+
+		<h2>Try your own Agent Script</h2>
+		<textarea
+			id="editor"
+			spellcheck="false"
+			aria-label="Agent Script to highlight">
+subagent Greeting:
+    description: "Greets the customer."
+    reasoning:
+        instructions: ->
+            if @variables.first_name != "":
+                | Greet {!@variables.first_name} by name.
+            else:
+                | Greet the customer and ask for their name.</textarea>
+		<pre><code id="preview" class="hljs language-agentscript"></code></pre>
+
+		<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+		<script src="../dist/agentscript.min.js"></script>
+		<script>
+			const status = document.getElementById('status');
+			const editor = document.getElementById('editor');
+			const preview = document.getElementById('preview');
+			const themePicker = document.getElementById('theme-picker');
+
+			hljs.highlightAll();
+
+			const language = hljs.getLanguage('agentscript');
+			status.textContent = language
+				? `Highlight.js ${hljs.versionString} with the ${language.name} grammar from dist/agentscript.min.js.`
+				: 'The Agent Script grammar did not load. Run "npm run build" to create dist/agentscript.min.js.';
+
+			function renderPreview() {
+				preview.innerHTML = hljs.highlight(editor.value, {
+					language: 'agentscript'
+				}).value;
+			}
+			editor.addEventListener('input', renderPreview);
+			renderPreview();
+
+			themePicker.addEventListener('change', () => {
+				document.getElementById('theme').href =
+					`https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/${themePicker.value}.min.css`;
+			});
+		</script>
+	</body>
+</html>

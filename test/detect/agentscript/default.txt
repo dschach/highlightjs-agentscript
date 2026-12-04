@@ -1,0 +1,47 @@
+system:
+    instructions: "You are a friendly agent that helps customers track their orders."
+    messages:
+        welcome: "Hello! How can I help with your order today?"
+        error: "Sorry, something went wrong."
+
+config:
+    developer_name: "Order_Helper"
+    agent_label: "Order Helper"
+
+variables:
+    order_id: mutable string = ""
+        description: "The customer's order number."
+    is_verified: mutable boolean = False
+
+start_agent agent_router:
+    description: "Welcome the user and route the request."
+    reasoning:
+        instructions: ->
+            | Select the best tool based on the user's intent.
+        actions:
+            go_to_orders: @utils.transition to @subagent.Order_Status
+                description: "Answers questions about order status."
+                available when @variables.is_verified == True
+
+subagent Order_Status:
+    description: "Looks up the status of an order."
+    reasoning:
+        instructions: ->
+            if @variables.order_id is None or @variables.order_id == "":
+                | Ask the customer for their order number.
+            else:
+                run @actions.get_order_status
+                    with order_id=@variables.order_id
+                    set @variables.order_status=@outputs.status
+                | Tell the customer that order {!@variables.order_id} is {!@variables.order_status}.
+        actions:
+            capture_order: @utils.setVariables
+                with order_id = ...
+    actions:
+        get_order_status:
+            description: "Gets the status of an order."
+            inputs:
+                order_id: string
+            outputs:
+                status: string
+            target: "flow://Get_Order_Status"

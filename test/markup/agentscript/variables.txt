@@ -1,0 +1,30 @@
+variables:
+    order_id: mutable string = ""
+        description: "The order ID."
+        label: "Order ID"
+        visibility: "External"
+    is_member: mutable boolean = False
+    price: mutable number = 99.99
+    start_date: mutable date
+    order_line: mutable object = {"SKU": "abc123", "count": 42}
+    scores: list[number] = [95, 87.5, 92]
+    accounts: mutable list[object] = None
+    session_id: linked string
+        source: @MessagingSession.Id
+    contact_id: linked string
+        source: @MessagingEndUser.ContactId
+
+actions:
+    lookup_order:
+        description: "Get an order."
+        inputs:
+            id: string
+                is_required: True
+                complex_data_type_name: "lightning__recordInfoType"
+            created: datetime
+            total: currency
+        outputs:
+            type: integer
+                filter_from_agent: True
+            lines: list[object]
+        target: "flow://Get_Order"

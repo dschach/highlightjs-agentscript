@@ -1,0 +1,66 @@
+# Top-level blocks
+system:
+    instructions: "You are a helpful agent."
+    messages:
+        welcome: "Hi {!@variables.first_name}! How can I help?"
+        error: "Sorry, something went wrong."
+
+config:
+    developer_name: "Demo_Agent"
+    agent_type: "AgentforceServiceAgent"
+    enable_enhanced_event_logs: False
+    runtime:
+        streaming: True
+
+access:
+    default_agent_user: "agent@example.com"
+
+context:
+    memory:
+        enabled: True
+
+language:
+    default_locale: "en_US"
+
+model_config:
+    model: "model://sfdc_ai__DefaultGPT41"
+    params:
+        temperature: 0.7
+        max_tokens: 2000
+
+processors:
+    model_config:
+        model: "model://sfdc_ai__DefaultGPT4OmniMini"
+
+connection messaging:
+    outbound_route_type: "OmniChannelFlow"
+    adaptive_response_allowed: True
+
+modality voice:
+    language: # voice languages
+        default_locale: "en_US"
+    inbound:
+        keywords:
+            - "Agentforce"
+    outbound:
+        persona_id: "a029af9d692c" # April (en_US)
+        pronunciations:
+            - grapheme: "Agentforce"
+              phoneme: "EY1 JH AH0 N T F AO1 R S"
+              type: "CMU"
+
+connected_subagent CRM_Agent:
+    target: "agentforce://CRM_Agent"
+    inputs:
+        currentRecordId: string = @variables.currentRecordId
+
+start_agent agent_router:
+    description: "Route the user."
+
+subagent Order_Management:
+    description: "Handle orders. Use #1 and @home in strings."
+    system:
+        instructions: "Override the system instructions."
+
+topic Legacy_Topic:
+    description: "Deprecated block name."

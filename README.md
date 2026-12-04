@@ -1,0 +1,133 @@
+# Agent Script for Highlight.js
+
+A [Highlight.js](https://highlightjs.org/) language definition for [Agent Script](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html), the Salesforce language for building Agentforce agents (`.agent` files).
+
+The grammar follows the Agent Script documentation from Salesforce. It highlights:
+
+- Top-level blocks (`system`, `config`, `variables`, `language`, and others) and named blocks (`start_agent`, `subagent`, `topic`, `connected_subagent`, `connection`, and `modality`).
+- Property keys, strings, numbers, `True`, `False`, `None`, and `#` comments.
+- Variable declarations with `mutable`, `linked`, and types such as `string`, `number`, and `list[object]`.
+- Logic instructions after `->`: `if`, `else if`, `else`, `run`, `with`, `set`, `transition to`, `available when`, `when`, and the comparison, logical, and arithmetic operators.
+- Resource references such as `@variables.order_id`, `@actions.get_order`, `@utils.transition`, and `@system_variables.user_input`.
+- Prompt instructions and multiline strings that start with `|`, with `{!...}` expressions inside them.
+- The slot-fill token `...` and the built-in functions `len`, `max`, `min`, `to_json`, `json_path`, and `concat`.
+
+The language name is `agentscript`. The alias `agent` matches the file extension.
+
+## Requirements
+
+- Highlight.js 11.3.0 or later. The markup tests pass on every minor release from 11.3.1 to 11.12.0. Earlier releases do not have the `hljs.regex` helpers that the grammar uses.
+- A JavaScript engine with regular expression lookbehind. The grammar uses lookbehind to find keys, types, and prompt markers at the start of a line. Safari supports lookbehind from version 16.4.
+
+This package is not published to npm yet. Until it is, install it from a local folder or a Git URL. The examples below use the package name from `package.json`.
+
+## Usage
+
+### In a web page
+
+Load this grammar after Highlight.js. The file in `dist` registers itself when it loads.
+
+```html
+<link
+	rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+<script src="/path/to/agentscript.min.js"></script>
+<script>
+	hljs.highlightAll();
+</script>
+```
+
+Mark each code block with the language:
+
+```html
+<pre><code class="language-agentscript">start_agent agent_router:
+    description: "Route the user."
+</code></pre>
+```
+
+### With an ES module
+
+```js
+import hljs from 'highlight.js/lib/core';
+import agentscript from 'highlightjs-agentscript';
+
+hljs.registerLanguage('agentscript', agentscript);
+const html = hljs.highlight('set @variables.count = 1', {
+	language: 'agentscript'
+}).value;
+```
+
+The prebuilt module `dist/agentscript.es.min.js` has the same default export.
+
+### With CommonJS
+
+```js
+const hljs = require('highlight.js/lib/core');
+const agentscript = require('highlightjs-agentscript');
+
+hljs.registerLanguage('agentscript', agentscript);
+```
+
+## Highlight scopes
+
+The grammar uses only standard Highlight.js scopes, so Highlight.js themes style it without changes. The demo page lets you compare six themes.
+
+| Agent Script                                                            | Scope               |
+| ----------------------------------------------------------------------- | ------------------- |
+| Block keywords, logic keywords, `mutable`, and `linked`                 | `keyword`           |
+| Block names, such as `Order_Management` in `subagent Order_Management:` | `title`             |
+| Property keys                                                           | `attr`              |
+| Types                                                                   | `type`              |
+| `@variables`, `@actions`, and other resource namespaces                 | `variable.language` |
+| `.order_id` and other names after a dot                                 | `property`          |
+| Input names after `with`                                                | `params`            |
+| Strings, prompt instructions, and multiline strings                     | `string`            |
+| `{!...}` expressions                                                    | `subst`             |
+| `->`, `\|`, and the other operators                                     | `operator`          |
+| `True`, `False`, and `None`                                             | `literal`           |
+| `...`                                                                   | `symbol`            |
+| `len`, `max`, `min`, `to_json`, `json_path`, and `concat`               | `built_in`          |
+| `-` at the start of a list item                                         | `bullet`            |
+
+## Development
+
+Development needs Node.js 20.19 or later in the 20 line, or 22.12 or later, because Mocha 12 needs those versions.
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
+
+`npm test` builds the files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each built file. They also check that Highlight.js detects the samples in `test/detect/agentscript` as Agent Script.
+
+To see the grammar in a browser, build it, serve the repository folder, and open `demo/index.html`:
+
+```bash
+npm run build
+```
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080/demo/>.
+
+### Files
+
+| Path                           | Contents                                                   |
+| ------------------------------ | ---------------------------------------------------------- |
+| `src/languages/agentscript.js` | The language definition (ES module)                        |
+| `dist/agentscript.min.js`      | Browser build that registers itself with the global `hljs` |
+| `dist/agentscript.es.min.js`   | ES module build                                            |
+| `dist/agentscript.cjs`         | CommonJS build                                             |
+| `test/markup/agentscript`      | Markup tests                                               |
+| `test/detect/agentscript`      | Language detection tests                                   |
+| `demo/index.html`              | Demo page                                                  |
+
+## License
+
+[MIT](LICENSE)

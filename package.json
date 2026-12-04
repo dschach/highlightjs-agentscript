@@ -1,0 +1,46 @@
+{
+	"name": "highlightjs-agentscript",
+	"version": "0.1.0",
+	"description": "Salesforce Agent Script (Agentforce .agent files) language definition for Highlight.js",
+	"type": "module",
+	"main": "./dist/agentscript.cjs",
+	"module": "./src/languages/agentscript.js",
+	"exports": {
+		".": {
+			"import": "./src/languages/agentscript.js",
+			"require": "./dist/agentscript.cjs"
+		},
+		"./dist/*": "./dist/*",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"src"
+	],
+	"scripts": {
+		"build": "node scripts/build.js",
+		"test": "npm run build && mocha",
+		"prettier": "prettier --write .",
+		"prettier:verify": "prettier --check ."
+	},
+	"keywords": [
+		"agentscript",
+		"agent-script",
+		"agentforce",
+		"salesforce",
+		"hljs",
+		"highlightjs",
+		"highlight.js"
+	],
+	"author": "David Schach (https://github.com/dschach)",
+	"license": "MIT",
+	"peerDependencies": {
+		"highlight.js": "^11.3.0"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2",
+		"highlight.js": "^11.12.0",
+		"mocha": "^12.0.3",
+		"prettier": "^3.10.2"
+	}
+}
