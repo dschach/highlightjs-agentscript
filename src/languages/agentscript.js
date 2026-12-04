@@ -123,10 +123,21 @@ export default function agentscript(hljs) {
 		scope: { 1: 'keyword', 3: 'attr' }
 	};
 
-	// The `:` after a key or a block name, and in `[0:5]`
-	const COLON = {
+	// `<value1>` and `<separator>`: a placeholder in a syntax sample, as in
+	// `concat(<value1>, <value2>, ..., sep="<separator>")`. It is 1 match, so
+	// `<` and `>` are not operators. Each of the 3 parts has its own scope.
+	const PLACEHOLDER = {
+		match: [/</, IDENT_RE, />/],
+		scope: { 1: 'variable', 2: 'variable', 3: 'variable' },
+		relevance: 0
+	};
+
+	// The `:` after a key or a block name, and the `[`, `:`, and `]` of an
+	// index or a slice, as in `[3]` and `[0:5]`. For now the rule only consumes
+	// them, with no scope.
+	const PUNCTUATION = {
 		//scope: 'punctuation',
-		match: /:/,
+		match: /[:[\]]/,
 		relevance: 0
 	};
 
@@ -137,7 +148,7 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
-	const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, COLON];
+	const EXPRESSION = [PLACEHOLDER, SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, PUNCTUATION];
 
 	// `{!@variables.name}` in prompt text and in strings
 	const INTERPOLATION = {

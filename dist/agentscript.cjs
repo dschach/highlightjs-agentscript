@@ -91,9 +91,14 @@ function agentscript(hljs) {
     match: [/\bwith/, /[ \t]+/, IDENT_RE],
     scope: { 1: "keyword", 3: "attr" }
   };
-  const COLON = {
+  const PLACEHOLDER = {
+    match: [/</, IDENT_RE, />/],
+    scope: { 1: "variable", 2: "variable", 3: "variable" },
+    relevance: 0
+  };
+  const PUNCTUATION = {
     //scope: 'punctuation',
-    match: /:/,
+    match: /[:[\]]/,
     relevance: 0
   };
   const NAMED_ARGUMENT = {
@@ -101,7 +106,7 @@ function agentscript(hljs) {
     match: regex.concat(/(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
     relevance: 0
   };
-  const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, COLON];
+  const EXPRESSION = [PLACEHOLDER, SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, PUNCTUATION];
   const INTERPOLATION = {
     scope: "subst",
     begin: /\{!/,
