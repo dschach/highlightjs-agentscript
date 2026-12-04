@@ -1,4 +1,20 @@
+![](./assets/salesforce_platform.png)
+
 # Agent Script for Highlight.js
+
+[![NPM](https://nodei.co/npm/highlightjs-agentscript.png)](https://www.npmjs.com/package/highlightjs-agentscript)
+
+![Salesforce Version](https://img.shields.io/badge/Summer_'25-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20Release)
+![Salesforce API](https://img.shields.io/badge/63.0-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20API)
+[![npm version](https://img.shields.io/npm/v/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
+[![npm downloads](https://img.shields.io/npm/dt/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
+![install size](https://badgen.net/packagephobia/install/highlightjs-agentscript)
+[![License](https://img.shields.io/github/license/highlightjs/highlightjs-agentscript)](https://github.com/highlightjs/highlightjs-agentscript/blob/main/LICENSE.md)
+[![CDN download](https://badgen.net/badge/jsDelivr/download/blue?icon=jsdelivr)](https://cdn.jsdelivr.net/npm/highlightjs-agentscript/dist/agentscript.min.js)
+
+<!-- [![jsDelivr CDN downloads](https://badgen.net/jsdelivr/hits/gh/highlightjs/highlightjs-agentscript?label=jsDelivr+CDN&color=purple)](https://www.jsdelivr.com/package/gh/highlightjs/highlightjs-agentscript) -->
+
+[![open issues](https://badgen.net/github/open-issues/highlightjs/highlightjs-agentscript?label=issues)](https://github.com/highlightjs/highlightjs-agentscript/issues)
 
 A [Highlight.js](https://highlightjs.org/) language definition for [Agent Script](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html), the Salesforce language for building Agentforce agents (`.agent` files).
 
@@ -13,6 +29,12 @@ The grammar follows the Agent Script documentation from Salesforce. It highlight
 - The slot-fill token `...` and the built-in functions `len`, `max`, `min`, `to_json`, `json_path`, and `concat`.
 
 The language name is `agentscript`. The alias `agent` matches the file extension.
+
+## Demo
+
+The screenshot was captured from a webpage using `agentscript.min.js` from the `dist` folder and the main `highlight.min.js` library.
+(Code is from [Agent Script Recipes](https://developer.salesforce.com/sample-apps/agent-script-recipes))
+![Demo](assets/AgentscriptHighlighting.png)
 
 ## Requirements
 
@@ -149,4 +171,4 @@ The page loads the grammar from `src/languages/agentscript.js` by default, so yo
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)
