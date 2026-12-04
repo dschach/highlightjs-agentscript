@@ -2,7 +2,7 @@
 <span class="hljs-keyword">system</span>:
     <span class="hljs-attr">instructions</span>: <span class="hljs-string">&quot;You are a helpful agent.&quot;</span>
     <span class="hljs-attr">messages</span>:
-        <span class="hljs-attr">welcome</span>: <span class="hljs-string">&quot;Hi <span class="hljs-subst">{!<span class="hljs-variable language_">@variables</span><span class="hljs-variable">.first_name</span>}</span>! How can I help?&quot;</span>
+        <span class="hljs-attr">welcome</span>: <span class="hljs-string">&quot;Hi <span class="hljs-subst">{!<span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.first_name</span>}</span>! How can I help?&quot;</span>
         <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;Sorry, something went wrong.&quot;</span>
 
 <span class="hljs-keyword">config</span>:
@@ -52,7 +52,7 @@
 <span class="hljs-keyword">connected_subagent</span> <span class="hljs-title">CRM_Agent</span>:
     <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;agentforce://CRM_Agent&quot;</span>
     <span class="hljs-attr">inputs</span>:
-        <span class="hljs-attr">currentRecordId</span>: <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@variables</span><span class="hljs-variable">.currentRecordId</span>
+        <span class="hljs-attr">currentRecordId</span>: <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.currentRecordId</span>
 
 <span class="hljs-keyword">start_agent</span> <span class="hljs-title">agent_router</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Route the user.&quot;</span>

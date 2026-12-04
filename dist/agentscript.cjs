@@ -46,7 +46,8 @@ function agentscript(hljs) {
     relevance: 0
   };
   const RESOURCE_NAMESPACE = {
-    scope: "variable.language",
+    //scope: 'variable.language',
+    scope: "variable.constant",
     match: regex.concat(/@/, IDENT_RE),
     relevance: 2
   };

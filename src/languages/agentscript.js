@@ -50,7 +50,8 @@ export default function agentscript(hljs) {
 
 	// `@variables.order_id`, `@actions.get_order`, `@MessagingSession.Id`
 	const RESOURCE_NAMESPACE = {
-		scope: 'variable.language',
+		//scope: 'variable.language',
+		scope: 'variable.constant',
 		match: regex.concat(/@/, IDENT_RE),
 		relevance: 2
 	};

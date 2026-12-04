@@ -8,14 +8,14 @@
             <span class="hljs-string"><span class="hljs-punctuation">|</span> You are assessing the customer&#x27;s timing.
               Follow these rules to decide what to ask:
 
-              Ask: &quot;Is <span class="hljs-subst">{! <span class="hljs-variable language_">@variables</span><span class="hljs-variable">.Lead_Record</span><span class="hljs-variable">.Timing</span> }</span> still correct?&quot;
+              Ask: &quot;Is <span class="hljs-subst">{! <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.Lead_Record</span><span class="hljs-variable">.Timing</span> }</span> still correct?&quot;
 </span>
-            <span class="hljs-keyword">if</span> <span class="hljs-variable language_">@variables</span><span class="hljs-variable">.is_late</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>:
-                <span class="hljs-string"><span class="hljs-punctuation">|</span> Apologize for the delay on order #<span class="hljs-subst">{!<span class="hljs-variable language_">@variables</span><span class="hljs-variable">.order_id</span>}</span>.</span>
-                <span class="hljs-string"><span class="hljs-punctuation">|</span> Question <span class="hljs-subst">{!<span class="hljs-variable language_">@variables</span><span class="hljs-variable">.index</span> <span class="hljs-operator">+</span> <span class="hljs-number">1</span>}</span> of <span class="hljs-subst">{!<span class="hljs-title function_ invoke__">len</span><span class="hljs-punctuation">(</span><span class="hljs-variable language_">@variables</span><span class="hljs-variable">.questions</span><span class="hljs-punctuation">)</span>}</span>.</span>
-            <span class="hljs-string"><span class="hljs-punctuation">|</span> Always use <span class="hljs-subst">{!<span class="hljs-variable language_">@actions</span><span class="hljs-variable">.lookup_order</span>}</span> to find orders.</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.is_late</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>:
+                <span class="hljs-string"><span class="hljs-punctuation">|</span> Apologize for the delay on order #<span class="hljs-subst">{!<span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.order_id</span>}</span>.</span>
+                <span class="hljs-string"><span class="hljs-punctuation">|</span> Question <span class="hljs-subst">{!<span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.index</span> <span class="hljs-operator">+</span> <span class="hljs-number">1</span>}</span> of <span class="hljs-subst">{!<span class="hljs-title function_ invoke__">len</span><span class="hljs-punctuation">(</span><span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.questions</span><span class="hljs-punctuation">)</span>}</span>.</span>
+            <span class="hljs-string"><span class="hljs-punctuation">|</span> Always use <span class="hljs-subst">{!<span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.lookup_order</span>}</span> to find orders.</span>
         <span class="hljs-attr">actions</span>:
-            <span class="hljs-attr">lookup_order</span>: <span class="hljs-variable language_">@actions</span><span class="hljs-variable">.lookup_order</span>
+            <span class="hljs-attr">lookup_order</span>: <span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.lookup_order</span>
 
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Pipes</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string"><span class="hljs-punctuation">|</span> Text on the same line as the pipe.</span>
@@ -24,15 +24,15 @@
             Welcome to our service!
             I&#x27;ll help you with whatever you need.</span>
     <span class="hljs-attr">after_reasoning</span>:
-        <span class="hljs-keyword">set</span> <span class="hljs-variable language_">@variables</span><span class="hljs-variable">.done</span> <span class="hljs-operator">=</span> <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">set</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.done</span> <span class="hljs-operator">=</span> <span class="hljs-literal">True</span>
 
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Identity</span>:
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> Greet the user and tell them that you sent a verification code.
               <span class="hljs-comment"># This prompt has 2 tools that the LLM can choose to run.</span>
-              Ask the user for the code and verify it using <span class="hljs-subst">{!<span class="hljs-variable language_">@actions</span><span class="hljs-variable">.validate_verification_code</span>}</span>.
+              Ask the user for the code and verify it using <span class="hljs-subst">{!<span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.validate_verification_code</span>}</span>.
 </span>
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Capture</span>:
     <span class="hljs-attr">reasoning</span>:
-        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span> <span class="hljs-string">Ask for their full name. Then, use <span class="hljs-subst">{!<span class="hljs-variable language_">@actions</span><span class="hljs-variable">.capture_user_info</span>}</span> to set the value.</span>
+        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span> <span class="hljs-string">Ask for their full name. Then, use <span class="hljs-subst">{!<span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.capture_user_info</span>}</span> to set the value.</span>
