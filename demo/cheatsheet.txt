@@ -1,0 +1,22 @@
+#!/bin/sh
+
+## build for webpage
+npm run build-cdn agentscript
+
+## Set up developer.html
+# build just common set
+node ./tools/build.js -t browser :common
+
+# build common set + 3rd party `agentscript` from extra
+node ./tools/build.js -t browser :common agentscript
+
+# build everything (including all in extra)
+node ./tools/build.js -t browser 
+
+# run all builds
+node tools/build.js -t node agentscript
+node tools/build.js -t cdn :common agentscript
+node tools/build.js -t browser :common agentscript
+
+# run tests
+npm run build_and_test

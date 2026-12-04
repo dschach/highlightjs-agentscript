@@ -48,3 +48,37 @@ jobs:
       # repository. They must match the source.
       - name: "Check that dist/ matches the source"
         run: git diff --exit-code -- dist/
+
+  # The minified files in dist/ come from the Highlight.js CDN build, as in the
+  # highlightjs/highlightjs-grammar-template repository. This job puts this
+  # repository in the extra/ folder of a Highlight.js checkout, runs that build,
+  # and fails if the committed files differ from what it makes.
+  extra-build:
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: "Check out Highlight.js"
+        uses: actions/checkout@v7
+        with:
+          repository: highlightjs/highlight.js
+
+      - name: "Check out this repository into extra/"
+        uses: actions/checkout@v7
+        with:
+          path: extra/highlightjs-agentscript
+
+      - name: "Set up Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: extra/highlightjs-agentscript/.node-version
+          cache: npm
+
+      - name: "Install the Highlight.js dependencies"
+        run: npm ci
+
+      - name: "Run the Highlight.js CDN build"
+        run: node tools/build.js -t cdn
+
+      - name: "Check that the minified files match the CDN build"
+        run: git -C extra/highlightjs-agentscript diff --exit-code -- dist/agentscript.min.js dist/agentscript.es.min.js

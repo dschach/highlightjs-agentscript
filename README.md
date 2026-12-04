@@ -1,4 +1,20 @@
+![](./assets/salesforce_platform.png)
+
 # Agent Script for Highlight.js
+
+[![NPM](https://nodei.co/npm/highlightjs-agentscript.png)](https://www.npmjs.com/package/highlightjs-agentscript)
+
+![Salesforce Version](https://img.shields.io/badge/Summer_'25-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20Release)
+![Salesforce API](https://img.shields.io/badge/63.0-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20API)
+[![npm version](https://img.shields.io/npm/v/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
+[![npm downloads](https://img.shields.io/npm/dt/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
+![install size](https://badgen.net/packagephobia/install/highlightjs-agentscript)
+[![License](https://img.shields.io/github/license/highlightjs/highlightjs-agentscript)](https://github.com/highlightjs/highlightjs-agentscript/blob/main/LICENSE)
+[![CDN download](https://badgen.net/badge/jsDelivr/download/blue?icon=jsdelivr)](https://cdn.jsdelivr.net/npm/highlightjs-agentscript/dist/agentscript.min.js)
+
+<!-- [![jsDelivr CDN downloads](https://badgen.net/jsdelivr/hits/gh/highlightjs/highlightjs-agentscript?label=jsDelivr+CDN&color=purple)](https://www.jsdelivr.com/package/gh/highlightjs/highlightjs-agentscript) -->
+
+[![open issues](https://badgen.net/github/open-issues/highlightjs/highlightjs-agentscript?label=issues)](https://github.com/highlightjs/highlightjs-agentscript/issues)
 
 A [Highlight.js](https://highlightjs.org/) language definition for [Agent Script](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html), the Salesforce language for building Agentforce agents (`.agent` files).
 
@@ -13,6 +29,12 @@ The grammar follows the Agent Script documentation from Salesforce. It highlight
 - The slot-fill token `...` and the built-in functions `len`, `max`, `min`, `to_json`, `json_path`, and `concat`.
 
 The language name is `agentscript`. The alias `agent` matches the file extension.
+
+## Demo
+
+The screenshot was captured from a webpage using `agentscript.min.js` from the `dist` folder and the main `highlight.min.js` library.
+(Code is from [Agent Script Recipes](https://developer.salesforce.com/sample-apps/agent-script-recipes))
+![Demo](assets/AgentscriptHighlighting.png)
 
 ## Requirements
 
@@ -42,6 +64,14 @@ Mark each code block with the language:
 <pre><code class="language-agentscript">start_agent agent_router:
     description: "Route the user."
 </code></pre>
+```
+
+### From the UNPKG CDN
+
+When the package is on npm, a web page can load the browser build from [UNPKG](https://unpkg.com):
+
+```html
+<script src="https://unpkg.com/highlightjs-agentscript/dist/agentscript.min.js"></script>
 ```
 
 ### With an ES module
@@ -102,7 +132,43 @@ npm install
 npm test
 ```
 
-`npm test` builds the files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each built file. They also check that Highlight.js detects the samples in `test/detect/agentscript` as Agent Script.
+`npm test` builds `dist/agentscript.cjs` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` as Agent Script.
+
+### Build the minified files
+
+The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`, come from the Highlight.js CDN build, as in the [Highlight.js grammar template](https://github.com/highlightjs/highlightjs-grammar-template). `npm run build` does not make them. After a change to the grammar, make them again and commit them:
+
+```bash
+npm run build:cdn
+```
+
+The CDN build is in the Highlight.js repository, not in the npm package. The first time, the script clones Highlight.js into `node_modules/.cache/highlight.js`. Then it runs the CDN build on `src/` and copies the 2 files into `dist`. The `extra-build` job in `.github/workflows/ci.yml` runs the same build and fails if the committed files differ from it.
+
+To run the Highlight.js markup tests for this grammar, clone this repository into the `extra` folder of a Highlight.js checkout:
+
+```bash
+git clone https://github.com/highlightjs/highlight.js.git
+```
+
+```bash
+cd highlight.js
+```
+
+```bash
+git clone https://github.com/highlightjs/highlightjs-agentscript.git extra/highlightjs-agentscript
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+```bash
+ONLY_EXTRA=true npm run test-markup
+```
 
 ### Commits and releases
 
@@ -113,11 +179,7 @@ npm test
 
 Release Please opens a release pull request after each push to `main`. When that pull request merges, it tags the version, writes `CHANGELOG.md`, and publishes a GitHub release. Renovate opens version updates, and Dependabot opens security updates only.
 
-To see the grammar in a browser, build it, serve the repository folder, and open `demo/index.html`:
-
-```bash
-npm run build
-```
+To see the grammar in a browser, serve the repository folder and open `demo/index.html`. The demo page loads `dist/agentscript.min.js`:
 
 ```bash
 python3 -m http.server 8080
