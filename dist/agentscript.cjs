@@ -33,7 +33,10 @@ function agentscript(hljs) {
   const BUILT_IN_FUNCTIONS = ["len", "max", "min", "to_json", "json_path", "concat"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
-    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "and", "or", "not", "is", "mutable", "linked"],
+    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked"],
+    // The word operators from the Agent Script operator reference:
+    // `and`, `or`, `not`, `is`, and `is not`.
+    operator: ["and", "or", "not", "is"],
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
