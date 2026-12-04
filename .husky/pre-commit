@@ -1,0 +1,4 @@
+# Format only the files being committed (Prettier via lint-staged, which
+# re-stages them). A formatting failure blocks the commit on purpose. The guard
+# just skips gracefully in a no-npm / plain-.git/hooks install.
+[ -f node_modules/.bin/lint-staged ] && npm run lint-staged

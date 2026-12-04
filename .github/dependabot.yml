@@ -1,0 +1,31 @@
+# Dependabot configuration. All options:
+# https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Renovate owns version updates. Dependabot does security updates only, so every
+# ecosystem below has open-pull-requests-limit 0, which turns version update PRs
+# off and leaves security update PRs on (when "Dependabot security updates" is on
+# in the repository settings).
+#
+# The commit-message prefixes give Conventional Commits PR titles without a scope,
+# for example "build: bump x from 1.0.0 to 1.0.1". dependabot-update.yml adds the scope.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/" # Location of package.json
+    commit-message:
+      prefix: "deps" # production dependencies
+      prefix-development: "build" # development dependencies
+    rebase-strategy: "auto"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: "github-actions"
+    directory: "/" # Dependabot reads the workflows in .github/workflows
+    commit-message:
+      prefix: "ci"
+    rebase-strategy: "auto"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0

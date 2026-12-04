@@ -1,0 +1,50 @@
+# Build and test checks. Runs on a push to main and on a pull request. The Prettier
+# check is in format.yml.
+name: CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+
+# The token is read-only.
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the run in progress. A push to main
+# gets a group of its own, keyed on the commit.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # The release pull request changes only the version and the changelog.
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout source code"
+        uses: actions/checkout@v7
+
+      - name: "Set up Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: "Install npm dependencies"
+        run: npm ci
+
+      # `npm test` builds dist/ first, then runs the markup and detection tests
+      # against the source file and every built file.
+      - name: "Build and test"
+        run: npm test
+
+      # The files in dist/ are committed, so that a web page can load them from the
+      # repository. They must match the source.
+      - name: "Check that dist/ matches the source"
+        run: git diff --exit-code -- dist/

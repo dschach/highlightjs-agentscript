@@ -1,0 +1,48 @@
+# Calls the x2od reusable Dependabot workflow. It edits the PR title, adds labels,
+# and can approve and merge Dependabot PRs. All inputs and the token permissions are
+# explained at the top of:
+# https://github.com/x2od/.github/blob/main/.github/workflows/dependabot-reusable.yml
+#
+# This repository uses the title and label steps only. Every autoapprove and
+# automerge input is "none", so a person approves and merges each Dependabot PR.
+# To turn it on, change the lists to minor,patch,security, and add the DEPENDABOT_TOKEN
+# secret (see below).
+#
+# Dependabot gives a title such as "build: bump x from 1.0.0 to 1.0.1". The reusable
+# workflow adds the package name as the scope: "build(x): bump x from 1.0.0 to 1.0.1".
+
+name: Dependabot on Pull Request
+
+on:
+  # pull_request_target gives Dependabot PRs a writable GITHUB_TOKEN. The reusable
+  # workflow never checks out code from the PR.
+  #
+  # From 2026-11-02, GitHub blocks pull_request_target in public repositories unless an
+  # Actions event policy allows it. The policy allows the event for this file only,
+  # so keep the file name dependabot-update.yml.
+  # Keep all 5 types. "closed" adds the labels after the merge.
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, closed]
+
+permissions: {}
+
+jobs:
+  dependabot:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write # merge the PR
+      pull-requests: write # edit the title, approve, turn on auto-merge
+      issues: write # create labels and add them to the PR
+    uses: x2od/.github/.github/workflows/dependabot-reusable.yml@main
+    with:
+      autoapprove-production: none
+      automerge-production: none
+      autoapprove-development: none
+      automerge-development: none
+      autoapprove-indirect: none
+      automerge-indirect: none
+    secrets:
+      # Optional PAT. Store it 2 times in this repository, with this same name: as a
+      # Dependabot secret and as an Actions secret. It is needed only for automatic
+      # merge and for security updates at all levels.
+      token: ${{ secrets.DEPENDABOT_TOKEN }}

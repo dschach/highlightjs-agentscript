@@ -1,0 +1,37 @@
+# Release Please keeps a release pull request open against main. The pull request
+# holds the next version and the changelog. When it merges, Release Please tags the
+# version and publishes a GitHub release. Settings are in release-please-config.json
+# and .release-please-manifest.json.
+name: Release Please
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+# Release Please pushes the release branch (contents), opens and updates the release
+# pull request (pull-requests), and labels it (issues).
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# One run at a time, so 2 close pushes do not race on the release branch.
+concurrency:
+  group: release-please
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Run Release Please"
+        uses: googleapis/release-please-action@v5
+        with:
+          # The secret RELEASE_PLEASE_TOKEN holds a personal access token. With the
+          # default GITHUB_TOKEN, github-actions[bot] opens the release pull request,
+          # and CI does not run on it without an approval. When the secret is missing,
+          # the default token is used.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

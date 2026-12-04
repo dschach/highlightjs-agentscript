@@ -28,13 +28,11 @@ This package is not published to npm yet. Until it is, install it from a local f
 Load this grammar after Highlight.js. The file in `dist` registers itself when it loads.
 
 ```html
-<link
-	rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
 <script src="/path/to/agentscript.min.js"></script>
 <script>
-	hljs.highlightAll();
+  hljs.highlightAll();
 </script>
 ```
 
@@ -49,12 +47,12 @@ Mark each code block with the language:
 ### With an ES module
 
 ```js
-import hljs from 'highlight.js/lib/core';
-import agentscript from 'highlightjs-agentscript';
+import hljs from "highlight.js/lib/core";
+import agentscript from "highlightjs-agentscript";
 
-hljs.registerLanguage('agentscript', agentscript);
-const html = hljs.highlight('set @variables.count = 1', {
-	language: 'agentscript'
+hljs.registerLanguage("agentscript", agentscript);
+const html = hljs.highlight("set @variables.count = 1", {
+  language: "agentscript"
 }).value;
 ```
 
@@ -63,10 +61,10 @@ The prebuilt module `dist/agentscript.es.min.js` has the same default export.
 ### With CommonJS
 
 ```js
-const hljs = require('highlight.js/lib/core');
-const agentscript = require('highlightjs-agentscript');
+const hljs = require("highlight.js/lib/core");
+const agentscript = require("highlightjs-agentscript");
 
-hljs.registerLanguage('agentscript', agentscript);
+hljs.registerLanguage("agentscript", agentscript);
 ```
 
 ## Highlight scopes
@@ -103,6 +101,15 @@ npm test
 ```
 
 `npm test` builds the files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each built file. They also check that Highlight.js detects the samples in `test/detect/agentscript` as Agent Script.
+
+### Commits and releases
+
+`npm install` sets up the Husky git hooks:
+
+- The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
+- The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
+
+Release Please opens a release pull request after each push to `main`. When that pull request merges, it tags the version, writes `CHANGELOG.md`, and publishes a GitHub release. Renovate opens version updates, and Dependabot opens security updates only.
 
 To see the grammar in a browser, build it, serve the repository folder, and open `demo/index.html`:
 
