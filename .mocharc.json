@@ -1,4 +1,4 @@
 {
-	"spec": "test/index.js",
-	"reporter": "spec"
+  "spec": "test/index.js",
+  "reporter": "spec"
 }

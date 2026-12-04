@@ -27,64 +27,13 @@ function agentscript(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[A-Za-z_]\w*/;
   const LINE_START = /(?<=^[ \t]*(?:-[ \t]+)?)/;
-  const NAMED_BLOCKS = [
-    "start_agent",
-    "subagent",
-    "topic",
-    "connected_subagent",
-    "connection",
-    "modality"
-  ];
-  const TOP_LEVEL_BLOCKS = [
-    "system",
-    "config",
-    "access",
-    "context",
-    "variables",
-    "language",
-    "model_config",
-    "processors"
-  ];
-  const TYPES = [
-    "string",
-    "number",
-    "boolean",
-    "object",
-    "date",
-    "datetime",
-    "time",
-    "currency",
-    "integer",
-    "long",
-    "id"
-  ];
-  const BUILT_IN_FUNCTIONS = [
-    "len",
-    "max",
-    "min",
-    "to_json",
-    "json_path",
-    "concat"
-  ];
+  const NAMED_BLOCKS = ["start_agent", "subagent", "topic", "connected_subagent", "connection", "modality"];
+  const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "language", "model_config", "processors"];
+  const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "currency", "integer", "long", "id"];
+  const BUILT_IN_FUNCTIONS = ["len", "max", "min", "to_json", "json_path", "concat"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
-    keyword: [
-      "if",
-      "else",
-      "run",
-      "set",
-      "with",
-      "transition",
-      "to",
-      "available",
-      "when",
-      "and",
-      "or",
-      "not",
-      "is",
-      "mutable",
-      "linked"
-    ],
+    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "and", "or", "not", "is", "mutable", "linked"],
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
@@ -125,14 +74,7 @@ function agentscript(hljs) {
     match: [/\bwith/, /[ \t]+/, IDENT_RE],
     scope: { 1: "keyword", 3: "params" }
   };
-  const EXPRESSION = [
-    SLOT_FILL,
-    RESOURCE_NAMESPACE,
-    PROPERTY,
-    BUILT_IN,
-    NUMBER,
-    OPERATOR
-  ];
+  const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, PROPERTY, BUILT_IN, NUMBER, OPERATOR];
   const INTERPOLATION = {
     scope: "subst",
     begin: /\{!/,
@@ -176,13 +118,7 @@ function agentscript(hljs) {
     relevance: 2
   };
   const NAMED_BLOCK = {
-    match: [
-      LINE_START,
-      regex.either(...NAMED_BLOCKS),
-      /[ \t]+/,
-      IDENT_RE,
-      /(?=[ \t]*:)/
-    ],
+    match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
     scope: { 2: "keyword", 4: "title" },
     relevance: 5
   };
@@ -193,12 +129,7 @@ function agentscript(hljs) {
   };
   const KEY = {
     scope: "attr",
-    match: regex.concat(
-      LINE_START,
-      /(?!(?:if|else)\b)/,
-      IDENT_RE,
-      /(?=[ \t]*:)/
-    ),
+    match: regex.concat(LINE_START, /(?!(?:if|else)\b)/, IDENT_RE, /(?=[ \t]*:)/),
     relevance: 0
   };
   const LIST_BULLET = {
@@ -210,10 +141,7 @@ function agentscript(hljs) {
     scope: "type",
     match: regex.concat(
       /(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
-      regex.either(
-        regex.concat(/list\[/, regex.either(...TYPES), /\]/),
-        regex.concat(regex.either(...TYPES), /\b/)
-      )
+      regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
     ),
     relevance: 0
   };

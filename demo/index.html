@@ -4,10 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Agent Script for Highlight.js: demo</title>
-		<link
-			id="theme"
-			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
+		<link id="theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
 		<style>
 			:root {
 				color-scheme: light dark;
@@ -176,10 +173,7 @@ subagent Order_Status:
             target: "apex://ReturnService"</code></pre>
 
 		<h2>Try your own Agent Script</h2>
-		<textarea
-			id="editor"
-			spellcheck="false"
-			aria-label="Agent Script to highlight">
+		<textarea id="editor" spellcheck="false" aria-label="Agent Script to highlight">
 subagent Greeting:
     description: "Greets the customer."
     reasoning:
@@ -193,29 +187,29 @@ subagent Greeting:
 		<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
 		<script src="../dist/agentscript.min.js"></script>
 		<script>
-			const status = document.getElementById('status');
-			const editor = document.getElementById('editor');
-			const preview = document.getElementById('preview');
-			const themePicker = document.getElementById('theme-picker');
+			const status = document.getElementById("status");
+			const editor = document.getElementById("editor");
+			const preview = document.getElementById("preview");
+			const themePicker = document.getElementById("theme-picker");
 
 			hljs.highlightAll();
 
-			const language = hljs.getLanguage('agentscript');
-			status.textContent = language
-				? `Highlight.js ${hljs.versionString} with the ${language.name} grammar from dist/agentscript.min.js.`
-				: 'The Agent Script grammar did not load. Run "npm run build" to create dist/agentscript.min.js.';
+			const language = hljs.getLanguage("agentscript");
+			status.textContent =
+				language ?
+					`Highlight.js ${hljs.versionString} with the ${language.name} grammar from dist/agentscript.min.js.`
+				:	'The Agent Script grammar did not load. Run "npm run build" to create dist/agentscript.min.js.';
 
 			function renderPreview() {
 				preview.innerHTML = hljs.highlight(editor.value, {
-					language: 'agentscript'
+					language: "agentscript"
 				}).value;
 			}
-			editor.addEventListener('input', renderPreview);
+			editor.addEventListener("input", renderPreview);
 			renderPreview();
 
-			themePicker.addEventListener('change', () => {
-				document.getElementById('theme').href =
-					`https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/${themePicker.value}.min.css`;
+			themePicker.addEventListener("change", () => {
+				document.getElementById("theme").href = `https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/${themePicker.value}.min.css`;
 			});
 		</script>
 	</body>

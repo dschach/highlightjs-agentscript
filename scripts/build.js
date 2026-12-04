@@ -15,53 +15,48 @@ import { mkdir, readFile } from 'node:fs/promises';
 const LANGUAGE = 'agentscript';
 const entryPoint = `src/languages/${LANGUAGE}.js`;
 
-const hljsPackage = JSON.parse(
-  await readFile(
-    new URL('../node_modules/highlight.js/package.json', import.meta.url),
-    'utf8'
-  )
-);
+const hljsPackage = JSON.parse(await readFile(new URL('../node_modules/highlight.js/package.json', import.meta.url), 'utf8'));
 const banner = `/*! \`${LANGUAGE}\` grammar compiled for Highlight.js ${hljsPackage.version} */`;
 
 await mkdir('dist', { recursive: true });
 
 const common = {
-  entryPoints: [entryPoint],
-  bundle: true,
-  target: 'es2018',
-  legalComments: 'none',
-  logLevel: 'info'
+	entryPoints: [entryPoint],
+	bundle: true,
+	target: 'es2018',
+	legalComments: 'none',
+	logLevel: 'info'
 };
 
 // Browser script: register the grammar with the global hljs object.
 await build({
-  ...common,
-  outfile: `dist/${LANGUAGE}.min.js`,
-  format: 'iife',
-  globalName: 'hljsGrammar',
-  minify: true,
-  // The outer function keeps `hljsGrammar` out of the global scope.
-  banner: { js: `${banner}\n(()=>{` },
-  footer: {
-    js: `hljs.registerLanguage(${JSON.stringify(LANGUAGE)},hljsGrammar.default)})();`
-  }
+	...common,
+	outfile: `dist/${LANGUAGE}.min.js`,
+	format: 'iife',
+	globalName: 'hljsGrammar',
+	minify: true,
+	// The outer function keeps `hljsGrammar` out of the global scope.
+	banner: { js: `${banner}\n(()=>{` },
+	footer: {
+		js: `hljs.registerLanguage(${JSON.stringify(LANGUAGE)},hljsGrammar.default)})();`
+	}
 });
 
 // ES module: default export of the grammar function.
 await build({
-  ...common,
-  outfile: `dist/${LANGUAGE}.es.min.js`,
-  format: 'esm',
-  minify: true,
-  banner: { js: banner }
+	...common,
+	outfile: `dist/${LANGUAGE}.es.min.js`,
+	format: 'esm',
+	minify: true,
+	banner: { js: banner }
 });
 
 // CommonJS: `module.exports` is the grammar function.
 await build({
-  ...common,
-  outfile: `dist/${LANGUAGE}.cjs`,
-  format: 'cjs',
-  minify: false,
-  banner: { js: banner },
-  footer: { js: 'module.exports = module.exports.default;' }
+	...common,
+	outfile: `dist/${LANGUAGE}.cjs`,
+	format: 'cjs',
+	minify: false,
+	banner: { js: banner },
+	footer: { js: 'module.exports = module.exports.default;' }
 });

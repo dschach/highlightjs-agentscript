@@ -1,4 +1,18 @@
+# Files and folders that Prettier does not format or check.
+# More information: https://prettier.io/docs/ignore
+
+# Dependencies and the lock file
 node_modules
-dist
 package-lock.json
-*.txt
+
+# Build output, made by scripts/build.js
+dist/
+
+# Test fixtures: the input and the expected HTML are compared exactly.
+test/markup/
+test/detect/
+
+# Release Please writes the changelog
+CHANGELOG.md
+
+.husky/
