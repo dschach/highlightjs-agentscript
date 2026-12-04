@@ -1,13 +1,16 @@
-// Builds the distributable files in dist/ from src/languages/agentscript.js.
+// Builds dist/agentscript.cjs, for CommonJS `require()`, from
+// src/languages/agentscript.js.
 //
-// The two minified files have the same shapes as the files that the
-// Highlight.js CDN build (`node tools/build.js -t cdn`) makes for
-// third-party grammars:
+// The two minified files are not built here. They come from the Highlight.js
+// CDN build, so that they are the same files that Highlight.js would make for
+// this grammar:
 //
 //   dist/agentscript.min.js     Registers the grammar with the global `hljs`.
 //   dist/agentscript.es.min.js  Exports the grammar function as the default.
 //
-// The build also makes dist/agentscript.cjs for CommonJS `require()`.
+// To make them, run `npm run build:cdn` (scripts/build-cdn.js). The
+// `extra-build` job in .github/workflows/ci.yml checks that the committed files
+// match that build.
 
 import { build } from 'esbuild';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -20,40 +23,13 @@ const banner = `/*! \`${LANGUAGE}\` grammar compiled for Highlight.js ${hljsPack
 
 await mkdir('dist', { recursive: true });
 
-const common = {
+// CommonJS: `module.exports` is the grammar function.
+await build({
 	entryPoints: [entryPoint],
 	bundle: true,
 	target: 'es2018',
 	legalComments: 'none',
-	logLevel: 'info'
-};
-
-// Browser script: register the grammar with the global hljs object.
-await build({
-	...common,
-	outfile: `dist/${LANGUAGE}.min.js`,
-	format: 'iife',
-	globalName: 'hljsGrammar',
-	minify: true,
-	// The outer function keeps `hljsGrammar` out of the global scope.
-	banner: { js: `${banner}\n(()=>{` },
-	footer: {
-		js: `hljs.registerLanguage(${JSON.stringify(LANGUAGE)},hljsGrammar.default)})();`
-	}
-});
-
-// ES module: default export of the grammar function.
-await build({
-	...common,
-	outfile: `dist/${LANGUAGE}.es.min.js`,
-	format: 'esm',
-	minify: true,
-	banner: { js: banner }
-});
-
-// CommonJS: `module.exports` is the grammar function.
-await build({
-	...common,
+	logLevel: 'info',
 	outfile: `dist/${LANGUAGE}.cjs`,
 	format: 'cjs',
 	minify: false,

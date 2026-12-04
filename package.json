@@ -38,6 +38,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
+    "build:cdn": "node scripts/build-cdn.js",
     "lint-staged": "lint-staged",
     "prepare": "husky",
     "prettier": "prettier --write .",
