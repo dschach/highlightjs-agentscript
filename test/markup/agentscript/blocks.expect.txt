@@ -1,66 +1,66 @@
 <span class="hljs-comment"># Top-level blocks</span>
-<span class="hljs-keyword">system</span>:
-    <span class="hljs-attr">instructions</span>: <span class="hljs-string">&quot;You are a helpful agent.&quot;</span>
-    <span class="hljs-attr">messages</span>:
-        <span class="hljs-attr">welcome</span>: <span class="hljs-string">&quot;Hi <span class="hljs-subst">{!<span class="hljs-variable language_">@variables</span><span class="hljs-property">.first_name</span>}</span>! How can I help?&quot;</span>
-        <span class="hljs-attr">error</span>: <span class="hljs-string">&quot;Sorry, something went wrong.&quot;</span>
+<span class="hljs-keyword">system</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">instructions</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;You are a helpful agent.&quot;</span>
+    <span class="hljs-attr">messages</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">welcome</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hi <span class="hljs-subst">{!<span class="hljs-variable language_">@variables</span><span class="hljs-property">.first_name</span>}</span>! How can I help?&quot;</span>
+        <span class="hljs-attr">error</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sorry, something went wrong.&quot;</span>
 
-<span class="hljs-keyword">config</span>:
-    <span class="hljs-attr">developer_name</span>: <span class="hljs-string">&quot;Demo_Agent&quot;</span>
-    <span class="hljs-attr">agent_type</span>: <span class="hljs-string">&quot;AgentforceServiceAgent&quot;</span>
-    <span class="hljs-attr">enable_enhanced_event_logs</span>: <span class="hljs-literal">False</span>
-    <span class="hljs-attr">runtime</span>:
-        <span class="hljs-attr">streaming</span>: <span class="hljs-literal">True</span>
+<span class="hljs-keyword">config</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">developer_name</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Demo_Agent&quot;</span>
+    <span class="hljs-attr">agent_type</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AgentforceServiceAgent&quot;</span>
+    <span class="hljs-attr">enable_enhanced_event_logs</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">False</span>
+    <span class="hljs-attr">runtime</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">streaming</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">True</span>
 
-<span class="hljs-keyword">access</span>:
-    <span class="hljs-attr">default_agent_user</span>: <span class="hljs-string">&quot;agent@example.com&quot;</span>
+<span class="hljs-keyword">access</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">default_agent_user</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;agent@example.com&quot;</span>
 
-<span class="hljs-keyword">context</span>:
-    <span class="hljs-attr">memory</span>:
-        <span class="hljs-attr">enabled</span>: <span class="hljs-literal">True</span>
+<span class="hljs-keyword">context</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">memory</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">enabled</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">True</span>
 
-<span class="hljs-keyword">language</span>:
-    <span class="hljs-attr">default_locale</span>: <span class="hljs-string">&quot;en_US&quot;</span>
+<span class="hljs-keyword">language</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">default_locale</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en_US&quot;</span>
 
-<span class="hljs-keyword">model_config</span>:
-    <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT41&quot;</span>
-    <span class="hljs-attr">params</span>:
-        <span class="hljs-attr">temperature</span>: <span class="hljs-number">0.7</span>
-        <span class="hljs-attr">max_tokens</span>: <span class="hljs-number">2000</span>
+<span class="hljs-keyword">model_config</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">model</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT41&quot;</span>
+    <span class="hljs-attr">params</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">temperature</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.7</span>
+        <span class="hljs-attr">max_tokens</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2000</span>
 
-<span class="hljs-keyword">processors</span>:
-    <span class="hljs-attr">model_config</span>:
-        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT4OmniMini&quot;</span>
+<span class="hljs-keyword">processors</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">model_config</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">model</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT4OmniMini&quot;</span>
 
-<span class="hljs-keyword">connection</span> <span class="hljs-title">messaging</span>:
-    <span class="hljs-attr">outbound_route_type</span>: <span class="hljs-string">&quot;OmniChannelFlow&quot;</span>
-    <span class="hljs-attr">adaptive_response_allowed</span>: <span class="hljs-literal">True</span>
+<span class="hljs-keyword">connection</span> <span class="hljs-title">messaging</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">outbound_route_type</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;OmniChannelFlow&quot;</span>
+    <span class="hljs-attr">adaptive_response_allowed</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">True</span>
 
-<span class="hljs-keyword">modality</span> <span class="hljs-title">voice</span>:
-    <span class="hljs-attr">language</span>: <span class="hljs-comment"># voice languages</span>
-        <span class="hljs-attr">default_locale</span>: <span class="hljs-string">&quot;en_US&quot;</span>
-    <span class="hljs-attr">inbound</span>:
-        <span class="hljs-attr">keywords</span>:
+<span class="hljs-keyword">modality</span> <span class="hljs-title">voice</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">language</span><span class="hljs-punctuation">:</span> <span class="hljs-comment"># voice languages</span>
+        <span class="hljs-attr">default_locale</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en_US&quot;</span>
+    <span class="hljs-attr">inbound</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">keywords</span><span class="hljs-punctuation">:</span>
             <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;Agentforce&quot;</span>
-    <span class="hljs-attr">outbound</span>:
-        <span class="hljs-attr">persona_id</span>: <span class="hljs-string">&quot;a029af9d692c&quot;</span> <span class="hljs-comment"># April (en_US)</span>
-        <span class="hljs-attr">pronunciations</span>:
-            <span class="hljs-bullet">-</span> <span class="hljs-attr">grapheme</span>: <span class="hljs-string">&quot;Agentforce&quot;</span>
-              <span class="hljs-attr">phoneme</span>: <span class="hljs-string">&quot;EY1 JH AH0 N T F AO1 R S&quot;</span>
-              <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;CMU&quot;</span>
+    <span class="hljs-attr">outbound</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">persona_id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a029af9d692c&quot;</span> <span class="hljs-comment"># April (en_US)</span>
+        <span class="hljs-attr">pronunciations</span><span class="hljs-punctuation">:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">grapheme</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Agentforce&quot;</span>
+              <span class="hljs-attr">phoneme</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EY1 JH AH0 N T F AO1 R S&quot;</span>
+              <span class="hljs-attr">type</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CMU&quot;</span>
 
-<span class="hljs-keyword">connected_subagent</span> <span class="hljs-title">CRM_Agent</span>:
-    <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;agentforce://CRM_Agent&quot;</span>
-    <span class="hljs-attr">inputs</span>:
-        <span class="hljs-attr">currentRecordId</span>: <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.currentRecordId</span>
+<span class="hljs-keyword">connected_subagent</span> <span class="hljs-title">CRM_Agent</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">target</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;agentforce://CRM_Agent&quot;</span>
+    <span class="hljs-attr">inputs</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">currentRecordId</span><span class="hljs-punctuation">:</span> <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.currentRecordId</span>
 
-<span class="hljs-keyword">start_agent</span> <span class="hljs-title">agent_router</span>:
-    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Route the user.&quot;</span>
+<span class="hljs-keyword">start_agent</span> <span class="hljs-title">agent_router</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">description</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Route the user.&quot;</span>
 
-<span class="hljs-keyword">subagent</span> <span class="hljs-title">Order_Management</span>:
-    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Handle orders. Use #1 and @home in strings.&quot;</span>
-    <span class="hljs-attr">system</span>:
-        <span class="hljs-attr">instructions</span>: <span class="hljs-string">&quot;Override the system instructions.&quot;</span>
+<span class="hljs-keyword">subagent</span> <span class="hljs-title">Order_Management</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">description</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Handle orders. Use #1 and @home in strings.&quot;</span>
+    <span class="hljs-attr">system</span><span class="hljs-punctuation">:</span>
+        <span class="hljs-attr">instructions</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Override the system instructions.&quot;</span>
 
-<span class="hljs-keyword">topic</span> <span class="hljs-title">Legacy_Topic</span>:
-    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Deprecated block name.&quot;</span>
+<span class="hljs-keyword">topic</span> <span class="hljs-title">Legacy_Topic</span><span class="hljs-punctuation">:</span>
+    <span class="hljs-attr">description</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deprecated block name.&quot;</span>

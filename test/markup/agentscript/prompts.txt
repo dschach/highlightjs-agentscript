@@ -25,3 +25,14 @@ subagent Pipes:
             I'll help you with whatever you need.
     after_reasoning:
         set @variables.done = True
+
+subagent Identity:
+    reasoning:
+        instructions: ->
+            | Greet the user and tell them that you sent a verification code.
+              # This prompt has 2 tools that the LLM can choose to run.
+              Ask the user for the code and verify it using {!@actions.validate_verification_code}.
+
+subagent Capture:
+    reasoning:
+        instructions: -> Ask for their full name. Then, use {!@actions.capture_user_info} to set the value.

@@ -27,18 +27,20 @@ export default function agentscript(hljs) {
 	// Variable, input, and output types.
 	const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'currency', 'integer', 'long', 'id'];
 
-	const BUILT_IN_FUNCTIONS = ['len', 'max', 'min', 'to_json', 'json_path', 'concat'];
-
 	const KEYWORDS = {
 		$pattern: /\b[A-Za-z_]+\b/,
-		keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked'],
+		keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate'],
 		// The word operators from the Agent Script operator reference:
-		// `and`, `or`, `not`, `is`, and `is not`.
+		// `and`, `or`, `not`, and `is`. OPERATOR matches `is not` as 1 operator.
 		operator: ['and', 'or', 'not', 'is'],
 		literal: ['True', 'False', 'None']
 	};
 
 	const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
+
+	// A line in prompt text that starts with `#` is a comment. A `#` later in
+	// the line, as in `order #1234`, is text.
+	const PROMPT_COMMENT = hljs.COMMENT(/(?<=^[ \t]*)#/, /$/, { relevance: 0 });
 
 	const NUMBER = {
 		scope: 'number',
@@ -53,16 +55,33 @@ export default function agentscript(hljs) {
 		relevance: 2
 	};
 
+	// `escalate` in `@utils.escalate` hands the conversation to a human.
+	const ESCALATE = {
+		match: [/(?<=@utils)\./, /escalate\b/],
+		scope: { 2: 'keyword' }
+	};
+
+	// `.user_input` in `@system_variables.user_input`: the system variables
+	// are built in, so the `.` and the name are `built_in`.
+	const SYSTEM_VARIABLE = {
+		scope: 'built_in',
+		match: regex.concat(/(?<=@system_variables)\./, IDENT_RE),
+		relevance: 0
+	};
+
 	// `.order_id` in `@variables.order_id`, and `.data.Name` after `[3]`
 	const PROPERTY = {
-		scope: 'property',
+		scope: 'variable',
 		match: regex.concat(/\./, IDENT_RE),
 		relevance: 0
 	};
 
-	const BUILT_IN = {
-		scope: 'built_in',
-		match: regex.concat(/\b/, regex.either(...BUILT_IN_FUNCTIONS), /(?=\s*\()/)
+	// `concat(...)`, `len(...)`, `json_path(...)`: a name right before `(`.
+	// Keywords and word operators, as in `not (...)`, are not functions.
+	const FUNCTION_CALL = {
+		scope: 'title.function.invoke',
+		match: regex.concat(/\b(?!(?:and|or|not|is|if|else|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
+		relevance: 0
 	};
 
 	// `...` tells the LLM to fill in the value (slot filling).
@@ -75,7 +94,7 @@ export default function agentscript(hljs) {
 	// and its colon. Without that context, other languages that use `->`
 	// (Erlang, for example) would be detected as Agent Script.
 	const LOGIC_ARROW = {
-		scope: 'operator',
+		scope: 'punctuation',
 		match: /(?<=:[ \t]*)->/,
 		relevance: 5
 	};
@@ -85,17 +104,38 @@ export default function agentscript(hljs) {
 	// `=` assigns a value in `set` and `with`.
 	const OPERATOR = {
 		scope: 'operator',
-		match: /==|!=|<=|>=|<|>|=|\+|-/,
+		match: /\bis[ \t]+not\b|==|!=|<=|>=|<|>|=|\+|-/,
 		relevance: 0
 	};
 
 	// `with order_id = ...`: the name is the action input that gets the value.
+	// `ask for @variables.patient_city` collects one value from the customer.
+	// `for` is a keyword only after `ask`.
+	const ASK_FOR = {
+		scope: 'keyword',
+		match: /\bask[ \t]+for\b/
+	};
+
 	const WITH_PARAM = {
 		match: [/\bwith/, /[ \t]+/, IDENT_RE],
 		scope: { 1: 'keyword', 3: 'params' }
 	};
 
-	const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, PROPERTY, BUILT_IN, NUMBER, OPERATOR];
+	// The `:` after a key or a block name, and in `[0:5]`
+	const COLON = {
+		//scope: 'punctuation',
+		match: /:/,
+		relevance: 0
+	};
+
+	// `sep="-"` in `concat(..., sep="-")`: a named argument of a function
+	const NAMED_ARGUMENT = {
+		scope: 'params',
+		match: regex.concat(/(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
+		relevance: 0
+	};
+
+	const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, COLON];
 
 	// `{!@variables.name}` in prompt text and in strings
 	const INTERPOLATION = {
@@ -115,6 +155,34 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
+	// `( )` that group a condition are the grouping operator:
+	// `(@variables.x or @variables.y) and @variables.z`.
+	const GROUP = {
+		begin: /(?<![\w\])])\(/,
+		end: /\)/,
+		beginScope: 'operator',
+		endScope: 'operator',
+		keywords: KEYWORDS,
+		contains: [], // filled in below
+		relevance: 0
+	};
+
+	// The `( )` of a function call, as in `len(...)`, are punctuation, not
+	// operators. This mode keeps the pairs balanced, so that `)` in
+	// `(len(x) > 1)` does not end the group.
+	const CALL_ARGUMENTS = {
+		begin: /(?<=\w)\(/,
+		end: /\)/,
+		beginScope: 'punctuation',
+		endScope: 'punctuation',
+		keywords: KEYWORDS,
+		contains: [], // filled in below
+		relevance: 0
+	};
+
+	EXPRESSION.push(GROUP, CALL_ARGUMENTS);
+	GROUP.contains = [STRING, ...EXPRESSION];
+	CALL_ARGUMENTS.contains = [STRING, ...EXPRESSION];
 	INTERPOLATION.contains = [STRING, ...EXPRESSION];
 
 	/**
@@ -141,7 +209,7 @@ export default function agentscript(hljs) {
 	const PROMPT = {
 		scope: 'string',
 		begin: regex.concat(/(?<=^[ \t]*|:[ \t]*)/, /\|/),
-		beginScope: 'operator',
+		beginScope: 'punctuation',
 		// A newline and the indentation of the next non-blank line, or the
 		// last newline of the input. The end must not be zero width: a
 		// zero-width end that is ignored stops the scan from moving forward.
@@ -157,8 +225,21 @@ export default function agentscript(hljs) {
 				response.ignoreMatch();
 			}
 		},
-		contains: [INTERPOLATION],
+		contains: [PROMPT_COMMENT, INTERPOLATION],
 		relevance: 2
+	};
+
+	// Prompt text on the same line as `->`, with no `|`:
+	//
+	//     instructions: -> Ask the user for their full name.
+	//
+	// The text runs to the end of the line.
+	const ARROW_PROMPT = {
+		scope: 'string',
+		begin: /(?<=:[ \t]*->[ \t]+)(?=[^\s#|])/,
+		end: /$/,
+		contains: [INTERPOLATION],
+		relevance: 0
 	};
 
 	// `subagent Order_Management:`, `modality voice:`
@@ -206,20 +287,6 @@ export default function agentscript(hljs) {
 		aliases: ['agentscript', 'agent'],
 		case_insensitive: false,
 		keywords: KEYWORDS,
-		contains: [
-			COMMENT,
-			STRING,
-			PROMPT,
-			// One documentation sample writes prompt text right after `->`.
-			INTERPOLATION,
-			NAMED_BLOCK,
-			TOP_LEVEL_BLOCK,
-			LIST_BULLET,
-			KEY,
-			TYPE,
-			LOGIC_ARROW,
-			WITH_PARAM,
-			...EXPRESSION
-		]
+		contains: [COMMENT, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
 	};
 }

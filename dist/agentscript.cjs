@@ -30,16 +30,16 @@ function agentscript(hljs) {
   const NAMED_BLOCKS = ["start_agent", "subagent", "topic", "connected_subagent", "connection", "modality"];
   const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "language", "model_config", "processors"];
   const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "currency", "integer", "long", "id"];
-  const BUILT_IN_FUNCTIONS = ["len", "max", "min", "to_json", "json_path", "concat"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
-    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked"],
+    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate"],
     // The word operators from the Agent Script operator reference:
-    // `and`, `or`, `not`, `is`, and `is not`.
+    // `and`, `or`, `not`, and `is`. OPERATOR matches `is not` as 1 operator.
     operator: ["and", "or", "not", "is"],
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
+  const PROMPT_COMMENT = hljs.COMMENT(/(?<=^[ \t]*)#/, /$/, { relevance: 0 });
   const NUMBER = {
     scope: "number",
     match: /\b\d+(?:\.\d+)?\b/,
@@ -50,34 +50,58 @@ function agentscript(hljs) {
     match: regex.concat(/@/, IDENT_RE),
     relevance: 2
   };
+  const ESCALATE = {
+    match: [/(?<=@utils)\./, /escalate\b/],
+    scope: { 2: "keyword" }
+  };
+  const SYSTEM_VARIABLE = {
+    scope: "built_in",
+    match: regex.concat(/(?<=@system_variables)\./, IDENT_RE),
+    relevance: 0
+  };
   const PROPERTY = {
-    scope: "property",
+    scope: "variable",
     match: regex.concat(/\./, IDENT_RE),
     relevance: 0
   };
-  const BUILT_IN = {
-    scope: "built_in",
-    match: regex.concat(/\b/, regex.either(...BUILT_IN_FUNCTIONS), /(?=\s*\()/)
+  const FUNCTION_CALL = {
+    scope: "title.function.invoke",
+    match: regex.concat(/\b(?!(?:and|or|not|is|if|else|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
+    relevance: 0
   };
   const SLOT_FILL = {
     scope: "symbol",
     match: /\.\.\./
   };
   const LOGIC_ARROW = {
-    scope: "operator",
+    scope: "punctuation",
     match: /(?<=:[ \t]*)->/,
     relevance: 5
   };
   const OPERATOR = {
     scope: "operator",
-    match: /==|!=|<=|>=|<|>|=|\+|-/,
+    match: /\bis[ \t]+not\b|==|!=|<=|>=|<|>|=|\+|-/,
     relevance: 0
+  };
+  const ASK_FOR = {
+    scope: "keyword",
+    match: /\bask[ \t]+for\b/
   };
   const WITH_PARAM = {
     match: [/\bwith/, /[ \t]+/, IDENT_RE],
     scope: { 1: "keyword", 3: "params" }
   };
-  const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, PROPERTY, BUILT_IN, NUMBER, OPERATOR];
+  const COLON = {
+    //scope: 'punctuation',
+    match: /:/,
+    relevance: 0
+  };
+  const NAMED_ARGUMENT = {
+    scope: "params",
+    match: regex.concat(/(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
+    relevance: 0
+  };
+  const EXPRESSION = [SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, COLON];
   const INTERPOLATION = {
     scope: "subst",
     begin: /\{!/,
@@ -94,6 +118,29 @@ function agentscript(hljs) {
     contains: [hljs.BACKSLASH_ESCAPE, INTERPOLATION],
     relevance: 0
   };
+  const GROUP = {
+    begin: /(?<![\w\])])\(/,
+    end: /\)/,
+    beginScope: "operator",
+    endScope: "operator",
+    keywords: KEYWORDS,
+    contains: [],
+    // filled in below
+    relevance: 0
+  };
+  const CALL_ARGUMENTS = {
+    begin: /(?<=\w)\(/,
+    end: /\)/,
+    beginScope: "punctuation",
+    endScope: "punctuation",
+    keywords: KEYWORDS,
+    contains: [],
+    // filled in below
+    relevance: 0
+  };
+  EXPRESSION.push(GROUP, CALL_ARGUMENTS);
+  GROUP.contains = [STRING, ...EXPRESSION];
+  CALL_ARGUMENTS.contains = [STRING, ...EXPRESSION];
   INTERPOLATION.contains = [STRING, ...EXPRESSION];
   function indentAt(text, index) {
     const lineStart = text.lastIndexOf("\n", index - 1) + 1;
@@ -102,7 +149,7 @@ function agentscript(hljs) {
   const PROMPT = {
     scope: "string",
     begin: regex.concat(/(?<=^[ \t]*|:[ \t]*)/, /\|/),
-    beginScope: "operator",
+    beginScope: "punctuation",
     // A newline and the indentation of the next non-blank line, or the
     // last newline of the input. The end must not be zero width: a
     // zero-width end that is ignored stops the scan from moving forward.
@@ -117,8 +164,15 @@ function agentscript(hljs) {
         response.ignoreMatch();
       }
     },
-    contains: [INTERPOLATION],
+    contains: [PROMPT_COMMENT, INTERPOLATION],
     relevance: 2
+  };
+  const ARROW_PROMPT = {
+    scope: "string",
+    begin: /(?<=:[ \t]*->[ \t]+)(?=[^\s#|])/,
+    end: /$/,
+    contains: [INTERPOLATION],
+    relevance: 0
   };
   const NAMED_BLOCK = {
     match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
@@ -153,21 +207,7 @@ function agentscript(hljs) {
     aliases: ["agentscript", "agent"],
     case_insensitive: false,
     keywords: KEYWORDS,
-    contains: [
-      COMMENT,
-      STRING,
-      PROMPT,
-      // One documentation sample writes prompt text right after `->`.
-      INTERPOLATION,
-      NAMED_BLOCK,
-      TOP_LEVEL_BLOCK,
-      LIST_BULLET,
-      KEY,
-      TYPE,
-      LOGIC_ARROW,
-      WITH_PARAM,
-      ...EXPRESSION
-    ]
+    contains: [COMMENT, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
   };
 }
 module.exports = module.exports.default;

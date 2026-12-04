@@ -18,3 +18,9 @@ reasoning:
     after_reasoning:->
         if @variables.case_type == "urgent":
             transition to @subagent.case_creation
+
+subagent patient_intake:
+    reasoning:
+        instructions: ->
+            ask for @variables.patient_city
+                instructions: |Please provide your town or city.

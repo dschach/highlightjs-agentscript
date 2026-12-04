@@ -71,22 +71,23 @@ hljs.registerLanguage("agentscript", agentscript);
 
 The grammar uses only standard Highlight.js scopes, so Highlight.js themes style it without changes. The demo page lets you compare six themes.
 
-| Agent Script                                                            | Scope               |
-| ----------------------------------------------------------------------- | ------------------- |
-| Block keywords, logic keywords, `mutable`, and `linked`                 | `keyword`           |
-| Block names, such as `Order_Management` in `subagent Order_Management:` | `title`             |
-| Property keys                                                           | `attr`              |
-| Types                                                                   | `type`              |
-| `@variables`, `@actions`, and other resource namespaces                 | `variable.language` |
-| `.order_id` and other names after a dot                                 | `property`          |
-| Input names after `with`                                                | `params`            |
-| Strings, prompt instructions, and multiline strings                     | `string`            |
-| `{!...}` expressions                                                    | `subst`             |
-| `->`, `\|`, and the other operators                                     | `operator`          |
-| `True`, `False`, and `None`                                             | `literal`           |
-| `...`                                                                   | `symbol`            |
-| `len`, `max`, `min`, `to_json`, `json_path`, and `concat`               | `built_in`          |
-| `-` at the start of a list item                                         | `bullet`            |
+| Agent Script                                                            | Scope                   |
+| ----------------------------------------------------------------------- | ----------------------- |
+| Block keywords, logic keywords, `mutable`, and `linked`                 | `keyword`               |
+| Block names, such as `Order_Management` in `subagent Order_Management:` | `title`                 |
+| Property keys                                                           | `attr`                  |
+| Types                                                                   | `type`                  |
+| `@variables`, `@actions`, and other resource namespaces                 | `variable.language`     |
+| `.order_id` and other names after a dot                                 | `property`              |
+| Input names after `with`, and named arguments such as `sep`             | `params`                |
+| Strings, prompt instructions, and multiline strings                     | `string`                |
+| `{!...}` expressions                                                    | `subst`                 |
+| Comparison, logical, arithmetic, and grouping operators                 | `operator`              |
+| `->`, `\|`, `:`, and the `( )` of a function call                       | `punctuation`           |
+| `True`, `False`, and `None`                                             | `literal`               |
+| `...`                                                                   | `symbol`                |
+| Function names before `(`, such as `concat`, `len`, and `json_path`     | `title.function.invoke` |
+| `-` at the start of a list item                                         | `bullet`                |
 
 ## Development
 
