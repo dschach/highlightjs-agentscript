@@ -11,12 +11,12 @@
             <span class="hljs-attr">consult_specialist</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@subagent</span><span class="hljs-property">.specialist</span>
             <span class="hljs-attr">go_to_crm</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@utils</span><span class="hljs-property">.transition</span> <span class="hljs-keyword">to</span> <span class="hljs-variable language_">@connected_subagent</span><span class="hljs-property">.CRM_Agent</span>
             <span class="hljs-attr">capture_info</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@utils</span><span class="hljs-property">.setVariables</span>
-                <span class="hljs-keyword">with</span> <span class="hljs-params">first_name</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
+                <span class="hljs-keyword">with</span> <span class="hljs-attr">first_name</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
             <span class="hljs-attr">escalate_to_human</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@utils</span>.<span class="hljs-keyword">escalate</span>
                 <span class="hljs-keyword">available</span> <span class="hljs-keyword">when</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.in_business_hours</span>
             <span class="hljs-attr">end_conversation</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@utils</span><span class="hljs-property">.end_session</span>
             <span class="hljs-attr">get_menu</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@actions</span><span class="hljs-property">.Get_Menu</span>
-                <span class="hljs-keyword">with</span> <span class="hljs-params">location</span><span class="hljs-operator">=</span><span class="hljs-symbol">...</span>
+                <span class="hljs-keyword">with</span> <span class="hljs-attr">location</span><span class="hljs-operator">=</span><span class="hljs-symbol">...</span>
 
                 <span class="hljs-keyword">when</span> <span class="hljs-variable language_">@connection</span><span class="hljs-property">.messaging</span>
                     <span class="hljs-attr">render</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@response_formats</span><span class="hljs-property">.messaging_rich_link</span>
@@ -25,7 +25,7 @@
                     <span class="hljs-attr">render</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@connection</span><span class="hljs-property">.customer_web_client</span><span class="hljs-property">.response_formats</span><span class="hljs-property">.es_type_message</span>
                         <span class="hljs-attr">show_and_return</span><span class="hljs-punctuation">:</span> <span class="hljs-literal">True</span>
             <span class="hljs-attr">chained</span><span class="hljs-punctuation">:</span> <span class="hljs-variable language_">@actions</span><span class="hljs-property">.GetOrder</span>
-                <span class="hljs-keyword">with</span> <span class="hljs-params">orderNumber</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
+                <span class="hljs-keyword">with</span> <span class="hljs-attr">orderNumber</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
                 <span class="hljs-keyword">set</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@outputs</span><span class="hljs-property">.orderDetails</span>
                 <span class="hljs-keyword">run</span> <span class="hljs-variable language_">@actions</span><span class="hljs-property">.ScheduleOrder</span>
-                    <span class="hljs-keyword">with</span> <span class="hljs-params">orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.orderDetails</span>
+                    <span class="hljs-keyword">with</span> <span class="hljs-attr">orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-variable language_">@variables</span><span class="hljs-property">.orderDetails</span>

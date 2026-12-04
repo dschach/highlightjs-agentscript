@@ -89,7 +89,7 @@ function agentscript(hljs) {
   };
   const WITH_PARAM = {
     match: [/\bwith/, /[ \t]+/, IDENT_RE],
-    scope: { 1: "keyword", 3: "params" }
+    scope: { 1: "keyword", 3: "attr" }
   };
   const COLON = {
     //scope: 'punctuation',

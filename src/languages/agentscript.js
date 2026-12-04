@@ -108,7 +108,6 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
-	// `with order_id = ...`: the name is the action input that gets the value.
 	// `ask for @variables.patient_city` collects one value from the customer.
 	// `for` is a keyword only after `ask`.
 	const ASK_FOR = {
@@ -116,9 +115,12 @@ export default function agentscript(hljs) {
 		match: /\bask[ \t]+for\b/
 	};
 
+	// `with order_id = ...`: the name is an action input. It is the same name
+	// as the key under the action's `inputs:`, so it gets the same scope as a
+	// key. Only a named argument inside `( )` is `params`.
 	const WITH_PARAM = {
 		match: [/\bwith/, /[ \t]+/, IDENT_RE],
-		scope: { 1: 'keyword', 3: 'params' }
+		scope: { 1: 'keyword', 3: 'attr' }
 	};
 
 	// The `:` after a key or a block name, and in `[0:5]`

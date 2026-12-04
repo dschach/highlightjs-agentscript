@@ -75,11 +75,11 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 | ----------------------------------------------------------------------- | ----------------------- |
 | Block keywords, logic keywords, `mutable`, and `linked`                 | `keyword`               |
 | Block names, such as `Order_Management` in `subagent Order_Management:` | `title`                 |
-| Property keys                                                           | `attr`                  |
+| Property keys, and input names after `with`                             | `attr`                  |
 | Types                                                                   | `type`                  |
 | `@variables`, `@actions`, and other resource namespaces                 | `variable.language`     |
 | `.order_id` and other names after a dot                                 | `property`              |
-| Input names after `with`, and named arguments such as `sep`             | `params`                |
+| Named arguments in a function call, such as `sep`                       | `params`                |
 | Strings, prompt instructions, and multiline strings                     | `string`                |
 | `{!...}` expressions                                                    | `subst`                 |
 | Comparison, logical, arithmetic, and grouping operators                 | `operator`              |
