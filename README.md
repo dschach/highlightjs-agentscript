@@ -124,6 +124,15 @@ python3 -m http.server 8080
 
 Then open <http://localhost:8080/demo/>.
 
+The developer page is at <http://localhost:8080/tools/developer.html>. It works like the `tools/developer.html` page in the Highlight.js repository. Paste code into it to see:
+
+- The highlighted code, the time it took, and the relevance of the best and second-best languages.
+- The HTML markup that Highlight.js made.
+- The scope of each span, when you click "Show/hide structure".
+- Any grammar error, because the page runs Highlight.js in debug mode.
+
+The page loads the grammar from `src/languages/agentscript.js` by default, so you do not need to build after each change. Select `dist/agentscript.min.js` in the Grammar list to test the build. The page keeps your code, language, theme, and grammar in the browser's local storage.
+
 ### Files
 
 | Path                           | Contents                                                   |
@@ -135,6 +144,7 @@ Then open <http://localhost:8080/demo/>.
 | `test/markup/agentscript`      | Markup tests                                               |
 | `test/detect/agentscript`      | Language detection tests                                   |
 | `demo/index.html`              | Demo page                                                  |
+| `tools/developer.html`         | Developer page                                             |
 
 ## License
 
