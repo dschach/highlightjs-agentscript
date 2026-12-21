@@ -7,7 +7,7 @@ We recommend nvm to manage multiple active Node versions.
 
 Start by cloning the source from GitHub:
 
-    $ git clone https://github.com/highlightjs/highlightjs-agentscript.git
+    $ git clone https://github.com/dschach/highlightjs-agentscript.git
 
 Next, install the dependencies using `npm`:
 
@@ -30,11 +30,11 @@ Then, install the dependencies:
 
     $ npm i
 
-Create an `extra` directory and clone the [highlightjs-agentscript](https://github.com/highlightjs/highlightjs-agentscript) repository in it:
+Create an `extra` directory and clone the [highlightjs-agentscript](https://github.com/dschach/highlightjs-agentscript) repository in it:
 
     $ mkdir extra
     $ cd extra
-    $ git clone https://github.com/highlightjs/highlightjs-agentscript
+    $ git clone https://github.com/dschach/highlightjs-agentscript
     $ cd ..
 
 Now we are ready to generate the `dist` file.
