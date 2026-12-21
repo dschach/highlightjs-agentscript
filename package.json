@@ -5,11 +5,11 @@
   "description": "Salesforce Agent Script (Agentforce .agent files) language definition for Highlight.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/highlightjs/highlightjs-agentscript.git"
+    "url": "git+https://github.com/dschach/highlightjs-agentscript.git"
   },
-  "homepage": "https://github.com/highlightjs/highlightjs-agentscript#readme",
+  "homepage": "https://github.com/dschach/highlightjs-agentscript#readme",
   "bugs": {
-    "url": "https://github.com/highlightjs/highlightjs-agentscript/issues"
+    "url": "https://github.com/dschach/highlightjs-agentscript/issues"
   },
   "author": "David Schach (https://github.com/dschach)",
   "license": "MIT",
