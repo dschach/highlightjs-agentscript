@@ -40,6 +40,8 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       sha: ${{ steps.release.outputs.sha }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      draft_url: ${{ steps.release.outputs.html_url }}
+      pr_number: ${{ steps.release.outputs.prNumber }}
     steps:
       - name: "Run Release Please"
         id: release
@@ -154,6 +156,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # attach files to the release and publish it
+      pull-requests: write # correct the link in the release pull request
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ needs.release-please.outputs.tag_name }}
@@ -170,3 +173,24 @@ jobs:
 
       - name: "Publish the release"
         run: gh release edit "$TAG" --draft=false
+
+      # Release Please adds a comment with the address of the draft to the release pull
+      # request. That address changes when the release is published. The release is
+      # complete at this point, so a failure here does not fail the job.
+      - name: "Correct the link in the release pull request"
+        continue-on-error: true
+        env:
+          DRAFT_URL: ${{ needs.release-please.outputs.draft_url }}
+          PR_NUMBER: ${{ needs.release-please.outputs.pr_number }}
+        run: |
+          RELEASE_URL="$(gh release view "$TAG" --json url --jq .url)"
+          export RELEASE_URL
+          comment_id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" \
+            --jq 'first(.[] | select((.body | startswith("🤖 Created releases:")) and (.body | contains(env.DRAFT_URL)))) | .id')"
+          if [ -z "$comment_id" ]; then
+            echo "No comment has the draft address."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" \
+            --jq '{body: (.body | split(env.DRAFT_URL) | join(env.RELEASE_URL))}' > comment.json
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --input comment.json --silent
