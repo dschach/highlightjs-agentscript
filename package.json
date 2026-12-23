@@ -1,6 +1,6 @@
 {
   "name": "highlightjs-agentscript",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "type": "module",
   "description": "Salesforce Agent Script (Agentforce .agent files) language definition for Highlight.js",
   "repository": {
