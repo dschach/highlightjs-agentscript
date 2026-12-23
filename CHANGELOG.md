@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0-beta.2](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.1...v0.1.0-beta.2) (2026-12-23)
+
+
+### 🔧 Miscellaneous Chores
+
+* **package:** add a keyword and sort the npm keywords ([#18](https://github.com/dschach/highlightjs-agentscript/issues/18)) ([a295269](https://github.com/dschach/highlightjs-agentscript/commit/a2952692e06debc29ab9804f41700df73948ed28))
+
+
+### 🐛 Bug Fixes
+
+* **developer:** load the Agent Script recipes as the sample ([#16](https://github.com/dschach/highlightjs-agentscript/issues/16)) ([f4370db](https://github.com/dschach/highlightjs-agentscript/commit/f4370dbc51a6b2bac0d61ee14a50dae19dc369fd))
+
 ## 0.1.0-beta.1 (2026-12-23)
 
 
