@@ -1,6 +1,6 @@
 <span class="hljs-keyword">start_agent</span> <span class="hljs-title">agent_router</span>:
     <span class="hljs-attr">model_config</span>:
-        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;model://sfdc_ai__DefaultEinsteinHyperClassifier&quot;</span>
+        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultEinsteinHyperClassifier</span>&quot;</span>
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> Select the best tool to call based on the user&#x27;s intent.</span>

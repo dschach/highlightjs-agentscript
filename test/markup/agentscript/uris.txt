@@ -1,0 +1,42 @@
+# The key (`target` or `model`) and `://` give the context
+subagent Orders:
+    model_config:
+        model: "model://sfdc_ai__DefaultGPT41" # a comment
+    actions:
+        get_order:
+            target: "flow://Get_Order"
+        get_orders_by_contact:
+            target: "flow://SvcCopilotTmpl__GetOrdersByContact"
+        return_order:
+            target:"apex://ReturnService"
+        call_tool:
+            target: "mcpTool://MyMcpServer/myTool"
+        any_scheme:
+            target: "futureScheme://Some_Name"
+        digit_in_scheme:
+            target: "scheme2://Some_Name"
+        not_ready:
+            target: "placeholder://"
+        web_address:
+            target: "https://example.com/orders?id=1"
+        web_address_http:
+            target: "http://example.com"
+        not_a_web_address:
+            target: "httpAction://Get_Order"
+
+# These values keep their usual scopes
+trigger:
+    daily:
+        target: @workflows.lead_generation
+    no_scheme:
+        target: "Get_Order"
+        model: "gpt"
+    digit_first:
+        target: "2scheme://Some_Name"
+    other_keys:
+        description: "Read flow://Get_Order and https://example.com"
+        url: "https://example.com"
+        my_target: "flow://Get_Order"
+        target_name: "flow://Get_Order"
+    prompt: |
+        target: "flow://Get_Order"

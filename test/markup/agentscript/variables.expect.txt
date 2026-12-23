@@ -27,4 +27,4 @@
             <span class="hljs-attr">type</span>: <span class="hljs-type">integer</span>
                 <span class="hljs-attr">filter_from_agent</span>: <span class="hljs-literal">True</span>
             <span class="hljs-attr">lines</span>: <span class="hljs-type">list[object]</span>
-        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;flow://Get_Order&quot;</span>
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">flow://</span><span class="hljs-title class_">Get_Order</span>&quot;</span>

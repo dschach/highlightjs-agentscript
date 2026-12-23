@@ -129,6 +129,9 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 | Function names before `(`, such as `concat`, `len`, and `json_path`          | `title.function.invoke` |
 | The name after `@system_variables.`, such as `.user_input`                   | `built_in`              |
 | `-` at the start of a list item                                              | `bullet`                |
+| The scheme in a `target:` or `model:` value, such as `flow://`               | `built_in`              |
+| The name after that scheme, such as `Get_Order` in `"flow://Get_Order"`      | `title.class`           |
+| A web address in one of these values, such as `https://example.com`          | `link`                  |
 
 ## Development
 

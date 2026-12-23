@@ -23,14 +23,14 @@
     <span class="hljs-attr">default_locale</span>: <span class="hljs-string">&quot;en_US&quot;</span>
 
 <span class="hljs-keyword">model_config</span>:
-    <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT41&quot;</span>
+    <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultGPT41</span>&quot;</span>
     <span class="hljs-attr">params</span>:
         <span class="hljs-attr">temperature</span>: <span class="hljs-number">0.7</span>
         <span class="hljs-attr">max_tokens</span>: <span class="hljs-number">2000</span>
 
 <span class="hljs-keyword">processors</span>:
     <span class="hljs-attr">model_config</span>:
-        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;model://sfdc_ai__DefaultGPT4OmniMini&quot;</span>
+        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultGPT4OmniMini</span>&quot;</span>
 
 <span class="hljs-keyword">connection</span> <span class="hljs-title">messaging</span>:
     <span class="hljs-attr">outbound_route_type</span>: <span class="hljs-string">&quot;OmniChannelFlow&quot;</span>
@@ -50,7 +50,7 @@
               <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;CMU&quot;</span>
 
 <span class="hljs-keyword">connected_subagent</span> <span class="hljs-title">CRM_Agent</span>:
-    <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;agentforce://CRM_Agent&quot;</span>
+    <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">agentforce://</span><span class="hljs-title class_">CRM_Agent</span>&quot;</span>
     <span class="hljs-attr">inputs</span>:
         <span class="hljs-attr">currentRecordId</span>: <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.currentRecordId</span>
 

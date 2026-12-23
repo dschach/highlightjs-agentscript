@@ -1,0 +1,42 @@
+<span class="hljs-comment"># The key (`target` or `model`) and `://` give the context</span>
+<span class="hljs-keyword">subagent</span> <span class="hljs-title">Orders</span>:
+    <span class="hljs-attr">model_config</span>:
+        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultGPT41</span>&quot;</span> <span class="hljs-comment"># a comment</span>
+    <span class="hljs-attr">actions</span>:
+        <span class="hljs-attr">get_order</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">flow://</span><span class="hljs-title class_">Get_Order</span>&quot;</span>
+        <span class="hljs-attr">get_orders_by_contact</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">flow://</span><span class="hljs-title class_">SvcCopilotTmpl__GetOrdersByContact</span>&quot;</span>
+        <span class="hljs-attr">return_order</span>:
+            <span class="hljs-attr">target</span>:<span class="hljs-string">&quot;<span class="hljs-built_in">apex://</span><span class="hljs-title class_">ReturnService</span>&quot;</span>
+        <span class="hljs-attr">call_tool</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">mcpTool://</span><span class="hljs-title class_">MyMcpServer/myTool</span>&quot;</span>
+        <span class="hljs-attr">any_scheme</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">futureScheme://</span><span class="hljs-title class_">Some_Name</span>&quot;</span>
+        <span class="hljs-attr">digit_in_scheme</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">scheme2://</span><span class="hljs-title class_">Some_Name</span>&quot;</span>
+        <span class="hljs-attr">not_ready</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">placeholder://</span>&quot;</span>
+        <span class="hljs-attr">web_address</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-link">https://example.com/orders?id=1</span>&quot;</span>
+        <span class="hljs-attr">web_address_http</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-link">http://example.com</span>&quot;</span>
+        <span class="hljs-attr">not_a_web_address</span>:
+            <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">httpAction://</span><span class="hljs-title class_">Get_Order</span>&quot;</span>
+
+<span class="hljs-comment"># These values keep their usual scopes</span>
+<span class="hljs-attr">trigger</span>:
+    <span class="hljs-attr">daily</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-variable constant_">@workflows</span><span class="hljs-variable">.lead_generation</span>
+    <span class="hljs-attr">no_scheme</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;Get_Order&quot;</span>
+        <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;gpt&quot;</span>
+    <span class="hljs-attr">digit_first</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;2scheme://Some_Name&quot;</span>
+    <span class="hljs-attr">other_keys</span>:
+        <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Read flow://Get_Order and https://example.com&quot;</span>
+        <span class="hljs-attr">url</span>: <span class="hljs-string">&quot;https://example.com&quot;</span>
+        <span class="hljs-attr">my_target</span>: <span class="hljs-string">&quot;flow://Get_Order&quot;</span>
+        <span class="hljs-attr">target_name</span>: <span class="hljs-string">&quot;flow://Get_Order&quot;</span>
+    <span class="hljs-attr">prompt</span>: <span class="hljs-string"><span class="hljs-punctuation">|</span>
+        target: &quot;flow://Get_Order&quot;</span>
