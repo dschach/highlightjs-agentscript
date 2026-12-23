@@ -28,8 +28,8 @@ function agentscript(hljs) {
   const IDENT_RE = /[A-Za-z_]\w*/;
   const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
   const NAMED_BLOCKS = ["start_agent", "subagent", "topic", "connected_subagent", "connection", "modality"];
-  const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "language", "model_config", "processors"];
-  const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "currency", "integer", "long", "id"];
+  const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "connection", "knowledge", "language", "model_config", "processors"];
+  const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "timestamp", "currency", "integer", "long", "id"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
     // The last 4 are the word operators from the Agent Script operator
@@ -100,6 +100,17 @@ function agentscript(hljs) {
   const WITH_PARAM = {
     match: [/\bwith/, /[ \t]+/, IDENT_RE],
     scope: { 1: "keyword", 3: "attr" }
+  };
+  const QUOTED_NAME_RE = /"[^"\n]*"/;
+  const WITH_QUOTED_PARAM = {
+    match: [/\bwith/, /[ \t]+/, QUOTED_NAME_RE, /(?=[ \t]*=(?!=))/],
+    scope: { 1: "keyword", 3: "attr" },
+    relevance: 0
+  };
+  const NEXT_WITH_PARAM = {
+    scope: "attr",
+    match: regex.concat(/(?=[A-Za-z_"])(?<=,[ \t]*)/, regex.either(IDENT_RE, QUOTED_NAME_RE), /(?=[ \t]*=(?!=))/),
+    relevance: 0
   };
   const PLACEHOLDER = {
     match: [/</, IDENT_RE, />/],
@@ -268,6 +279,11 @@ function agentscript(hljs) {
     match: regex.concat(LINE_START, /(?!(?:if|else)\b)/, IDENT_RE, /(?=[ \t]*:)/),
     relevance: 0
   };
+  const QUOTED_KEY = {
+    scope: "attr",
+    match: regex.concat(/(?=")(?<=^[ \t]*)/, QUOTED_NAME_RE, /(?=[ \t]*:)/),
+    relevance: 0
+  };
   const AGENT_KEY = {
     scope: "attr",
     match: regex.concat(
@@ -302,6 +318,9 @@ function agentscript(hljs) {
     contains: [
       COMMENT,
       URI_STRING,
+      // These 2 rules must be before STRING, because they can start with `"`.
+      QUOTED_KEY,
+      NEXT_WITH_PARAM,
       STRING,
       PROMPT,
       ARROW_PROMPT,
@@ -316,6 +335,7 @@ function agentscript(hljs) {
       LOGIC_ARROW,
       ASK_FOR,
       WITH_PARAM,
+      WITH_QUOTED_PARAM,
       ...EXPRESSION
     ]
   };

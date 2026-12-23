@@ -22,6 +22,9 @@
 <span class="hljs-keyword">language</span>:
     <span class="hljs-attr">default_locale</span>: <span class="hljs-string">&quot;en_US&quot;</span>
 
+<span class="hljs-keyword">knowledge</span>:
+    <span class="hljs-attr">citations_enabled</span>: <span class="hljs-literal">True</span>
+
 <span class="hljs-keyword">model_config</span>:
     <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultGPT41</span>&quot;</span>
     <span class="hljs-attr">params</span>:
@@ -31,6 +34,9 @@
 <span class="hljs-keyword">processors</span>:
     <span class="hljs-attr">model_config</span>:
         <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultGPT4OmniMini</span>&quot;</span>
+
+<span class="hljs-keyword">connection</span>:
+    <span class="hljs-attr">adaptive_response_allowed</span>: <span class="hljs-literal">False</span>
 
 <span class="hljs-keyword">connection</span> <span class="hljs-title">messaging</span>:
     <span class="hljs-attr">outbound_route_type</span>: <span class="hljs-string">&quot;OmniChannelFlow&quot;</span>
@@ -61,6 +67,8 @@
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Handle orders. Use #1 and @home in strings.&quot;</span>
     <span class="hljs-attr">system</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-string">&quot;Override the system instructions.&quot;</span>
+    <span class="hljs-attr">knowledge</span>:
+        <span class="hljs-attr">citations_enabled</span>: <span class="hljs-literal">False</span>
 
 <span class="hljs-keyword">topic</span> <span class="hljs-title">Legacy_Topic</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Deprecated block name.&quot;</span>
