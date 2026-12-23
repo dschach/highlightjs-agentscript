@@ -1,5 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>x2od/.github:renovate.jsonc"],
-  "ignorePaths": ["**/node_modules/**"]
+  "extends": [
+    "github>x2od/.github:renovate.jsonc",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "ignorePaths": ["**/node_modules/**"],
+  "packageRules": [
+    {
+      "description": "Actions are pinned to commit SHAs, so they need the updates that the shared preset turns off",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "enabled": true
+    },
+    {
+      "description": "Keep the x2od reusable workflow on its main branch",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["workflow"],
+      "pinDigests": false
+    }
+  ]
 }
