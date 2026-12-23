@@ -1,4 +1,4 @@
-![](./assets/salesforce_platform.png)
+![](https://raw.githubusercontent.com/dschach/highlightjs-agentscript/main/assets/salesforce_platform.png)
 
 # Agent Script for Highlight.js
 
@@ -38,7 +38,7 @@ The language name is `agentscript`. The alias `agent` matches the file extension
 
 The screenshot was captured from a webpage using `agentscript.min.js` from the `dist` folder and the main `highlight.min.js` library.
 (Code is from [Agent Script Recipes](https://developer.salesforce.com/sample-apps/agent-script-recipes))
-![Demo](assets/AgentscriptHighlighting.png)
+![Demo](https://raw.githubusercontent.com/dschach/highlightjs-agentscript/main/assets/AgentscriptHighlighting.png)
 
 ## Requirements
 
@@ -152,25 +152,13 @@ To run the Highlight.js markup tests for this grammar, clone this repository int
 
 ```bash
 git clone https://github.com/highlightjs/highlight.js.git
-```
-
-```bash
 cd highlight.js
 ```
 
 ```bash
 git clone https://github.com/dschach/highlightjs-agentscript.git extra/highlightjs-agentscript
-```
-
-```bash
 npm install
-```
-
-```bash
 npm run build
-```
-
-```bash
 ONLY_EXTRA=true npm run test-markup
 ```
 
