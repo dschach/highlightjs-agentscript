@@ -3,6 +3,7 @@
   "release-type": "node",
   "versioning": "prerelease",
   "prerelease": true,
+  "draft": true,
   "initial-version": "0.1.0-beta.1",
   "force-tag-creation": true,
   "include-v-in-tag": true,

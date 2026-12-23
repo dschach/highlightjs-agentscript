@@ -178,7 +178,7 @@ ONLY_EXTRA=true npm run test-markup
 - The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
 - The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
 
-After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and publishes a GitHub release. The same workflow then tests the released commit and stages the package on npm. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
+After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and makes a draft GitHub release. The same workflow then tests the released commit, stages the package on npm, attaches the 3 files in `dist` to the GitHub release, and publishes that release. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
 
 ### Demo and developer pages
 

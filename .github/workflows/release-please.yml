@@ -1,11 +1,18 @@
 # Release Please keeps a release pull request open against main. The pull request
 # holds the next version and the changelog. When it merges, Release Please tags the
-# version and publishes a GitHub release. Settings are in release-please-config.json
+# version and makes a draft GitHub release. Settings are in release-please-config.json
 # and .release-please-manifest.json.
 #
-# After a release, this workflow tests the released commit and stages it on npm.
-# A staged version is not public until a maintainer approves it on npm with 2FA:
+# Then this workflow tests the released commit and stages it on npm. A staged version
+# is not public until a maintainer approves it on npm with 2FA:
 # https://docs.npmjs.com/staged-publishing
+#
+# Last, it attaches the files in dist/ to the draft release and publishes it. The
+# release is immutable from then on, so the files must be attached before that.
+#
+# If a job fails for a temporary reason, run the failed jobs again. If the code must
+# change, delete the draft, reject the staged version, and release the next version.
+# The tag stays.
 #
 # npm trusts this repository and this file name, so there is no npm token. Keep both
 # the same as in the trusted publisher settings on npm:
@@ -32,6 +39,7 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       sha: ${{ steps.release.outputs.sha }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: "Run Release Please"
         id: release
@@ -136,3 +144,29 @@ jobs:
             *) tag=latest ;;
           esac
           npm stage publish --ignore-scripts --provenance --access public --tag "$tag"
+
+  # This job comes last, because a published release cannot change, but a staged npm
+  # version can be rejected. It installs no dependencies and runs no code from the
+  # repository, so no other code can use the write permission.
+  publish-release:
+    needs: [release-please, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # attach files to the release and publish it
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+    steps:
+      - name: "Checkout the released commit"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+          persist-credentials: false
+
+      # --clobber replaces files from an earlier attempt, so the job can run again.
+      - name: "Attach the built files to the draft release"
+        run: gh release upload "$TAG" dist/agentscript.min.js dist/agentscript.es.min.js dist/agentscript.cjs --clobber
+
+      - name: "Publish the release"
+        run: gh release edit "$TAG" --draft=false
