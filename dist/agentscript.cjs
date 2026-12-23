@@ -32,10 +32,9 @@ function agentscript(hljs) {
   const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "currency", "integer", "long", "id"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
-    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate"],
-    // The word operators from the Agent Script operator reference:
-    // `and`, `or`, `not`, and `is`. OPERATOR matches `is not` as 1 operator.
-    operator: ["and", "or", "not", "is"],
+    // The last 4 are the word operators from the Agent Script operator
+    // reference. IS_NOT matches `is not` as 1 keyword.
+    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate", "and", "or", "not", "is"],
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
@@ -87,7 +86,12 @@ function agentscript(hljs) {
   };
   const OPERATOR = {
     scope: "operator",
-    match: /\bis[ \t]+not\b|==|!=|<=|>=|<|>|=|\+|-/,
+    match: /==|!=|<=|>=|<|>|=|\+|-/,
+    relevance: 0
+  };
+  const IS_NOT = {
+    scope: "keyword",
+    match: /\bis[ \t]+not\b/,
     relevance: 0
   };
   const ASK_FOR = {
@@ -124,6 +128,7 @@ function agentscript(hljs) {
     FUNCTION_CALL,
     NAMED_ARGUMENT,
     NUMBER,
+    IS_NOT,
     OPERATOR,
     PUNCTUATION
   ];

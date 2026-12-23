@@ -29,10 +29,9 @@ export default function agentscript(hljs) {
 
 	const KEYWORDS = {
 		$pattern: /\b[A-Za-z_]+\b/,
-		keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate'],
-		// The word operators from the Agent Script operator reference:
-		// `and`, `or`, `not`, and `is`. OPERATOR matches `is not` as 1 operator.
-		operator: ['and', 'or', 'not', 'is'],
+		// The last 4 are the word operators from the Agent Script operator
+		// reference. IS_NOT matches `is not` as 1 keyword.
+		keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate', 'and', 'or', 'not', 'is'],
 		literal: ['True', 'False', 'None']
 	};
 
@@ -116,7 +115,15 @@ export default function agentscript(hljs) {
 	// `=` assigns a value in `set` and `with`.
 	const OPERATOR = {
 		scope: 'operator',
-		match: /\bis[ \t]+not\b|==|!=|<=|>=|<|>|=|\+|-/,
+		match: /==|!=|<=|>=|<|>|=|\+|-/,
+		relevance: 0
+	};
+
+	// `is not` is 1 operator with 2 words. Like `and`, `or`, `not`, and `is`, it
+	// is a keyword.
+	const IS_NOT = {
+		scope: 'keyword',
+		match: /\bis[ \t]+not\b/,
 		relevance: 0
 	};
 
@@ -171,6 +178,7 @@ export default function agentscript(hljs) {
 		FUNCTION_CALL,
 		NAMED_ARGUMENT,
 		NUMBER,
+		IS_NOT,
 		OPERATOR,
 		PUNCTUATION
 	];
