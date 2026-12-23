@@ -29,14 +29,15 @@
     "src"
   ],
   "keywords": [
-    "agentscript",
+    "agent script",
     "agent-script",
     "agentforce",
+    "agentscript",
     "aiforce",
-    "salesforce",
-    "hljs",
+    "highlight.js",
     "highlightjs",
-    "highlight.js"
+    "hljs",
+    "salesforce"
   ],
   "scripts": {
     "build": "node scripts/build.js",
