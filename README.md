@@ -24,10 +24,10 @@ Agent Script is the language for building agents in Agentforce Builder. Script c
 
 The grammar follows the Agent Script documentation from Salesforce. It highlights:
 
-- Top-level blocks (`system`, `config`, `variables`, `language`, and others) and named blocks (`start_agent`, `subagent`, `topic`, `connected_subagent`, `connection`, and `modality`).
+- Top-level blocks (`system`, `config`, `variables`, `language`, and others) and named blocks (`start_agent`, `subagent`, its old name `topic`, `connected_subagent`, `connection`, and `modality`).
 - Property keys, strings, numbers, `True`, `False`, `None`, and `#` comments.
 - Variable declarations with `mutable`, `linked`, and types such as `string`, `number`, and `list[object]`.
-- Logic instructions after `->`: `if`, `else if`, `else`, `run`, `with`, `set`, `transition to`, `available when`, `when`, and the comparison, logical, and arithmetic operators.
+- Logic instructions after `->`: `if`, `else if`, `else`, `run`, `with`, `set`, `transition to`, `available when`, `when`, `ask for`, and the comparison, logical, and arithmetic operators.
 - Resource references such as `@variables.order_id`, `@actions.get_order`, `@utils.transition`, and `@system_variables.user_input`.
 - Prompt instructions and multiline strings that start with `|`, with `{!...}` expressions inside them.
 - The slot-fill token `...` and the built-in functions `len`, `max`, `min`, `to_json`, `json_path`, and `concat`.
@@ -45,7 +45,11 @@ The screenshot was captured from a webpage using `agentscript.min.js` from the `
 - Highlight.js 11.3.0 or later.
 - A JavaScript engine with regular expression lookbehind. The grammar uses lookbehind to find keys, types, and prompt markers at the start of a line. Safari supports lookbehind from version 16.4.
 
-This package is not published to npm yet. Until it is, install it from a local folder or a Git URL. The examples below use the package name from `package.json`.
+## Installation
+
+```bash
+npm install highlight.js highlightjs-agentscript
+```
 
 ## Usage
 
@@ -54,8 +58,8 @@ This package is not published to npm yet. Until it is, install it from a local f
 Load this grammar after Highlight.js. The file in `dist` registers itself when it loads.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/styles/github.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/highlight.min.js"></script>
 <script src="/path/to/agentscript.min.js"></script>
 <script>
   hljs.highlightAll();
@@ -72,7 +76,7 @@ Mark each code block with the language:
 
 ### From the UNPKG CDN
 
-When the package is on npm, a web page can load the browser build from [UNPKG](https://unpkg.com):
+A web page can also load the browser build from [UNPKG](https://unpkg.com):
 
 ```html
 <script src="https://unpkg.com/highlightjs-agentscript/dist/agentscript.min.js"></script>
@@ -107,7 +111,7 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 
 | Agent Script                                                                 | Scope                   |
 | ---------------------------------------------------------------------------- | ----------------------- |
-| Block keywords, logic keywords, `mutable`, and `linked`                      | `keyword`               |
+| Block keywords, logic keywords, `mutable`, `linked`, and `escalate`          | `keyword`               |
 | Block names, such as `Order_Management` in `subagent Order_Management:`      | `title`                 |
 | Property keys, and input names after `with`                                  | `attr`                  |
 | Types                                                                        | `type`                  |
@@ -119,6 +123,8 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 | Comparison, logical, arithmetic, and grouping operators                      | `operator`              |
 | `->`, `\|`, and the `( )` of a function call                                 | `punctuation`           |
 | `True`, `False`, and `None`                                                  | `literal`               |
+| Numbers                                                                      | `number`                |
+| `#` comments                                                                 | `comment`               |
 | `...`                                                                        | `symbol`                |
 | Function names before `(`, such as `concat`, `len`, and `json_path`          | `title.function.invoke` |
 | The name after `@system_variables.`, such as `.user_input`                   | `built_in`              |
@@ -126,7 +132,7 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 
 ## Development
 
-Development needs Node.js 20.19 or later in the 20 line, or 22.12 or later, because Mocha 12 needs those versions.
+Development needs Node.js 22.22.1 or later, because lint-staged 17 needs that version. The CI jobs use the version in `.node-version`.
 
 ```bash
 npm install
@@ -169,7 +175,9 @@ ONLY_EXTRA=true npm run test-markup
 - The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
 - The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
 
-Release Please opens a release pull request after each push to `main`. When that pull request merges, it tags the version, writes `CHANGELOG.md`, and publishes a GitHub release. Renovate opens version updates, and Dependabot opens security updates only.
+After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and publishes a GitHub release. The same workflow then tests the released commit and stages the package on npm. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
+
+### Demo and developer pages
 
 To see the grammar in a browser, serve the repository folder and open `demo/index.html`. The demo page loads `dist/agentscript.min.js`:
 
