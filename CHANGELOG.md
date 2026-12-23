@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.0-beta.4](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.3...v0.1.0-beta.4) (2026-12-23)
+
+
+### ✨ Features
+
+* **grammar:** highlight more blocks, types, and input names ([#22](https://github.com/dschach/highlightjs-agentscript/issues/22)) ([b053d3a](https://github.com/dschach/highlightjs-agentscript/commit/b053d3a873c3c68b98bec16b6312b3fd7f715b2b))
+
+
+### 🐛 Bug Fixes
+
+* **developer:** show the correct build command ([b053d3a](https://github.com/dschach/highlightjs-agentscript/commit/b053d3a873c3c68b98bec16b6312b3fd7f715b2b))
+
+
+### 👷 Continuous Integration
+
+* **release:** check the minified files before a release ([b053d3a](https://github.com/dschach/highlightjs-agentscript/commit/b053d3a873c3c68b98bec16b6312b3fd7f715b2b))
+
 ## [0.1.0-beta.3](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.2...v0.1.0-beta.3) (2026-12-23)
 
 
