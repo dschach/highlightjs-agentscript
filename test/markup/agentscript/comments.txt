@@ -1,0 +1,38 @@
+# A comment in column 0
+config: # after a key
+    developer_name: "Demo #1" # after a value
+    # on its own line
+    description: |
+        # Heading: the first line after the pipe is text
+        Text.
+        # The last line is text.
+    # The prompt is complete, so this is a comment.
+    agent_label: "Demo"
+
+subagent Demo:
+    reasoning:
+        instructions: -> # after an arrow
+            # before a prompt
+            | # Rules: text on the line of the pipe
+              Greet the user. # text
+              # text at the same indentation
+                  # deeper text
+             # text that is 1 space deeper than the pipe
+              Ask for order #{!@variables.order_id} # text
+              # text
+            # between 2 prompts: a comment
+            | Say hello.
+
+            # after a blank line: a comment
+              # after that comment: also a comment
+            if @variables.verified == True: # after a condition
+                | Say thank you.
+            # after the block: a comment
+            | The prompt continues.
+            # text, because deeper text follows
+        # text, for the same reason
+
+              This line continues the prompt.
+        # The prompt is complete: a comment
+        actions:
+            escalate: @utils.escalate

@@ -26,20 +26,18 @@ module.exports = __toCommonJS(agentscript_exports);
 function agentscript(hljs) {
   const regex = hljs.regex;
   const IDENT_RE = /[A-Za-z_]\w*/;
-  const LINE_START = /(?<=^[ \t]*(?:-[ \t]+)?)/;
+  const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
   const NAMED_BLOCKS = ["start_agent", "subagent", "topic", "connected_subagent", "connection", "modality"];
   const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "language", "model_config", "processors"];
   const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "currency", "integer", "long", "id"];
   const KEYWORDS = {
     $pattern: /\b[A-Za-z_]+\b/,
-    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate"],
-    // The word operators from the Agent Script operator reference:
-    // `and`, `or`, `not`, and `is`. OPERATOR matches `is not` as 1 operator.
-    operator: ["and", "or", "not", "is"],
+    // The last 4 are the word operators from the Agent Script operator
+    // reference. IS_NOT matches `is not` as 1 keyword.
+    keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate", "and", "or", "not", "is"],
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
-  const PROMPT_COMMENT = hljs.COMMENT(/(?<=^[ \t]*)#/, /$/, { relevance: 0 });
   const NUMBER = {
     scope: "number",
     match: /\b\d+(?:\.\d+)?\b/,
@@ -49,7 +47,13 @@ function agentscript(hljs) {
     //scope: 'variable.language',
     scope: "variable.constant",
     match: regex.concat(/@/, IDENT_RE),
-    relevance: 2
+    // Decorators, annotations, and mentions in other languages look the same.
+    relevance: 0
+  };
+  const KNOWN_NAMESPACE = {
+    scope: "variable.constant",
+    match: /@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
+    relevance: 10
   };
   const ESCALATE = {
     match: [/(?<=@utils)\./, /escalate\b/],
@@ -76,12 +80,17 @@ function agentscript(hljs) {
   };
   const LOGIC_ARROW = {
     scope: "punctuation",
-    match: /(?<=:[ \t]*)->/,
-    relevance: 5
+    match: /(?=->)(?<=:[ \t]*)->/,
+    relevance: 2
   };
   const OPERATOR = {
     scope: "operator",
-    match: /\bis[ \t]+not\b|==|!=|<=|>=|<|>|=|\+|-/,
+    match: /==|!=|<=|>=|<|>|=|\+|-/,
+    relevance: 0
+  };
+  const IS_NOT = {
+    scope: "keyword",
+    match: /\bis[ \t]+not\b/,
     relevance: 0
   };
   const ASK_FOR = {
@@ -104,10 +113,24 @@ function agentscript(hljs) {
   };
   const NAMED_ARGUMENT = {
     scope: "params",
-    match: regex.concat(/(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
+    match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
     relevance: 0
   };
-  const EXPRESSION = [PLACEHOLDER, SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, PUNCTUATION];
+  const EXPRESSION = [
+    PLACEHOLDER,
+    SLOT_FILL,
+    KNOWN_NAMESPACE,
+    RESOURCE_NAMESPACE,
+    ESCALATE,
+    SYSTEM_VARIABLE,
+    PROPERTY,
+    FUNCTION_CALL,
+    NAMED_ARGUMENT,
+    NUMBER,
+    IS_NOT,
+    OPERATOR,
+    PUNCTUATION
+  ];
   const INTERPOLATION = {
     scope: "subst",
     begin: /\{!/,
@@ -126,7 +149,7 @@ function agentscript(hljs) {
   };
   const URI_STRING = {
     scope: "string",
-    begin: regex.concat(/(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
+    begin: regex.concat(/(?=")(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
     end: /"/,
     illegal: /\n/,
     contains: [
@@ -180,9 +203,19 @@ function agentscript(hljs) {
     const lineStart = text.lastIndexOf("\n", index - 1) + 1;
     return /^[ \t]*/.exec(text.slice(lineStart))[0].length;
   }
+  function nextContent(text, index) {
+    const line = /[^\n]*(?:\n[ \t\r]*|$)/y;
+    line.lastIndex = index;
+    while (line.lastIndex < text.length) {
+      line.test(text);
+      const char = text[line.lastIndex];
+      if (char !== "#" && char !== "\n" && char !== void 0) return line.lastIndex;
+    }
+    return -1;
+  }
   const PROMPT = {
     scope: "string",
-    begin: regex.concat(/(?<=^[ \t]*|:[ \t]*)/, /\|/),
+    begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
     beginScope: "punctuation",
     // A newline and the indentation of the next non-blank line, or the
     // last newline of the input. The end must not be zero width: a
@@ -191,19 +224,26 @@ function agentscript(hljs) {
     returnEnd: true,
     "on:begin": (match, response) => {
       response.data._indent = indentAt(match.input, match.index);
+      response.data._textUntil = 0;
     },
     "on:end": (match, response) => {
-      const atEndOfInput = match.index + match[0].length === match.input.length;
-      if (!atEndOfInput && match[0].length - 1 > response.data._indent) {
-        response.ignoreMatch();
+      const { data } = response;
+      const nextLine = match.index + match[0].length;
+      if (nextLine === match.input.length) return;
+      let continues = match[0].length - 1 > data._indent || nextLine <= data._textUntil;
+      if (!continues && match.input[nextLine] === "#") {
+        const content = nextContent(match.input, nextLine);
+        continues = content !== -1 && indentAt(match.input, content) > data._indent;
+        if (continues) data._textUntil = content;
       }
+      if (continues) response.ignoreMatch();
     },
-    contains: [PROMPT_COMMENT, INTERPOLATION],
-    relevance: 2
+    contains: [INTERPOLATION],
+    relevance: 0
   };
   const ARROW_PROMPT = {
     scope: "string",
-    begin: /(?<=:[ \t]*->[ \t]+)(?=[^\s#|])/,
+    begin: /(?=[^\s#|])(?<=:[ \t]*->[ \t]+)/,
     end: /$/,
     contains: [INTERPOLATION],
     relevance: 0
@@ -212,6 +252,11 @@ function agentscript(hljs) {
     match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
     scope: { 2: "keyword", 4: "title" },
     relevance: 5
+  };
+  const AGENT_BLOCK = {
+    ...NAMED_BLOCK,
+    match: [LINE_START, /start_agent|(?:connected_)?subagent|modality/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+    relevance: 10
   };
   const TOP_LEVEL_BLOCK = {
     scope: "keyword",
@@ -223,15 +268,28 @@ function agentscript(hljs) {
     match: regex.concat(LINE_START, /(?!(?:if|else)\b)/, IDENT_RE, /(?=[ \t]*:)/),
     relevance: 0
   };
+  const AGENT_KEY = {
+    scope: "attr",
+    match: regex.concat(
+      LINE_START,
+      /(?:before_reasoning|after_reasoning|developer_name|agent_label|agent_type|default_agent_user|require_user_confirmation|is_displayable|is_used_by_planner|filter_from_agent|include_in_progress_indicator|progress_indicator_message|adaptive_response_allowed|additional_locales)(?=[ \t]*:)/
+    ),
+    relevance: 10
+  };
+  const DECLARATION = {
+    scope: "keyword",
+    match: /(?=[ml])(?<=:[ \t]*)(?:mutable|linked)(?=[ \t]+[a-z])|\bavailable(?=[ \t]+when\b)/,
+    relevance: 10
+  };
   const LIST_BULLET = {
     scope: "bullet",
-    match: /(?<=^[ \t]*)-(?=[ \t])/,
+    match: /(?=-)(?<=^[ \t]*)-(?=[ \t])/,
     relevance: 0
   };
   const TYPE = {
     scope: "type",
     match: regex.concat(
-      /(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
+      /(?=[a-z])(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
       regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
     ),
     relevance: 0
@@ -241,7 +299,25 @@ function agentscript(hljs) {
     aliases: ["agentscript", "agent"],
     case_insensitive: false,
     keywords: KEYWORDS,
-    contains: [COMMENT, URI_STRING, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
+    contains: [
+      COMMENT,
+      URI_STRING,
+      STRING,
+      PROMPT,
+      ARROW_PROMPT,
+      AGENT_BLOCK,
+      NAMED_BLOCK,
+      TOP_LEVEL_BLOCK,
+      LIST_BULLET,
+      AGENT_KEY,
+      KEY,
+      DECLARATION,
+      TYPE,
+      LOGIC_ARROW,
+      ASK_FOR,
+      WITH_PARAM,
+      ...EXPRESSION
+    ]
   };
 }
 module.exports = module.exports.default;

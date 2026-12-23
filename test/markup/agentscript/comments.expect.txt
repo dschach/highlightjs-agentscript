@@ -1,0 +1,38 @@
+<span class="hljs-comment"># A comment in column 0</span>
+<span class="hljs-keyword">config</span>: <span class="hljs-comment"># after a key</span>
+    <span class="hljs-attr">developer_name</span>: <span class="hljs-string">&quot;Demo #1&quot;</span> <span class="hljs-comment"># after a value</span>
+    <span class="hljs-comment"># on its own line</span>
+    <span class="hljs-attr">description</span>: <span class="hljs-string"><span class="hljs-punctuation">|</span>
+        # Heading: the first line after the pipe is text
+        Text.
+        # The last line is text.</span>
+    <span class="hljs-comment"># The prompt is complete, so this is a comment.</span>
+    <span class="hljs-attr">agent_label</span>: <span class="hljs-string">&quot;Demo&quot;</span>
+
+<span class="hljs-keyword">subagent</span> <span class="hljs-title">Demo</span>:
+    <span class="hljs-attr">reasoning</span>:
+        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span> <span class="hljs-comment"># after an arrow</span>
+            <span class="hljs-comment"># before a prompt</span>
+            <span class="hljs-string"><span class="hljs-punctuation">|</span> # Rules: text on the line of the pipe
+              Greet the user. # text
+              # text at the same indentation
+                  # deeper text
+             # text that is 1 space deeper than the pipe
+              Ask for order #<span class="hljs-subst">{!<span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.order_id</span>}</span> # text
+              # text</span>
+            <span class="hljs-comment"># between 2 prompts: a comment</span>
+            <span class="hljs-string"><span class="hljs-punctuation">|</span> Say hello.
+</span>
+            <span class="hljs-comment"># after a blank line: a comment</span>
+              <span class="hljs-comment"># after that comment: also a comment</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.verified</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>: <span class="hljs-comment"># after a condition</span>
+                <span class="hljs-string"><span class="hljs-punctuation">|</span> Say thank you.</span>
+            <span class="hljs-comment"># after the block: a comment</span>
+            <span class="hljs-string"><span class="hljs-punctuation">|</span> The prompt continues.
+            # text, because deeper text follows
+        # text, for the same reason
+
+              This line continues the prompt.</span>
+        <span class="hljs-comment"># The prompt is complete: a comment</span>
+        <span class="hljs-attr">actions</span>:
+            <span class="hljs-attr">escalate</span>: <span class="hljs-variable constant_">@utils</span>.<span class="hljs-keyword">escalate</span>

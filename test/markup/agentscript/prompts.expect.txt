@@ -30,7 +30,7 @@
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> Greet the user and tell them that you sent a verification code.
-              <span class="hljs-comment"># This prompt has 2 tools that the LLM can choose to run.</span>
+              # This prompt has 2 tools that the LLM can choose to run.
               Ask the user for the code and verify it using <span class="hljs-subst">{!<span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.validate_verification_code</span>}</span>.
 </span>
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Capture</span>:
