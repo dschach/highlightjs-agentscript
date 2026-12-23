@@ -1,4 +1,4 @@
-/*! `agentscript` grammar compiled for Highlight.js 11.12.0 */
+/*! `agentscript` grammar compiled for Highlight.js 11.13.0 */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
