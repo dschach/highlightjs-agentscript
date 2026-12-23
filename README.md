@@ -25,7 +25,7 @@ Agent Script is the language for building agents in Agentforce Builder. Script c
 The grammar follows the Agent Script documentation from Salesforce. It highlights:
 
 - Top-level blocks (`system`, `config`, `variables`, `language`, and others) and named blocks (`start_agent`, `subagent`, its old name `topic`, `connected_subagent`, `connection`, and `modality`).
-- Property keys, strings, numbers, `True`, `False`, `None`, and `#` comments.
+- Property keys, strings, numbers, `True`, `False`, `None`, and `#` comments. A `#` in prompt text is text, not a comment, because Agent Script sends it to the LLM.
 - Variable declarations with `mutable`, `linked`, and types such as `string`, `number`, and `list[object]`.
 - Logic instructions after `->`: `if`, `else if`, `else`, `run`, `with`, `set`, `transition to`, `available when`, `when`, `ask for`, and the comparison, logical, and arithmetic operators.
 - Resource references such as `@variables.order_id`, `@actions.get_order`, `@utils.transition`, and `@system_variables.user_input`.

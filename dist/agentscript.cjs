@@ -38,7 +38,6 @@ function agentscript(hljs) {
     literal: ["True", "False", "None"]
   };
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
-  const PROMPT_COMMENT = hljs.COMMENT(/(?=#)(?<=^[ \t]*)#/, /$/, { relevance: 0 });
   const NUMBER = {
     scope: "number",
     match: /\b\d+(?:\.\d+)?\b/,
@@ -204,6 +203,16 @@ function agentscript(hljs) {
     const lineStart = text.lastIndexOf("\n", index - 1) + 1;
     return /^[ \t]*/.exec(text.slice(lineStart))[0].length;
   }
+  function nextContent(text, index) {
+    const line = /[^\n]*(?:\n[ \t\r]*|$)/y;
+    line.lastIndex = index;
+    while (line.lastIndex < text.length) {
+      line.test(text);
+      const char = text[line.lastIndex];
+      if (char !== "#" && char !== "\n" && char !== void 0) return line.lastIndex;
+    }
+    return -1;
+  }
   const PROMPT = {
     scope: "string",
     begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
@@ -215,14 +224,21 @@ function agentscript(hljs) {
     returnEnd: true,
     "on:begin": (match, response) => {
       response.data._indent = indentAt(match.input, match.index);
+      response.data._textUntil = 0;
     },
     "on:end": (match, response) => {
-      const atEndOfInput = match.index + match[0].length === match.input.length;
-      if (!atEndOfInput && match[0].length - 1 > response.data._indent) {
-        response.ignoreMatch();
+      const { data } = response;
+      const nextLine = match.index + match[0].length;
+      if (nextLine === match.input.length) return;
+      let continues = match[0].length - 1 > data._indent || nextLine <= data._textUntil;
+      if (!continues && match.input[nextLine] === "#") {
+        const content = nextContent(match.input, nextLine);
+        continues = content !== -1 && indentAt(match.input, content) > data._indent;
+        if (continues) data._textUntil = content;
       }
+      if (continues) response.ignoreMatch();
     },
-    contains: [PROMPT_COMMENT, INTERPOLATION],
+    contains: [INTERPOLATION],
     relevance: 0
   };
   const ARROW_PROMPT = {

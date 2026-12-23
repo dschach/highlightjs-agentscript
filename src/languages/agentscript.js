@@ -37,10 +37,6 @@ export default function agentscript(hljs) {
 
 	const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
 
-	// A line in prompt text that starts with `#` is a comment. A `#` later in
-	// the line, as in `order #1234`, is text.
-	const PROMPT_COMMENT = hljs.COMMENT(/(?=#)(?<=^[ \t]*)#/, /$/, { relevance: 0 });
-
 	const NUMBER = {
 		scope: 'number',
 		match: /\b\d+(?:\.\d+)?\b/,
@@ -276,6 +272,25 @@ export default function agentscript(hljs) {
 		return /^[ \t]*/.exec(text.slice(lineStart))[0].length;
 	}
 
+	/**
+	 * Gets the position of the first character after a `#` line that is not in a
+	 * blank line or another `#` line. Returns -1 if there is none.
+	 *
+	 * @param {string} text
+	 * @param {number} index
+	 * @returns {number}
+	 */
+	function nextContent(text, index) {
+		const line = /[^\n]*(?:\n[ \t\r]*|$)/y;
+		line.lastIndex = index;
+		while (line.lastIndex < text.length) {
+			line.test(text);
+			const char = text[line.lastIndex];
+			if (char !== '#' && char !== '\n' && char !== undefined) return line.lastIndex;
+		}
+		return -1;
+	}
+
 	// Prompt instructions and multiline strings start with `|`:
 	//
 	//     | Greet the user.            (a prompt line)
@@ -285,6 +300,11 @@ export default function agentscript(hljs) {
 	//
 	// The text continues on each line that is indented deeper than the line
 	// with the `|`. It stops at the first non-blank line that is not.
+	//
+	// A `#` in the text is text, also at the start of a line. The official parser
+	// (https://github.com/salesforce/agentscript) sends it to the LLM. A `#` line
+	// that is not deeper than the `|` line is a comment only when the prompt does
+	// not continue after it.
 	const PROMPT = {
 		scope: 'string',
 		begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
@@ -296,15 +316,24 @@ export default function agentscript(hljs) {
 		returnEnd: true,
 		'on:begin': (match, response) => {
 			response.data._indent = indentAt(match.input, match.index);
+			response.data._textUntil = 0;
 		},
 		'on:end': (match, response) => {
-			const atEndOfInput = match.index + match[0].length === match.input.length;
+			const { data } = response;
+			const nextLine = match.index + match[0].length;
+			if (nextLine === match.input.length) return;
 			// match[0] is the newline plus the indentation of the next line.
-			if (!atEndOfInput && match[0].length - 1 > response.data._indent) {
-				response.ignoreMatch();
+			let continues = match[0].length - 1 > data._indent || nextLine <= data._textUntil;
+			if (!continues && match.input[nextLine] === '#') {
+				// Find the next line that is not blank and does not start with `#`.
+				// Keep its position, so that a run of `#` lines is read only 1 time.
+				const content = nextContent(match.input, nextLine);
+				continues = content !== -1 && indentAt(match.input, content) > data._indent;
+				if (continues) data._textUntil = content;
 			}
+			if (continues) response.ignoreMatch();
 		},
-		contains: [PROMPT_COMMENT, INTERPOLATION],
+		contains: [INTERPOLATION],
 		relevance: 0
 	};
 
