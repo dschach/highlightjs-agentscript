@@ -75,6 +75,11 @@ jobs:
       - name: "Check that dist/ matches the source"
         run: git diff --exit-code -- dist/
 
+      # `npm test` builds only dist/agentscript.cjs, so the step above does not find an
+      # old minified file. This step builds the 2 minified files and compares them.
+      - name: "Check that the minified files match the CDN build"
+        run: npm run build:cdn -- --check
+
   # This job publishes the committed files. It installs no dependencies and runs no
   # package scripts, so no other code can use the npm identity.
   stage:

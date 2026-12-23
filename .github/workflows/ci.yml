@@ -50,35 +50,23 @@ jobs:
         run: git diff --exit-code -- dist/
 
   # The minified files in dist/ come from the Highlight.js CDN build, as in the
-  # highlightjs/highlightjs-grammar-template repository. This job puts this
-  # repository in the extra/ folder of a Highlight.js checkout, runs that build,
-  # and fails if the committed files differ from what it makes.
+  # highlightjs/highlightjs-grammar-template repository. This job runs that build and
+  # fails if the committed files differ from what it makes. It uses the Highlight.js
+  # version that the files name, so a new Highlight.js release cannot make it fail.
   extra-build:
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: "Check out Highlight.js"
+      - name: "Checkout source code"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: highlightjs/highlight.js
-
-      - name: "Check out this repository into extra/"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: extra/highlightjs-agentscript
 
       - name: "Set up Node.js"
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: extra/highlightjs-agentscript/.node-version
-          cache: npm
+          node-version-file: .node-version
+          package-manager-cache: false
 
-      - name: "Install the Highlight.js dependencies"
-        run: npm ci
-
-      - name: "Run the Highlight.js CDN build"
-        run: node tools/build.js -t cdn
-
+      # The script needs no dependencies of this repository.
       - name: "Check that the minified files match the CDN build"
-        run: git -C extra/highlightjs-agentscript diff --exit-code -- dist/agentscript.min.js dist/agentscript.es.min.js
+        run: npm run build:cdn -- --check
