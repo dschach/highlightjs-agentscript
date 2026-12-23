@@ -505,17 +505,27 @@
 				saveSettings();
 			}
 
-			async function loadSample() {
-				// Every Agent Script code block from the Agent Script documentation.
-				// Git ignores this file. If it is not there, the button does nothing.
-				let response;
+			async function fetchText(url) {
 				try {
-					response = await fetch("agentscript-doc-samples.agent");
+					const response = await fetch(url);
+					return response.ok ? await response.text() : null;
 				} catch {
-					return;
+					return null;
 				}
-				if (!response.ok) return;
-				source.value = await response.text();
+			}
+
+			async function loadSample() {
+				// First choice: every .agent file from trailheadapps/agent-script-recipes.
+				let sample = await fetchText("agent-script-recipes-all.agent");
+				if (sample === null) {
+					// If that file is not there, use the sample agent from the demo page.
+					const html = await fetchText("../demo/index.html");
+					if (html === null) return;
+					const demo = new DOMParser().parseFromString(html, "text/html");
+					sample = demo.querySelector("pre > code.language-agentscript")?.textContent;
+					if (!sample) return;
+				}
+				source.value = sample;
 				languageSelect.value = "agentscript";
 				update();
 			}

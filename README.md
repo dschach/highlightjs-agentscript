@@ -198,17 +198,20 @@ The page loads the grammar from `src/languages/agentscript.js` by default, so yo
 
 ### Files
 
-| Path                           | Contents                                                   |
-| ------------------------------ | ---------------------------------------------------------- |
-| `src/languages/agentscript.js` | The language definition (ES module)                        |
-| `dist/agentscript.min.js`      | Browser build that registers itself with the global `hljs` |
-| `dist/agentscript.es.min.js`   | ES module build                                            |
-| `dist/agentscript.cjs`         | CommonJS build                                             |
-| `test/markup/agentscript`      | Markup tests                                               |
-| `test/detect/agentscript`      | Language detection tests                                   |
-| `demo/index.html`              | Demo page                                                  |
-| `tools/developer.html`         | Developer page                                             |
+| Path                                   | Contents                                                   |
+| -------------------------------------- | ---------------------------------------------------------- |
+| `src/languages/agentscript.js`         | The language definition (ES module)                        |
+| `dist/agentscript.min.js`              | Browser build that registers itself with the global `hljs` |
+| `dist/agentscript.es.min.js`           | ES module build                                            |
+| `dist/agentscript.cjs`                 | CommonJS build                                             |
+| `test/markup/agentscript`              | Markup tests                                               |
+| `test/detect/agentscript`              | Language detection tests                                   |
+| `demo/index.html`                      | Demo page                                                  |
+| `tools/developer.html`                 | Developer page                                             |
+| `tools/agent-script-recipes-all.agent` | Sample for the developer page                              |
 
 ## License
 
 [MIT](LICENSE)
+
+`tools/agent-script-recipes-all.agent` is not under the MIT license. It has the `.agent` files from [trailheadapps/agent-script-recipes](https://github.com/trailheadapps/agent-script-recipes), under the [Apache License 2.0](tools/agent-script-recipes-LICENSE.txt).
