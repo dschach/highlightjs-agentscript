@@ -169,6 +169,39 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
+	// `"flow://Get_Order"` after `target:`, and `"model://..."` after `model:`.
+	// The key and the `://` give the context, so there is no list of schemes:
+	// Salesforce adds schemes, and its documentation does not name them all.
+	// The quotes stay `string`. A value with no `://` is a STRING.
+	const URI_STRING = {
+		scope: 'string',
+		begin: regex.concat(/(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
+		end: /"/,
+		illegal: /\n/,
+		contains: [
+			{
+				// `https://example.com`: a web address, not a Salesforce scheme.
+				// This rule must be first, because the scheme rule also matches it.
+				scope: 'link',
+				match: /(?<=")https?:\/\/[^"\n]*/,
+				relevance: 0
+			},
+			{
+				// `flow://`
+				scope: 'built_in',
+				match: /(?<=")[A-Za-z]\w*:\/\//,
+				relevance: 0
+			},
+			{
+				// `Get_Order`, `Namespace__Get_Order`, or `Server/tool`
+				scope: 'title.class',
+				match: /(?<=:\/\/)[^"\n]+/,
+				relevance: 0
+			}
+		],
+		relevance: 0
+	};
+
 	// `( )` that group a condition are the grouping operator:
 	// `(@variables.x or @variables.y) and @variables.z`.
 	const GROUP = {
@@ -301,6 +334,6 @@ export default function agentscript(hljs) {
 		aliases: ['agentscript', 'agent'],
 		case_insensitive: false,
 		keywords: KEYWORDS,
-		contains: [COMMENT, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
+		contains: [COMMENT, URI_STRING, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
 	};
 }

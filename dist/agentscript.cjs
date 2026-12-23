@@ -124,6 +124,34 @@ function agentscript(hljs) {
     contains: [hljs.BACKSLASH_ESCAPE, INTERPOLATION],
     relevance: 0
   };
+  const URI_STRING = {
+    scope: "string",
+    begin: regex.concat(/(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
+    end: /"/,
+    illegal: /\n/,
+    contains: [
+      {
+        // `https://example.com`: a web address, not a Salesforce scheme.
+        // This rule must be first, because the scheme rule also matches it.
+        scope: "link",
+        match: /(?<=")https?:\/\/[^"\n]*/,
+        relevance: 0
+      },
+      {
+        // `flow://`
+        scope: "built_in",
+        match: /(?<=")[A-Za-z]\w*:\/\//,
+        relevance: 0
+      },
+      {
+        // `Get_Order`, `Namespace__Get_Order`, or `Server/tool`
+        scope: "title.class",
+        match: /(?<=:\/\/)[^"\n]+/,
+        relevance: 0
+      }
+    ],
+    relevance: 0
+  };
   const GROUP = {
     begin: /(?<![\w\])])\(/,
     end: /\)/,
@@ -213,7 +241,7 @@ function agentscript(hljs) {
     aliases: ["agentscript", "agent"],
     case_insensitive: false,
     keywords: KEYWORDS,
-    contains: [COMMENT, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
+    contains: [COMMENT, URI_STRING, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
   };
 }
 module.exports = module.exports.default;
