@@ -155,15 +155,7 @@ The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`
 npm run build:cdn
 ```
 
-The CDN build is in the Highlight.js repository, not in the npm package. The script gets the latest Highlight.js release in `node_modules/.cache/highlight.js`. Then it runs the CDN build on `src/` and copies the 2 files into `dist`.
-
-To check the committed files and change nothing, run:
-
-```bash
-npm run build:cdn -- --check
-```
-
-The first line of each minified file names the Highlight.js version that made it. The check builds with that version, so a new Highlight.js release does not make the check fail. The `extra-build` job in `.github/workflows/ci.yml` runs this check. The release workflow also runs it before it stages the package on npm.
+The CDN build is in the Highlight.js repository, not in the npm package. The first time, the script clones Highlight.js into `node_modules/.cache/highlight.js`. Then it runs the CDN build on `src/` and copies the 2 files into `dist`. The `extra-build` job in `.github/workflows/ci.yml` runs the same build and fails if the committed files differ from it.
 
 To run the Highlight.js markup tests for this grammar, clone this repository into the `extra` folder of a Highlight.js checkout:
 

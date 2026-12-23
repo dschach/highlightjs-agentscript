@@ -32,4 +32,4 @@ To build the 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.e
 
     $ npm run build:cdn
 
-The minified files come from the [Highlight.js](https://github.com/highlightjs/highlight.js) CDN build. The script gets the latest Highlight.js release in `node_modules/.cache/highlight.js`, so you do not need to clone it yourself.
+The minified files come from the [Highlight.js](https://github.com/highlightjs/highlight.js) CDN build. The first time, the script clones Highlight.js into `node_modules/.cache/highlight.js`, so you do not need to clone it yourself.
