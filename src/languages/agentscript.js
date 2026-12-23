@@ -22,10 +22,11 @@ export default function agentscript(hljs) {
 	// Top-level blocks that have no name. These names can also be nested
 	// properties (for example `system:` in a subagent, or `language:` in
 	// `modality voice:`), so they are block keywords only in column 0.
-	const TOP_LEVEL_BLOCKS = ['system', 'config', 'access', 'context', 'variables', 'language', 'model_config', 'processors'];
+	// `connection` is also in NAMED_BLOCKS, as in `connection messaging:`.
+	const TOP_LEVEL_BLOCKS = ['system', 'config', 'access', 'context', 'variables', 'connection', 'knowledge', 'language', 'model_config', 'processors'];
 
 	// Variable, input, and output types.
-	const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'currency', 'integer', 'long', 'id'];
+	const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'timestamp', 'currency', 'integer', 'long', 'id'];
 
 	const KEYWORDS = {
 		$pattern: /\b[A-Za-z_]+\b/,
@@ -136,6 +137,26 @@ export default function agentscript(hljs) {
 	const WITH_PARAM = {
 		match: [/\bwith/, /[ \t]+/, IDENT_RE],
 		scope: { 1: 'keyword', 3: 'attr' }
+	};
+
+	// An input of a prompt template has a name in quotes, because of its `:`.
+	// It is a name, not a value, so it has the same scope as other input names.
+	const QUOTED_NAME_RE = /"[^"\n]*"/;
+
+	// `with "Input:email" = ...`
+	const WITH_QUOTED_PARAM = {
+		match: [/\bwith/, /[ \t]+/, QUOTED_NAME_RE, /(?=[ \t]*=(?!=))/],
+		scope: { 1: 'keyword', 3: 'attr' },
+		relevance: 0
+	};
+
+	// `b` in `with a=1, b=2`: each input name after the first one. This rule is only
+	// at the top level, where a comma is not inside `( )`. Inside `( )`, a name
+	// after a comma is a NAMED_ARGUMENT.
+	const NEXT_WITH_PARAM = {
+		scope: 'attr',
+		match: regex.concat(/(?=[A-Za-z_"])(?<=,[ \t]*)/, regex.either(IDENT_RE, QUOTED_NAME_RE), /(?=[ \t]*=(?!=))/),
+		relevance: 0
 	};
 
 	// `<value1>` and `<separator>`: a placeholder in a syntax sample, as in
@@ -379,6 +400,13 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
+	// `"Input:email": string` under `inputs:`
+	const QUOTED_KEY = {
+		scope: 'attr',
+		match: regex.concat(/(?=")(?<=^[ \t]*)/, QUOTED_NAME_RE, /(?=[ \t]*:)/),
+		relevance: 0
+	};
+
 	// Property keys that are only in Agent Script
 	const AGENT_KEY = {
 		scope: 'attr',
@@ -422,6 +450,9 @@ export default function agentscript(hljs) {
 		contains: [
 			COMMENT,
 			URI_STRING,
+			// These 2 rules must be before STRING, because they can start with `"`.
+			QUOTED_KEY,
+			NEXT_WITH_PARAM,
 			STRING,
 			PROMPT,
 			ARROW_PROMPT,
@@ -436,6 +467,7 @@ export default function agentscript(hljs) {
 			LOGIC_ARROW,
 			ASK_FOR,
 			WITH_PARAM,
+			WITH_QUOTED_PARAM,
 			...EXPRESSION
 		]
 	};

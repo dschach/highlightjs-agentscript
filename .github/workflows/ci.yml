@@ -45,14 +45,20 @@ jobs:
         run: npm test
 
       # The files in dist/ are committed, so that a web page can load them from the
-      # repository. They must match the source.
+      # repository. They must match the source. -I ignores the line that names the
+      # Highlight.js version.
       - name: "Check that dist/ matches the source"
-        run: git diff --exit-code -- dist/
+        run: git diff --exit-code -I'compiled for Highlight\.js [0-9.]* \*/$' -- dist/
 
   # The minified files in dist/ come from the Highlight.js CDN build, as in the
   # highlightjs/highlightjs-grammar-template repository. This job puts this
   # repository in the extra/ folder of a Highlight.js checkout, runs that build,
-  # and fails if the committed files differ from what it makes.
+  # and fails if the committed files differ from what it makes. -I ignores the line
+  # that names the Highlight.js version.
+  #
+  # This builds with the newest Highlight.js commit. If Highlight.js changes how it
+  # minifies files, this job fails although the grammar works. Then run
+  # `npm run build:cdn` and commit dist/.
   extra-build:
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
@@ -81,4 +87,4 @@ jobs:
         run: node tools/build.js -t cdn
 
       - name: "Check that the minified files match the CDN build"
-        run: git -C extra/highlightjs-agentscript diff --exit-code -- dist/agentscript.min.js dist/agentscript.es.min.js
+        run: git -C extra/highlightjs-agentscript diff --exit-code -I'compiled for Highlight\.js [0-9.]* \*/$' -- dist/agentscript.min.js dist/agentscript.es.min.js

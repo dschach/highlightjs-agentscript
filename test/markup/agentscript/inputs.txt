@@ -1,0 +1,25 @@
+# Input names in quotes, for a prompt template action
+subagent Schedule:
+    connection: "A nested key is not a block"
+    reasoning:
+        actions:
+            generate: @actions.Generate_Schedule
+                with "Input:email" = @variables.user_email
+                with "Input:day"="Monday", "Input:city" = "Paris", limit=5
+                set @variables.schedule = @outputs.promptResponse
+    actions:
+        Generate_Schedule:
+            inputs:
+                "Input:email": string
+                    description: "User's email: required"
+                    is_required: True
+                "Input:created" : timestamp
+                timestamp: datetime
+            outputs:
+                promptResponse: string
+            target: "generatePromptResponse://Generate_Personalized_Schedule"
+
+# Strings that are not names
+variables:
+    items: mutable list[string] = ["a", "b"]
+    status: mutable string = "premium" if @variables.is_premium == True else "standard"

@@ -24,7 +24,7 @@ Agent Script is the language for building agents in Agentforce Builder. Script c
 
 The grammar follows the Agent Script documentation from Salesforce. It highlights:
 
-- Top-level blocks (`system`, `config`, `variables`, `language`, and others) and named blocks (`start_agent`, `subagent`, its old name `topic`, `connected_subagent`, `connection`, and `modality`).
+- Top-level blocks (`system`, `config`, `variables`, `knowledge`, `language`, and others) and named blocks (`start_agent`, `subagent`, its old name `topic`, `connected_subagent`, `connection`, and `modality`). `connection` can also have no name.
 - Property keys, strings, numbers, `True`, `False`, `None`, and `#` comments. A `#` in prompt text is text, not a comment, because Agent Script sends it to the LLM.
 - Variable declarations with `mutable`, `linked`, and types such as `string`, `number`, and `list[object]`.
 - Logic instructions after `->`: `if`, `else if`, `else`, `run`, `with`, `set`, `transition to`, `available when`, `when`, `ask for`, and the comparison, logical, and arithmetic operators.
@@ -113,7 +113,7 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 | --------------------------------------------------------------------------------------------- | ----------------------- |
 | Block keywords, logic keywords, `mutable`, `linked`, `escalate`, `and`, `or`, `not`, and `is` | `keyword`               |
 | Block names, such as `Order_Management` in `subagent Order_Management:`                       | `title`                 |
-| Property keys, and input names after `with`                                                   | `attr`                  |
+| Property keys, and input names after `with`, also in quotes, such as `"Input:email"`          | `attr`                  |
 | Types                                                                                         | `type`                  |
 | `@variables`, `@actions`, and other resource namespaces                                       | `variable.constant`     |
 | `.order_id` and other names after a dot, and placeholders such as `<value1>`                  | `variable`              |

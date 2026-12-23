@@ -6,6 +6,7 @@ reasoning:
             run @actions.Get_Tracking_Updates
                 with tracking_number=@variables.tracking_number
                 with carrier = ...
+                with city="Paris", limit = 5, label=concat("a", "b", sep="-"), active=True
                 set @variables.status = @outputs.status
         else if not @variables.verified or (@variables.count >= 10 and @variables.total <= 5):
             transition to @subagent.Identity

@@ -22,6 +22,9 @@ context:
 language:
     default_locale: "en_US"
 
+knowledge:
+    citations_enabled: True
+
 model_config:
     model: "model://sfdc_ai__DefaultGPT41"
     params:
@@ -31,6 +34,9 @@ model_config:
 processors:
     model_config:
         model: "model://sfdc_ai__DefaultGPT4OmniMini"
+
+connection:
+    adaptive_response_allowed: False
 
 connection messaging:
     outbound_route_type: "OmniChannelFlow"
@@ -61,6 +67,8 @@ subagent Order_Management:
     description: "Handle orders. Use #1 and @home in strings."
     system:
         instructions: "Override the system instructions."
+    knowledge:
+        citations_enabled: False
 
 topic Legacy_Topic:
     description: "Deprecated block name."

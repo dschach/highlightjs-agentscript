@@ -198,7 +198,7 @@ subagent Greeting:
 			status.textContent =
 				language ?
 					`Highlight.js ${hljs.versionString} with the ${language.name} grammar from dist/agentscript.min.js.`
-				:	'The Agent Script grammar did not load. Run "npm run build" to create dist/agentscript.min.js.';
+				:	'The Agent Script grammar did not load. Run "npm run build:cdn" to create dist/agentscript.min.js.';
 
 			function renderPreview() {
 				preview.innerHTML = hljs.highlight(editor.value, {

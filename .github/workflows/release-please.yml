@@ -72,8 +72,33 @@ jobs:
       - name: "Build and test"
         run: npm test
 
+      # -I ignores the line that names the Highlight.js version.
       - name: "Check that dist/ matches the source"
-        run: git diff --exit-code -- dist/
+        run: git diff --exit-code -I'compiled for Highlight\.js [0-9.]* \*/$' -- dist/
+
+      # The minified files: the same steps as the `extra-build` job in ci.yml. The first
+      # checkout replaces the files of this repository in the workspace.
+      - name: "Check out Highlight.js"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: highlightjs/highlight.js
+          persist-credentials: false
+
+      - name: "Check out the released commit into extra/"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+          path: extra/highlightjs-agentscript
+          persist-credentials: false
+
+      - name: "Install the Highlight.js dependencies"
+        run: npm ci
+
+      - name: "Run the Highlight.js CDN build"
+        run: node tools/build.js -t cdn
+
+      - name: "Check that the minified files match the CDN build"
+        run: git -C extra/highlightjs-agentscript diff --exit-code -I'compiled for Highlight\.js [0-9.]* \*/$' -- dist/agentscript.min.js dist/agentscript.es.min.js
 
   # This job publishes the committed files. It installs no dependencies and runs no
   # package scripts, so no other code can use the npm identity.
