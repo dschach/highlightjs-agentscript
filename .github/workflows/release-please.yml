@@ -7,8 +7,8 @@
 # A staged version is not public until a maintainer approves it on npm with 2FA:
 # https://docs.npmjs.com/staged-publishing
 #
-# npm trusts this repository, this file name, and the "npm" environment, so there is
-# no npm token. Keep all 3 the same as in the trusted publisher settings on npm:
+# npm trusts this repository and this file name, so there is no npm token. Keep both
+# the same as in the trusted publisher settings on npm:
 # https://docs.npmjs.com/trusted-publishers
 name: Release Please
 
@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: "Run Release Please"
         id: release
-        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        uses: googleapis/release-please-action@v5
         with:
           # A fine-grained personal access token for this repository only, with read and
           # write access to Contents, Pull requests, and Issues. CI does not run on a
@@ -55,13 +55,13 @@ jobs:
       contents: read
     steps:
       - name: "Checkout the released commit"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.release-please.outputs.sha }}
           persist-credentials: false
 
       - name: "Set up Node.js"
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -81,13 +81,12 @@ jobs:
     needs: [release-please, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: npm
     permissions:
       contents: read
       id-token: write # the short-lived identity for npm
     steps:
       - name: "Checkout the released commit"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.release-please.outputs.sha }}
           persist-credentials: false
@@ -95,7 +94,7 @@ jobs:
       # npm stage needs npm 11.15 or later, so use the latest release of this Node.js
       # version and not the one that the runner has.
       - name: "Set up Node.js"
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           check-latest: true
