@@ -409,7 +409,7 @@
 						const script = document.createElement("script");
 						script.src = "../dist/agentscript.min.js?" + Date.now();
 						script.onload = resolve;
-						script.onerror = () => reject(new Error('Could not load dist/agentscript.min.js. Run "npm run build" first.'));
+						script.onerror = () => reject(new Error('Could not load dist/agentscript.min.js. Run "npm run build:cdn" first.'));
 						document.head.append(script);
 					});
 				} else {
