@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.0-beta.3](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.2...v0.1.0-beta.3) (2026-12-23)
+
+
+### ✨ Features
+
+* **grammar:** highlight target and model URIs ([#19](https://github.com/dschach/highlightjs-agentscript/issues/19)) ([e62c511](https://github.com/dschach/highlightjs-agentscript/commit/e62c5112a3925310ec164850000d404ce4b0a960))
+* **grammar:** improve language detection and speed ([#21](https://github.com/dschach/highlightjs-agentscript/issues/21)) ([b17c0f1](https://github.com/dschach/highlightjs-agentscript/commit/b17c0f115dfd7f699c5a4b38dd0df473249747c9))
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** highlight and, or, not, and is as keywords ([b17c0f1](https://github.com/dschach/highlightjs-agentscript/commit/b17c0f115dfd7f699c5a4b38dd0df473249747c9))
+* **grammar:** show # in prompt text as text ([b17c0f1](https://github.com/dschach/highlightjs-agentscript/commit/b17c0f115dfd7f699c5a4b38dd0df473249747c9))
+
 ## [0.1.0-beta.2](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.1...v0.1.0-beta.2) (2026-12-23)
 
 
