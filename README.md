@@ -145,7 +145,7 @@ npm install
 npm test
 ```
 
-`npm test` builds `dist/agentscript.cjs` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` as Agent Script.
+`npm test` builds `dist/agentscript.cjs` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` and each script in `tools/agent-script-recipes-all.agent` as Agent Script, that it does not detect some samples of other languages as Agent Script, and that long runs of spaces do not make the grammar slow.
 
 ### Build the minified files
 
@@ -211,7 +211,7 @@ The page loads the grammar from `src/languages/agentscript.js` by default, so yo
 | `test/detect/agentscript`              | Language detection tests                                   |
 | `demo/index.html`                      | Demo page                                                  |
 | `tools/developer.html`                 | Developer page                                             |
-| `tools/agent-script-recipes-all.agent` | Sample for the developer page                              |
+| `tools/agent-script-recipes-all.agent` | Sample for the developer page and the detection tests      |
 
 ## License
 

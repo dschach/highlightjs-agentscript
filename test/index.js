@@ -3,10 +3,16 @@ import { createRequire } from 'node:module';
 import { readdir, readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import hljsCore from 'highlight.js/lib/core';
-import hljsFull from 'highlight.js';
 
 import agentscriptSource from '../src/languages/agentscript.js';
 import agentscriptEsm from '../dist/agentscript.es.min.js';
+
+// Highlight.js has 1 default instance. `lib/common` registers the common
+// languages with it, and `highlight.js` registers all of them. So read the list of
+// common languages before the full build loads.
+const { default: hljsCommon } = await import('highlight.js/lib/common');
+const COMMON_LANGUAGES = hljsCommon.listLanguages();
+const { default: hljsFull } = await import('highlight.js');
 
 const require = createRequire(import.meta.url);
 const agentscriptCjs = require('../dist/agentscript.cjs');
@@ -38,6 +44,43 @@ const builds = {
 	'dist/agentscript.es.min.js': async () => instanceWith(agentscriptEsm),
 	'dist/agentscript.cjs': async () => instanceWith(agentscriptCjs),
 	'dist/agentscript.min.js': loadBrowserBuild
+};
+
+/**
+ * Splits tools/agent-script-recipes-all.agent into its scripts. A line such as
+ * `# ===== path/to/HelloWorld.agent =====` starts each one.
+ *
+ * @returns {Promise<{ name: string, code: string }[]>}
+ */
+async function loadRecipes() {
+	const all = await readFile(new URL('../tools/agent-script-recipes-all.agent', import.meta.url), 'utf8');
+	const parts = all.split(/^# ===== (?:.*\/)?(.+\.agent) =====$/m).slice(1);
+	const recipes = [];
+	for (let i = 0; i < parts.length; i += 2) {
+		recipes.push({ name: parts[i], code: parts[i + 1].trim() });
+	}
+	return recipes;
+}
+
+const recipes = await loadRecipes();
+
+// Short samples of other languages that have something in common with Agent
+// Script: `@` names, `->`, `|`, `key:` lines, or English words such as `is`.
+const otherLanguages = {
+	'Ruby instance variables':
+		'class Order\n  attr_reader :total\n\n  def initialize(items)\n    @items = items\n    @total = items.sum(&:price)\n  end\n\n  def empty?\n    @items.empty? and not @total.positive?\n  end\nend\n',
+	'Python decorators':
+		'from dataclasses import dataclass\n\n@dataclass\nclass Order:\n    total: int = 0\n\n    @property\n    def is_large(self) -> bool:\n        if self.total is not None and self.total > 100:\n            return True\n        return False\n',
+	'Java annotations':
+		'@RestController\npublic class OrderController {\n  @Autowired\n  private OrderService orders;\n\n  @GetMapping("/orders")\n  public List<Order> all() {\n    return orders.findAll();\n  }\n}\n',
+	'JavaScript with JSDoc':
+		'/**\n * Adds 2 numbers.\n *\n * @param {number} a the first number\n * @param {number} b the second number\n * @returns {number} the sum of a and b\n */\nexport function add(a, b) {\n  const sum = a + b;\n  return sum;\n}\n',
+	'YAML workflow':
+		'name: CI\non:\n  push:\n    branches:\n      - main\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          # Install and test\n          npm ci\n          npm test\n',
+	'CoffeeScript functions':
+		'class Account\n  constructor: (@name, @balance = 0) ->\n\n  deposit: (amount) ->\n    @balance += amount if amount > 0\n    console.log "#{@name}: #{@balance}"\n',
+	'Gherkin table':
+		'Feature: Orders\n  Scenario: Find an order\n    Given these orders:\n      | id | status  |\n      | 1  | shipped |\n      | 2  | open    |\n    When I ask for order 1\n    Then the status is "shipped"\n'
 };
 
 const markupFiles = (await readdir(markupDir)).filter((file) => file.endsWith('.txt') && !file.endsWith('.expect.txt')).sort();
@@ -89,6 +132,27 @@ describe('Agent Script detection', () => {
 		}
 	});
 
+	it('finds the 34 recipes', () => {
+		assert.equal(recipes.length, 34);
+	});
+
+	for (const { name, code } of recipes) {
+		it(`detects ${name}`, function () {
+			// Each run tries every language, so allow time for a slow computer.
+			this.timeout(30000);
+			assert.equal(hljsFull.highlightAuto(code).language, LANGUAGE, 'all languages');
+			assert.equal(hljsFull.highlightAuto(code, [...COMMON_LANGUAGES, LANGUAGE]).language, LANGUAGE, 'common languages');
+		});
+	}
+
+	for (const [name, code] of Object.entries(otherLanguages)) {
+		it(`does not detect ${name} as Agent Script`, function () {
+			this.timeout(30000);
+			assert.notEqual(hljsFull.highlightAuto(code).language, LANGUAGE, 'all languages');
+			assert.notEqual(hljsFull.highlightAuto(code, [...COMMON_LANGUAGES, LANGUAGE]).language, LANGUAGE, 'common languages');
+		});
+	}
+
 	it('does not count `->` without a key and colon before it', () => {
 		// Erlang, Brainfuck, and other languages use `->`. In Agent Script it
 		// follows a key and its colon, so only that form adds relevance.
@@ -96,4 +160,32 @@ describe('Agent Script detection', () => {
 		const erlang = 'fact(0) -> 1;\nfact(N) -> N * fact(N - 1).\n';
 		assert.equal(hljs.highlight(erlang, { language: LANGUAGE }).relevance, 0);
 	});
+});
+
+describe('Agent Script speed', () => {
+	// The time must increase in proportion to the length of the input. If a rule
+	// reads a long run of spaces again from each space, the time increases with the
+	// square of the length: each of these inputs then takes many seconds. The correct
+	// time is a few milliseconds, so the limit has a large margin for a slow computer.
+	const LIMIT_MS = 3000;
+	const LENGTH = 50000;
+	const spaces = ' '.repeat(LENGTH);
+	const inputs = {
+		'spaces between words': `a${spaces}b`,
+		'spaces at the start of a line': `${spaces}b`,
+		'tabs after a key': `label:${'\t'.repeat(LENGTH)}"x"`,
+		'spaces after an arrow': `instructions: ->${spaces}Greet the user.`,
+		'`#` lines in prompt text': `label: |\n  a\n${'# b\n'.repeat(LENGTH)}  c\n`
+	};
+
+	for (const [name, code] of Object.entries(inputs)) {
+		it(`highlights a long run of ${name}`, function () {
+			this.timeout(120000);
+			const hljs = instanceWith(agentscriptSource);
+			const start = performance.now();
+			hljs.highlight(code, { language: LANGUAGE });
+			const time = performance.now() - start;
+			assert.ok(time < LIMIT_MS, `${Math.round(time)} ms`);
+		});
+	}
 });

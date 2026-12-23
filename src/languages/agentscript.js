@@ -13,7 +13,7 @@ export default function agentscript(hljs) {
 
 	// Text before a key, a block, or a prompt marker: the line indentation,
 	// and an optional YAML-style list bullet ("- grapheme: ...").
-	const LINE_START = /(?<=^[ \t]*(?:-[ \t]+)?)/;
+	const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
 
 	// Blocks that open with a keyword, a name, and a colon.
 	// `topic` is the deprecated name of `subagent`.
@@ -40,7 +40,7 @@ export default function agentscript(hljs) {
 
 	// A line in prompt text that starts with `#` is a comment. A `#` later in
 	// the line, as in `order #1234`, is text.
-	const PROMPT_COMMENT = hljs.COMMENT(/(?<=^[ \t]*)#/, /$/, { relevance: 0 });
+	const PROMPT_COMMENT = hljs.COMMENT(/(?=#)(?<=^[ \t]*)#/, /$/, { relevance: 0 });
 
 	const NUMBER = {
 		scope: 'number',
@@ -53,7 +53,18 @@ export default function agentscript(hljs) {
 		//scope: 'variable.language',
 		scope: 'variable.constant',
 		match: regex.concat(/@/, IDENT_RE),
-		relevance: 2
+		// Decorators, annotations, and mentions in other languages look the same.
+		relevance: 0
+	};
+
+	// Namespaces of Agent Script. `@actions.`, `@inputs.`, `@topic.`, and
+	// `@knowledge.` are also instance variables in Ruby and CoffeeScript, so they
+	// count only in a position that Agent Script uses.
+	const KNOWN_NAMESPACE = {
+		scope: 'variable.constant',
+		match:
+			/@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
+		relevance: 10
 	};
 
 	// `escalate` in `@utils.escalate` hands the conversation to a human.
@@ -96,8 +107,8 @@ export default function agentscript(hljs) {
 	// (Erlang, for example) would be detected as Agent Script.
 	const LOGIC_ARROW = {
 		scope: 'punctuation',
-		match: /(?<=:[ \t]*)->/,
-		relevance: 5
+		match: /(?=->)(?<=:[ \t]*)->/,
+		relevance: 2
 	};
 
 	// The symbol operators from the Agent Script operator reference:
@@ -145,11 +156,24 @@ export default function agentscript(hljs) {
 	// `sep="-"` in `concat(..., sep="-")`: a named argument of a function
 	const NAMED_ARGUMENT = {
 		scope: 'params',
-		match: regex.concat(/(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
+		match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
 		relevance: 0
 	};
 
-	const EXPRESSION = [PLACEHOLDER, SLOT_FILL, RESOURCE_NAMESPACE, ESCALATE, SYSTEM_VARIABLE, PROPERTY, FUNCTION_CALL, NAMED_ARGUMENT, NUMBER, OPERATOR, PUNCTUATION];
+	const EXPRESSION = [
+		PLACEHOLDER,
+		SLOT_FILL,
+		KNOWN_NAMESPACE,
+		RESOURCE_NAMESPACE,
+		ESCALATE,
+		SYSTEM_VARIABLE,
+		PROPERTY,
+		FUNCTION_CALL,
+		NAMED_ARGUMENT,
+		NUMBER,
+		OPERATOR,
+		PUNCTUATION
+	];
 
 	// `{!@variables.name}` in prompt text and in strings
 	const INTERPOLATION = {
@@ -175,7 +199,7 @@ export default function agentscript(hljs) {
 	// The quotes stay `string`. A value with no `://` is a STRING.
 	const URI_STRING = {
 		scope: 'string',
-		begin: regex.concat(/(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
+		begin: regex.concat(/(?=")(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
 		end: /"/,
 		illegal: /\n/,
 		contains: [
@@ -255,7 +279,7 @@ export default function agentscript(hljs) {
 	// with the `|`. It stops at the first non-blank line that is not.
 	const PROMPT = {
 		scope: 'string',
-		begin: regex.concat(/(?<=^[ \t]*|:[ \t]*)/, /\|/),
+		begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
 		beginScope: 'punctuation',
 		// A newline and the indentation of the next non-blank line, or the
 		// last newline of the input. The end must not be zero width: a
@@ -273,7 +297,7 @@ export default function agentscript(hljs) {
 			}
 		},
 		contains: [PROMPT_COMMENT, INTERPOLATION],
-		relevance: 2
+		relevance: 0
 	};
 
 	// Prompt text on the same line as `->`, with no `|`:
@@ -283,7 +307,7 @@ export default function agentscript(hljs) {
 	// The text runs to the end of the line.
 	const ARROW_PROMPT = {
 		scope: 'string',
-		begin: /(?<=:[ \t]*->[ \t]+)(?=[^\s#|])/,
+		begin: /(?=[^\s#|])(?<=:[ \t]*->[ \t]+)/,
 		end: /$/,
 		contains: [INTERPOLATION],
 		relevance: 0
@@ -294,6 +318,13 @@ export default function agentscript(hljs) {
 		match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
 		scope: { 2: 'keyword', 4: 'title' },
 		relevance: 5
+	};
+
+	// `start_agent agent_router:`: these block names are only in Agent Script.
+	const AGENT_BLOCK = {
+		...NAMED_BLOCK,
+		match: [LINE_START, /start_agent|(?:connected_)?subagent|modality/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+		relevance: 10
 	};
 
 	// `system:`, `config:`, and the other top-level blocks
@@ -311,9 +342,26 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
+	// Property keys that are only in Agent Script
+	const AGENT_KEY = {
+		scope: 'attr',
+		match: regex.concat(
+			LINE_START,
+			/(?:before_reasoning|after_reasoning|developer_name|agent_label|agent_type|default_agent_user|require_user_confirmation|is_displayable|is_used_by_planner|filter_from_agent|include_in_progress_indicator|progress_indicator_message|adaptive_response_allowed|additional_locales)(?=[ \t]*:)/
+		),
+		relevance: 10
+	};
+
+	// `mutable string` and `linked string` after a key, and `available when`
+	const DECLARATION = {
+		scope: 'keyword',
+		match: /(?=[ml])(?<=:[ \t]*)(?:mutable|linked)(?=[ \t]+[a-z])|\bavailable(?=[ \t]+when\b)/,
+		relevance: 10
+	};
+
 	const LIST_BULLET = {
 		scope: 'bullet',
-		match: /(?<=^[ \t]*)-(?=[ \t])/,
+		match: /(?=-)(?<=^[ \t]*)-(?=[ \t])/,
 		relevance: 0
 	};
 
@@ -323,7 +371,7 @@ export default function agentscript(hljs) {
 	const TYPE = {
 		scope: 'type',
 		match: regex.concat(
-			/(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
+			/(?=[a-z])(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
 			regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
 		),
 		relevance: 0
@@ -334,6 +382,24 @@ export default function agentscript(hljs) {
 		aliases: ['agentscript', 'agent'],
 		case_insensitive: false,
 		keywords: KEYWORDS,
-		contains: [COMMENT, URI_STRING, STRING, PROMPT, ARROW_PROMPT, NAMED_BLOCK, TOP_LEVEL_BLOCK, LIST_BULLET, KEY, TYPE, LOGIC_ARROW, ASK_FOR, WITH_PARAM, ...EXPRESSION]
+		contains: [
+			COMMENT,
+			URI_STRING,
+			STRING,
+			PROMPT,
+			ARROW_PROMPT,
+			AGENT_BLOCK,
+			NAMED_BLOCK,
+			TOP_LEVEL_BLOCK,
+			LIST_BULLET,
+			AGENT_KEY,
+			KEY,
+			DECLARATION,
+			TYPE,
+			LOGIC_ARROW,
+			ASK_FOR,
+			WITH_PARAM,
+			...EXPRESSION
+		]
 	};
 }
