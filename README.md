@@ -1,22 +1,26 @@
-![](./assets/salesforce_platform.png)
+![](https://raw.githubusercontent.com/dschach/highlightjs-agentscript/main/assets/salesforce_platform.png)
 
 # Agent Script for Highlight.js
 
 [![NPM](https://nodei.co/npm/highlightjs-agentscript.png)](https://www.npmjs.com/package/highlightjs-agentscript)
 
-![Salesforce Version](https://img.shields.io/badge/Summer_'25-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20Release)
-![Salesforce API](https://img.shields.io/badge/63.0-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20API)
+![Salesforce Version](https://img.shields.io/badge/Winter_27-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20Release)
+![Salesforce API](https://img.shields.io/badge/68.0-0d9dda?style=flat&logo=salesforce&logoColor=white&label=Salesforce%20API)
 [![npm version](https://img.shields.io/npm/v/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
 [![npm downloads](https://img.shields.io/npm/dt/highlightjs-agentscript)](https://www.npmjs.com/package/highlightjs-agentscript)
 ![install size](https://badgen.net/packagephobia/install/highlightjs-agentscript)
-[![License](https://img.shields.io/github/license/highlightjs/highlightjs-agentscript)](https://github.com/highlightjs/highlightjs-agentscript/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/dschach/highlightjs-agentscript)](https://github.com/dschach/highlightjs-agentscript/blob/main/LICENSE)
 [![CDN download](https://badgen.net/badge/jsDelivr/download/blue?icon=jsdelivr)](https://cdn.jsdelivr.net/npm/highlightjs-agentscript/dist/agentscript.min.js)
 
-<!-- [![jsDelivr CDN downloads](https://badgen.net/jsdelivr/hits/gh/highlightjs/highlightjs-agentscript?label=jsDelivr+CDN&color=purple)](https://www.jsdelivr.com/package/gh/highlightjs/highlightjs-agentscript) -->
+<!-- [![jsDelivr CDN downloads](https://badgen.net/jsdelivr/hits/gh/dschach/highlightjs-agentscript?label=jsDelivr+CDN&color=purple)](https://www.jsdelivr.com/package/gh/dschach/highlightjs-agentscript) -->
 
-[![open issues](https://badgen.net/github/open-issues/highlightjs/highlightjs-agentscript?label=issues)](https://github.com/highlightjs/highlightjs-agentscript/issues)
+[![open issues](https://badgen.net/github/open-issues/dschach/highlightjs-agentscript?label=issues)](https://github.com/dschach/highlightjs-agentscript/issues)
 
 A [Highlight.js](https://highlightjs.org/) language definition for [Agent Script](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html), the Salesforce language for building Agentforce agents (`.agent` files).
+
+## What's Agent Script?
+
+Agent Script is the language for building agents in Agentforce Builder. Script combines the flexibility of natural language instructions for handling conversational tasks with the reliability of programmatic expressions for handling business rules. [[What's Agent Script?](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html#whats-agent-script)]
 
 The grammar follows the Agent Script documentation from Salesforce. It highlights:
 
@@ -34,11 +38,11 @@ The language name is `agentscript`. The alias `agent` matches the file extension
 
 The screenshot was captured from a webpage using `agentscript.min.js` from the `dist` folder and the main `highlight.min.js` library.
 (Code is from [Agent Script Recipes](https://developer.salesforce.com/sample-apps/agent-script-recipes))
-![Demo](assets/AgentscriptHighlighting.png)
+![Demo](https://raw.githubusercontent.com/dschach/highlightjs-agentscript/main/assets/AgentscriptHighlighting.png)
 
 ## Requirements
 
-- Highlight.js 11.3.0 or later. The markup tests pass on every minor release from 11.3.1 to 11.12.0. Earlier releases do not have the `hljs.regex` helpers that the grammar uses.
+- Highlight.js 11.3.0 or later.
 - A JavaScript engine with regular expression lookbehind. The grammar uses lookbehind to find keys, types, and prompt markers at the start of a line. Safari supports lookbehind from version 16.4.
 
 This package is not published to npm yet. Until it is, install it from a local folder or a Git URL. The examples below use the package name from `package.json`.
@@ -148,25 +152,13 @@ To run the Highlight.js markup tests for this grammar, clone this repository int
 
 ```bash
 git clone https://github.com/highlightjs/highlight.js.git
-```
-
-```bash
 cd highlight.js
 ```
 
 ```bash
-git clone https://github.com/highlightjs/highlightjs-agentscript.git extra/highlightjs-agentscript
-```
-
-```bash
+git clone https://github.com/dschach/highlightjs-agentscript.git extra/highlightjs-agentscript
 npm install
-```
-
-```bash
 npm run build
-```
-
-```bash
 ONLY_EXTRA=true npm run test-markup
 ```
 
