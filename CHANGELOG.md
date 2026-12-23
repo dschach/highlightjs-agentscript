@@ -1,0 +1,55 @@
+# Changelog
+
+## 0.1.0-beta.1 (2026-12-23)
+
+
+### ✨ Features
+
+* **grammar:** add punctuation, function calls, and more Agent Script syntax ([1dbaffe](https://github.com/dschach/highlightjs-agentscript/commit/1dbaffe53666b6b16860b6681fa40f9550c6532d))
+* **grammar:** add the Agent Script language definition for Highlight.js ([d419e0a](https://github.com/dschach/highlightjs-agentscript/commit/d419e0a3a2b2acc23ae2d2877a64b67db6cdb7ec))
+* **grammar:** highlight resource namespaces as variable.constant ([da33a5a](https://github.com/dschach/highlightjs-agentscript/commit/da33a5a577e30b7c0ef5c0b9c6364c7ec0ecadec))
+* **grammar:** highlight the word operators as operators ([f8f0c24](https://github.com/dschach/highlightjs-agentscript/commit/f8f0c24fe4c7dc8f0476ce7d8dea92a7fce74e05))
+* **grammar:** match syntax placeholders and index brackets ([0b6a6a5](https://github.com/dschach/highlightjs-agentscript/commit/0b6a6a56e536041e1af7d441faa34c266e273b4f))
+* **tools:** add a developer page to test the grammar ([b25567a](https://github.com/dschach/highlightjs-agentscript/commit/b25567a5abc08e8853ccfb1bf42186ee5f2ce1bb))
+
+
+### 🔧 Miscellaneous Chores
+
+* **demo:** load the current Highlight.js in the demo and developer pages ([d13afb5](https://github.com/dschach/highlightjs-agentscript/commit/d13afb57c16482e228ee66cf5eeacf526905c031))
+* **dist:** remove the README from the build folder ([527e7e8](https://github.com/dschach/highlightjs-agentscript/commit/527e7e8f90fc76c5b39c074e4b3891468b569294))
+* **package:** update the package URLs and the published files ([64f8fc6](https://github.com/dschach/highlightjs-agentscript/commit/64f8fc6a98671917b644f7b35577bf8361c02089))
+* **release-please:** show more commit types in the changelog ([#12](https://github.com/dschach/highlightjs-agentscript/issues/12)) ([64f8fc6](https://github.com/dschach/highlightjs-agentscript/commit/64f8fc6a98671917b644f7b35577bf8361c02089))
+* **repo:** bring over the docs, assets, and settings from the archive branch ([#6](https://github.com/dschach/highlightjs-agentscript/issues/6)) ([658aeef](https://github.com/dschach/highlightjs-agentscript/commit/658aeef59f293da90a724eb673eff274f31abf32))
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** highlight the input name after with as attr ([d037f39](https://github.com/dschach/highlightjs-agentscript/commit/d037f39287b942148df205c6ff78add5447785ad))
+
+
+### 🎨 Styles
+
+* **repo:** adopt the shared x2od Prettier configuration ([2492dcb](https://github.com/dschach/highlightjs-agentscript/commit/2492dcbc8aea911cd7a26deb66c8611d69588b8d))
+
+
+### 🏗️ Build System
+
+* **dist:** rebuild with Highlight.js 11.13.0 ([#13](https://github.com/dschach/highlightjs-agentscript/issues/13)) ([5ebae2d](https://github.com/dschach/highlightjs-agentscript/commit/5ebae2d78f72366857bafd9714a8791879d22db5))
+* **highlight.js:** update devDependency highlight.js from 11.12.0 to 11.13.0 ([#10](https://github.com/dschach/highlightjs-agentscript/issues/10)) ([c2b22a3](https://github.com/dschach/highlightjs-agentscript/commit/c2b22a3788cc5f0ea0bec0d2725958f6ba1d1ea8))
+* **lint-staged:** update devDependency lint-staged from 17.6.3 to 17.7.1 ([#8](https://github.com/dschach/highlightjs-agentscript/issues/8)) ([38bb22b](https://github.com/dschach/highlightjs-agentscript/commit/38bb22b98e04a3c0ce545826f859cc60a477e789))
+* **prettier:** update devDependency prettier from 3.10.2 to 3.10.3 ([#9](https://github.com/dschach/highlightjs-agentscript/issues/9)) ([f11bbdd](https://github.com/dschach/highlightjs-agentscript/commit/f11bbdd50995fab78da5aa6963cee8d0c62048f2))
+* **repo:** add git hooks, Release Please, and the GitHub workflows ([2173c92](https://github.com/dschach/highlightjs-agentscript/commit/2173c922c89b5979df232b1a18211afd95926f92))
+
+
+### 👷 Continuous Integration
+
+* **github-actions:** pin actions to commit SHAs ([#14](https://github.com/dschach/highlightjs-agentscript/issues/14)) ([1a0edf3](https://github.com/dschach/highlightjs-agentscript/commit/1a0edf3ffb1642c562de5be1078e149b4b359299))
+* **release-please:** make the first release a beta ([#15](https://github.com/dschach/highlightjs-agentscript/issues/15)) ([636668f](https://github.com/dschach/highlightjs-agentscript/commit/636668fdf716c54ee484d8313aef33c3e2948d7c))
+* **release-please:** test each release and stage it on npm ([64f8fc6](https://github.com/dschach/highlightjs-agentscript/commit/64f8fc6a98671917b644f7b35577bf8361c02089))
+
+
+### 📝 Documentation
+
+* **contributing:** replace the manual build steps with the npm scripts ([b2f4bd3](https://github.com/dschach/highlightjs-agentscript/commit/b2f4bd34c7b92825d005d7ddc56d5f50e7af2c7b))
+* **readme:** add the Agent Script summary and update the links ([64f8fc6](https://github.com/dschach/highlightjs-agentscript/commit/64f8fc6a98671917b644f7b35577bf8361c02089))
+* **readme:** correct the requirements, release steps, and scope table ([b8058de](https://github.com/dschach/highlightjs-agentscript/commit/b8058de2224efd48dacae57fc6a8ad4a671e2231))
