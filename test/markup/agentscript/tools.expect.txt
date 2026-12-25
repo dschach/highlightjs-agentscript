@@ -5,27 +5,27 @@
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> Select the best tool to call based on the user&#x27;s intent.</span>
         <span class="hljs-attr">actions</span>:
-            <span class="hljs-attr">go_to_order</span>: <span class="hljs-variable constant_">@utils</span><span class="hljs-variable">.transition</span> <span class="hljs-keyword">to</span> <span class="hljs-variable constant_">@subagent</span><span class="hljs-variable">.Order_Management</span>
+            <span class="hljs-attr">go_to_order</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">transition</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">@subagent</span><span class="hljs-variable">.Order_Management</span>
                 <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Handles order lookup.&quot;</span>
-                <span class="hljs-keyword">available</span> <span class="hljs-keyword">when</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.verified</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span> <span class="hljs-keyword">and</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.is_business_hours</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>
-            <span class="hljs-attr">consult_specialist</span>: <span class="hljs-variable constant_">@subagent</span><span class="hljs-variable">.specialist</span>
-            <span class="hljs-attr">go_to_crm</span>: <span class="hljs-variable constant_">@utils</span><span class="hljs-variable">.transition</span> <span class="hljs-keyword">to</span> <span class="hljs-variable constant_">@connected_subagent</span><span class="hljs-variable">.CRM_Agent</span>
-            <span class="hljs-attr">capture_info</span>: <span class="hljs-variable constant_">@utils</span><span class="hljs-variable">.setVariables</span>
+                <span class="hljs-keyword">available</span> <span class="hljs-keyword">when</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.verified</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span> <span class="hljs-keyword">and</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.is_business_hours</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>
+            <span class="hljs-attr">consult_specialist</span>: <span class="hljs-built_in">@subagent</span><span class="hljs-variable">.specialist</span>
+            <span class="hljs-attr">go_to_crm</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">transition</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">@connected_subagent</span><span class="hljs-variable">.CRM_Agent</span>
+            <span class="hljs-attr">capture_info</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">setVariables</span>
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">first_name</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
-            <span class="hljs-attr">escalate_to_human</span>: <span class="hljs-variable constant_">@utils</span>.<span class="hljs-keyword">escalate</span>
-                <span class="hljs-keyword">available</span> <span class="hljs-keyword">when</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.in_business_hours</span>
-            <span class="hljs-attr">end_conversation</span>: <span class="hljs-variable constant_">@utils</span><span class="hljs-variable">.end_session</span>
-            <span class="hljs-attr">get_menu</span>: <span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.Get_Menu</span>
+            <span class="hljs-attr">escalate_to_human</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">escalate</span>
+                <span class="hljs-keyword">available</span> <span class="hljs-keyword">when</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.in_business_hours</span>
+            <span class="hljs-attr">end_conversation</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">end_session</span>
+            <span class="hljs-attr">get_menu</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.Get_Menu</span>
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">location</span><span class="hljs-operator">=</span><span class="hljs-symbol">...</span>
 
-                <span class="hljs-keyword">when</span> <span class="hljs-variable constant_">@connection</span><span class="hljs-variable">.messaging</span>
-                    <span class="hljs-attr">render</span>: <span class="hljs-variable constant_">@response_formats</span><span class="hljs-variable">.messaging_rich_link</span>
+                <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.messaging</span>
+                    <span class="hljs-attr">render</span>: <span class="hljs-built_in">@response_formats</span><span class="hljs-variable">.messaging_rich_link</span>
 
-                <span class="hljs-keyword">when</span> <span class="hljs-variable constant_">@connection</span><span class="hljs-variable">.customer_web_client</span>
-                    <span class="hljs-attr">render</span>: <span class="hljs-variable constant_">@connection</span><span class="hljs-variable">.customer_web_client</span><span class="hljs-variable">.response_formats</span><span class="hljs-variable">.es_type_message</span>
+                <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.customer_web_client</span>
+                    <span class="hljs-attr">render</span>: <span class="hljs-built_in">@connection</span><span class="hljs-variable">.customer_web_client</span><span class="hljs-variable">.response_formats</span><span class="hljs-variable">.es_type_message</span>
                         <span class="hljs-attr">show_and_return</span>: <span class="hljs-literal">True</span>
-            <span class="hljs-attr">chained</span>: <span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.GetOrder</span>
+            <span class="hljs-attr">chained</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.GetOrder</span>
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">orderNumber</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
-                <span class="hljs-keyword">set</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@outputs</span><span class="hljs-variable">.orderDetails</span>
-                <span class="hljs-keyword">run</span> <span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.ScheduleOrder</span>
-                    <span class="hljs-keyword">with</span> <span class="hljs-attr">orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.orderDetails</span>
+                <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@outputs</span><span class="hljs-variable">.orderDetails</span>
+                <span class="hljs-keyword">run</span> <span class="hljs-built_in">@actions</span><span class="hljs-variable">.ScheduleOrder</span>
+                    <span class="hljs-keyword">with</span> <span class="hljs-attr">orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.orderDetails</span>

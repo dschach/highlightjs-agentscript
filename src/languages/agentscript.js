@@ -36,7 +36,10 @@ export default function agentscript(hljs) {
 		literal: ['True', 'False', 'None']
 	};
 
-	const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
+	// The inner rule consumes a run of spaces in 1 step, apart from the last space.
+	// Without it, the rules in `hljs.COMMENT` read the run again from each space,
+	// so a long run takes quadratic time.
+	const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
 
 	const NUMBER = {
 		scope: 'number',
@@ -46,8 +49,7 @@ export default function agentscript(hljs) {
 
 	// `@variables.order_id`, `@actions.get_order`, `@MessagingSession.Id`
 	const RESOURCE_NAMESPACE = {
-		//scope: 'variable.language',
-		scope: 'variable.constant',
+		scope: 'built_in',
 		match: regex.concat(/@/, IDENT_RE),
 		// Decorators, annotations, and mentions in other languages look the same.
 		relevance: 0
@@ -57,15 +59,17 @@ export default function agentscript(hljs) {
 	// `@knowledge.` are also instance variables in Ruby and CoffeeScript, so they
 	// count only in a position that Agent Script uses.
 	const KNOWN_NAMESPACE = {
-		scope: 'variable.constant',
+		scope: 'built_in',
 		match:
 			/@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
 		relevance: 10
 	};
 
-	// `escalate` in `@utils.escalate` hands the conversation to a human.
-	const ESCALATE = {
-		match: [/(?<=@utils)\./, /escalate\b/],
+	// `transition` in `@utils.transition`, and `setVariables` in
+	// `@utils.setVariables`: Agent Script defines these commands, so each name is
+	// a keyword, as in the statement `transition to`.
+	const UTILITY = {
+		match: [/(?<=@utils)\./, IDENT_RE],
 		scope: { 2: 'keyword' }
 	};
 
@@ -133,7 +137,7 @@ export default function agentscript(hljs) {
 
 	// `with order_id = ...`: the name is an action input. It is the same name
 	// as the key under the action's `inputs:`, so it gets the same scope as a
-	// key. Only a named argument inside `( )` is `params`.
+	// key.
 	const WITH_PARAM = {
 		match: [/\bwith/, /[ \t]+/, IDENT_RE],
 		scope: { 1: 'keyword', 3: 'attr' }
@@ -179,7 +183,7 @@ export default function agentscript(hljs) {
 
 	// `sep="-"` in `concat(..., sep="-")`: a named argument of a function
 	const NAMED_ARGUMENT = {
-		scope: 'params',
+		scope: 'attr',
 		match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
 		relevance: 0
 	};
@@ -189,7 +193,7 @@ export default function agentscript(hljs) {
 		SLOT_FILL,
 		KNOWN_NAMESPACE,
 		RESOURCE_NAMESPACE,
-		ESCALATE,
+		UTILITY,
 		SYSTEM_VARIABLE,
 		PROPERTY,
 		FUNCTION_CALL,

@@ -10,9 +10,9 @@
     <span class="hljs-attr">scores</span>: <span class="hljs-type">list[number]</span> <span class="hljs-operator">=</span> [<span class="hljs-number">95</span>, <span class="hljs-number">87.5</span>, <span class="hljs-number">92</span>]
     <span class="hljs-attr">accounts</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">list[object]</span> <span class="hljs-operator">=</span> <span class="hljs-literal">None</span>
     <span class="hljs-attr">session_id</span>: <span class="hljs-keyword">linked</span> <span class="hljs-type">string</span>
-        <span class="hljs-attr">source</span>: <span class="hljs-variable constant_">@MessagingSession</span><span class="hljs-variable">.Id</span>
+        <span class="hljs-attr">source</span>: <span class="hljs-built_in">@MessagingSession</span><span class="hljs-variable">.Id</span>
     <span class="hljs-attr">contact_id</span>: <span class="hljs-keyword">linked</span> <span class="hljs-type">string</span>
-        <span class="hljs-attr">source</span>: <span class="hljs-variable constant_">@MessagingEndUser</span><span class="hljs-variable">.ContactId</span>
+        <span class="hljs-attr">source</span>: <span class="hljs-built_in">@MessagingEndUser</span><span class="hljs-variable">.ContactId</span>
 
 <span class="hljs-attr">actions</span>:
     <span class="hljs-attr">lookup_order</span>:
