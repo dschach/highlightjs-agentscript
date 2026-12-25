@@ -24,4 +24,4 @@
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
             <span class="hljs-keyword">ask for</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.patient_city</span>
-                <span class="hljs-attr">instructions</span>: <span class="hljs-string"><span class="hljs-punctuation">|</span>Please provide your town or city.</span>
+                <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">|</span><span class="hljs-string">Please provide your town or city.</span>

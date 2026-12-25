@@ -224,7 +224,6 @@ function agentscript(hljs) {
     return -1;
   }
   const PROMPT = {
-    scope: "string",
     begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
     beginScope: "punctuation",
     // A newline and the indentation of the next non-blank line, or the
@@ -248,7 +247,16 @@ function agentscript(hljs) {
       }
       if (continues) response.ignoreMatch();
     },
-    contains: [INTERPOLATION],
+    contains: [
+      {
+        scope: "string",
+        begin: /(?=\S)/,
+        endsWithParent: true,
+        returnEnd: true,
+        contains: [INTERPOLATION],
+        relevance: 0
+      }
+    ],
     relevance: 0
   };
   const ARROW_PROMPT = {
