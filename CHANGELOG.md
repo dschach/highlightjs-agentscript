@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0...v0.1.1) (2026-12-25)
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** add the language aliases agent-script and aiforce ([#29](https://github.com/dschach/highlightjs-agentscript/issues/29)) ([c1ebace](https://github.com/dschach/highlightjs-agentscript/commit/c1ebace5f38aa8d2b7a944da35740478002af85d))
+
 ## [0.1.0](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.4...v0.1.0) (2026-12-25)
 
 
