@@ -36,3 +36,19 @@ subagent Identity:
 subagent Capture:
     reasoning:
         instructions: -> Ask for their full name. Then, use {!@actions.capture_user_info} to set the value.
+
+subagent Pipe_Scope:
+    description: |
+    label: |
+
+        {!@variables.greeting} | This text has a pipe in it.
+        | This line starts with a pipe, but it is text.
+        # This line is text too.
+
+        The text ends here.
+    # This line is a comment.
+    reasoning:
+        instructions: ->
+            |
+            |{!@variables.name}
+            | The last line.

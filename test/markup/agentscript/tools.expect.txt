@@ -3,7 +3,7 @@
         <span class="hljs-attr">model</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">model://</span><span class="hljs-title class_">sfdc_ai__DefaultEinsteinHyperClassifier</span>&quot;</span>
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
-            <span class="hljs-string"><span class="hljs-punctuation">|</span> Select the best tool to call based on the user&#x27;s intent.</span>
+            <span class="hljs-punctuation">|</span> <span class="hljs-string">Select the best tool to call based on the user&#x27;s intent.</span>
         <span class="hljs-attr">actions</span>:
             <span class="hljs-attr">go_to_order</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">transition</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">@subagent</span><span class="hljs-variable">.Order_Management</span>
                 <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Handles order lookup.&quot;</span>

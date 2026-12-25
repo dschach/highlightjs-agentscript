@@ -330,8 +330,10 @@ export default function agentscript(hljs) {
 	// (https://github.com/salesforce/agentscript) sends it to the LLM. A `#` line
 	// that is not deeper than the `|` line is a comment only when the prompt does
 	// not continue after it.
+	//
+	// The mode has no scope, so that `|` is only `punctuation`, the same as `->`.
+	// The text inside it is 1 `string`, from its first character to its last line.
 	const PROMPT = {
-		scope: 'string',
 		begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
 		beginScope: 'punctuation',
 		// A newline and the indentation of the next non-blank line, or the
@@ -358,7 +360,16 @@ export default function agentscript(hljs) {
 			}
 			if (continues) response.ignoreMatch();
 		},
-		contains: [INTERPOLATION],
+		contains: [
+			{
+				scope: 'string',
+				begin: /(?=\S)/,
+				endsWithParent: true,
+				returnEnd: true,
+				contains: [INTERPOLATION],
+				relevance: 0
+			}
+		],
 		relevance: 0
 	};
 
