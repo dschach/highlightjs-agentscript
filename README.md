@@ -32,7 +32,7 @@ The grammar follows the Agent Script documentation from Salesforce. It highlight
 - Prompt instructions and multiline strings that start with `|`, with `{!...}` expressions inside them.
 - The slot-fill token `...` and the built-in functions `len`, `max`, `min`, `to_json`, `json_path`, and `concat`.
 
-The language name is `agentscript`. The aliases are `agent-script`, `agent`, and `aiforce`. The alias `agent` matches the file extension.
+The language name is `agentscript`. The aliases are `agent-script` and `aiforce`.
 
 ## Demo
 
