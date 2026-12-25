@@ -107,11 +107,12 @@ for (const [buildName, load] of Object.entries(builds)) {
 }
 
 describe('Agent Script language registration', () => {
-	it('registers the agentscript and agent aliases', () => {
-		const hljs = instanceWith(agentscriptSource);
-		assert.equal(hljs.getLanguage('agentscript').name, 'Agent Script');
-		assert.equal(hljs.getLanguage('agent').name, 'Agent Script');
-	});
+	for (const alias of ['agentscript', 'agent-script', 'agent', 'aiforce']) {
+		it(`finds the grammar by the name ${alias}`, () => {
+			const hljs = instanceWith(agentscriptSource);
+			assert.equal(hljs.getLanguage(alias)?.name, 'Agent Script');
+		});
+	}
 });
 
 describe('Agent Script detection', () => {

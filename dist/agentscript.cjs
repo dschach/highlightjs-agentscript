@@ -319,7 +319,7 @@ function agentscript(hljs) {
   };
   return {
     name: "Agent Script",
-    aliases: ["agentscript", "agent"],
+    aliases: ["agentscript", "agent-script", "agent", "aiforce"],
     case_insensitive: false,
     keywords: KEYWORDS,
     contains: [
