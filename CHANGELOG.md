@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.1.0](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.4...v0.1.0) (2026-12-25)
+
+
+### ✨ Features
+
+* **dist:** provide browser, ES module, and CommonJS builds ([611d4fd](https://github.com/dschach/highlightjs-agentscript/commit/611d4fdcfd683b9bd553429dae99e9fd325f869f))
+* **grammar:** detect Agent Script code automatically ([611d4fd](https://github.com/dschach/highlightjs-agentscript/commit/611d4fdcfd683b9bd553429dae99e9fd325f869f))
+* **grammar:** highlight Agent Script, the language of .agent files ([611d4fd](https://github.com/dschach/highlightjs-agentscript/commit/611d4fdcfd683b9bd553429dae99e9fd325f869f))
+* **grammar:** improve scopes for resources, commands, and arguments ([#27](https://github.com/dschach/highlightjs-agentscript/issues/27)) ([77aff56](https://github.com/dschach/highlightjs-agentscript/commit/77aff56e4634ca7506d650f8ce1bc731c2b05a28))
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** highlight the opening pipe of a prompt as punctuation ([#28](https://github.com/dschach/highlightjs-agentscript/issues/28)) ([627c4d3](https://github.com/dschach/highlightjs-agentscript/commit/627c4d3692abe31b1dab2aff6438c20d51c767b5))
+
+
+### ⚡ Performance Improvements
+
+* **grammar:** read long runs of spaces in comments in linear time ([77aff56](https://github.com/dschach/highlightjs-agentscript/commit/77aff56e4634ca7506d650f8ce1bc731c2b05a28))
+
+
+### 👷 Continuous Integration
+
+* **release-please:** make the next release stable ([#25](https://github.com/dschach/highlightjs-agentscript/issues/25)) ([611d4fd](https://github.com/dschach/highlightjs-agentscript/commit/611d4fdcfd683b9bd553429dae99e9fd325f869f))
+
 ## [0.1.0-beta.4](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0-beta.3...v0.1.0-beta.4) (2026-12-23)
 
 
