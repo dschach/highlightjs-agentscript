@@ -37,26 +37,25 @@ function agentscript(hljs) {
     keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate", "and", "or", "not", "is"],
     literal: ["True", "False", "None"]
   };
-  const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
+  const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
   const NUMBER = {
     scope: "number",
     match: /\b\d+(?:\.\d+)?\b/,
     relevance: 0
   };
   const RESOURCE_NAMESPACE = {
-    //scope: 'variable.language',
-    scope: "variable.constant",
+    scope: "built_in",
     match: regex.concat(/@/, IDENT_RE),
     // Decorators, annotations, and mentions in other languages look the same.
     relevance: 0
   };
   const KNOWN_NAMESPACE = {
-    scope: "variable.constant",
+    scope: "built_in",
     match: /@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
     relevance: 10
   };
-  const ESCALATE = {
-    match: [/(?<=@utils)\./, /escalate\b/],
+  const UTILITY = {
+    match: [/(?<=@utils)\./, IDENT_RE],
     scope: { 2: "keyword" }
   };
   const SYSTEM_VARIABLE = {
@@ -123,7 +122,7 @@ function agentscript(hljs) {
     relevance: 0
   };
   const NAMED_ARGUMENT = {
-    scope: "params",
+    scope: "attr",
     match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
     relevance: 0
   };
@@ -132,7 +131,7 @@ function agentscript(hljs) {
     SLOT_FILL,
     KNOWN_NAMESPACE,
     RESOURCE_NAMESPACE,
-    ESCALATE,
+    UTILITY,
     SYSTEM_VARIABLE,
     PROPERTY,
     FUNCTION_CALL,

@@ -3,10 +3,10 @@
     <span class="hljs-attr">connection</span>: <span class="hljs-string">&quot;A nested key is not a block&quot;</span>
     <span class="hljs-attr">reasoning</span>:
         <span class="hljs-attr">actions</span>:
-            <span class="hljs-attr">generate</span>: <span class="hljs-variable constant_">@actions</span><span class="hljs-variable">.Generate_Schedule</span>
-                <span class="hljs-keyword">with</span> <span class="hljs-attr">&quot;Input:email&quot;</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.user_email</span>
+            <span class="hljs-attr">generate</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.Generate_Schedule</span>
+                <span class="hljs-keyword">with</span> <span class="hljs-attr">&quot;Input:email&quot;</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.user_email</span>
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">&quot;Input:day&quot;</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;Monday&quot;</span>, <span class="hljs-attr">&quot;Input:city&quot;</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;Paris&quot;</span>, <span class="hljs-attr">limit</span><span class="hljs-operator">=</span><span class="hljs-number">5</span>
-                <span class="hljs-keyword">set</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.schedule</span> <span class="hljs-operator">=</span> <span class="hljs-variable constant_">@outputs</span><span class="hljs-variable">.promptResponse</span>
+                <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.schedule</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@outputs</span><span class="hljs-variable">.promptResponse</span>
     <span class="hljs-attr">actions</span>:
         <span class="hljs-attr">Generate_Schedule</span>:
             <span class="hljs-attr">inputs</span>:
@@ -22,4 +22,4 @@
 <span class="hljs-comment"># Strings that are not names</span>
 <span class="hljs-keyword">variables</span>:
     <span class="hljs-attr">items</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">list[string]</span> <span class="hljs-operator">=</span> [<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>]
-    <span class="hljs-attr">status</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;premium&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.is_premium</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;standard&quot;</span>
+    <span class="hljs-attr">status</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;premium&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.is_premium</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;standard&quot;</span>

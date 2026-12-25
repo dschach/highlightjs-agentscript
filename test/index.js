@@ -176,6 +176,7 @@ describe('Agent Script speed', () => {
 		'tabs after a key': `label:${'\t'.repeat(LENGTH)}"x"`,
 		'spaces after a comma': `with a=1,${spaces}b=2`,
 		'spaces before an equals sign': `with a=1, b${spaces}=2`,
+		'spaces in a comment': `# ${spaces}b`,
 		'spaces after an arrow': `instructions: ->${spaces}Greet the user.`,
 		'`#` lines in prompt text': `label: |\n  a\n${'# b\n'.repeat(LENGTH)}  c\n`
 	};

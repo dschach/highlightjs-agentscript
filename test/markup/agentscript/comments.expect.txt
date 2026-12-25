@@ -18,14 +18,14 @@
               # text at the same indentation
                   # deeper text
              # text that is 1 space deeper than the pipe
-              Ask for order #<span class="hljs-subst">{!<span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.order_id</span>}</span> # text
+              Ask for order #<span class="hljs-subst">{!<span class="hljs-built_in">@variables</span><span class="hljs-variable">.order_id</span>}</span> # text
               # text</span>
             <span class="hljs-comment"># between 2 prompts: a comment</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> Say hello.
 </span>
             <span class="hljs-comment"># after a blank line: a comment</span>
               <span class="hljs-comment"># after that comment: also a comment</span>
-            <span class="hljs-keyword">if</span> <span class="hljs-variable constant_">@variables</span><span class="hljs-variable">.verified</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>: <span class="hljs-comment"># after a condition</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.verified</span> <span class="hljs-operator">==</span> <span class="hljs-literal">True</span>: <span class="hljs-comment"># after a condition</span>
                 <span class="hljs-string"><span class="hljs-punctuation">|</span> Say thank you.</span>
             <span class="hljs-comment"># after the block: a comment</span>
             <span class="hljs-string"><span class="hljs-punctuation">|</span> The prompt continues.
@@ -35,4 +35,4 @@
               This line continues the prompt.</span>
         <span class="hljs-comment"># The prompt is complete: a comment</span>
         <span class="hljs-attr">actions</span>:
-            <span class="hljs-attr">escalate</span>: <span class="hljs-variable constant_">@utils</span>.<span class="hljs-keyword">escalate</span>
+            <span class="hljs-attr">escalate</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">escalate</span>
