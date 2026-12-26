@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.2](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.1...v0.1.2) (2026-12-26)
+
+
+### ✨ Features
+
+* **dist:** add readable browser and ES module files to the package ([#32](https://github.com/dschach/highlightjs-agentscript/issues/32)) ([641f14d](https://github.com/dschach/highlightjs-agentscript/commit/641f14d4c2604d541087e828e04c62503dcb5bff))
+
+
+### 🔧 Miscellaneous Chores
+
+* **node:** update dependency node from v24.24.0 to v26.15.1 ([#34](https://github.com/dschach/highlightjs-agentscript/issues/34)) ([15ff44d](https://github.com/dschach/highlightjs-agentscript/commit/15ff44d59940375d71589bf38e5d7adb61e29983))
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** stop detecting Python and TypeScript decorators as Agent Script ([#35](https://github.com/dschach/highlightjs-agentscript/issues/35)) ([28afe74](https://github.com/dschach/highlightjs-agentscript/commit/28afe744f0ce752328f038034913494a1c1cadc4))
+
+
+### 👷 Continuous Integration
+
+* **github-actions:** run the tests for a fork with a release branch name ([28afe74](https://github.com/dschach/highlightjs-agentscript/commit/28afe744f0ce752328f038034913494a1c1cadc4))
+
 ## [0.1.1](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0...v0.1.1) (2026-12-25)
 
 
