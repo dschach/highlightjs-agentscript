@@ -51,7 +51,7 @@ var hljsAgentscript = (() => {
     };
     const KNOWN_NAMESPACE = {
       scope: "built_in",
-      match: /@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
+      match: /@(?:subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:variables|outputs|utils|actions|inputs|topic|knowledge)(?=\.)/,
       relevance: 10
     };
     const UTILITY = {

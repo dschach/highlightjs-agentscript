@@ -84,6 +84,11 @@ const otherLanguages = {
 		'name: CI\non:\n  push:\n    branches:\n      - main\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          # Install and test\n          npm ci\n          npm test\n',
 	'CoffeeScript functions':
 		'class Account\n  constructor: (@name, @balance = 0) ->\n\n  deposit: (amount) ->\n    @balance += amount if amount > 0\n    console.log "#{@name}: #{@balance}"\n',
+	'Python decorators from a module':
+		'import utils\n\n@utils.retry(times=3)\ndef fetch(url):\n    return requests.get(url)\n\n@utils.cached\ndef total(items):\n    return sum(i.price for i in items)\n',
+	'TypeScript decorator from a module':
+		'import * as utils from "./utils";\n\nexport class Search {\n  @utils.debounce(300)\n  onInput(value: string): void {\n    this.query = value;\n  }\n}\n',
+	'CoffeeScript instance variables': 'class View\n  constructor: (@el) ->\n    @utils.bind @el\n  render: ->\n    @variables.forEach (v) => @utils.log v\n',
 	'Gherkin table':
 		'Feature: Orders\n  Scenario: Find an order\n    Given these orders:\n      | id | status  |\n      | 1  | shipped |\n      | 2  | open    |\n    When I ask for order 1\n    Then the status is "shipped"\n'
 };

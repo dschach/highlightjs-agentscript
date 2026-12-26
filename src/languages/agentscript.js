@@ -55,13 +55,14 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
-	// Namespaces of Agent Script. `@actions.`, `@inputs.`, `@topic.`, and
-	// `@knowledge.` are also instance variables in Ruby and CoffeeScript, so they
-	// count only in a position that Agent Script uses.
+	// Namespaces of Agent Script. `@variables.`, `@outputs.`, `@utils.`,
+	// `@actions.`, `@inputs.`, `@topic.`, and `@knowledge.` are also instance
+	// variables in Ruby and CoffeeScript, and decorators in Python and
+	// TypeScript, so they count only in a position that Agent Script uses.
 	const KNOWN_NAMESPACE = {
 		scope: 'built_in',
 		match:
-			/@(?:variables|outputs|utils|subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:actions|inputs|topic|knowledge)(?=\.)/,
+			/@(?:subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:variables|outputs|utils|actions|inputs|topic|knowledge)(?=\.)/,
 		relevance: 10
 	};
 
