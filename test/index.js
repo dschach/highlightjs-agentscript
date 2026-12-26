@@ -5,7 +5,8 @@ import vm from 'node:vm';
 import hljsCore from 'highlight.js/lib/core';
 
 import agentscriptSource from '../src/languages/agentscript.js';
-import agentscriptEsm from '../dist/agentscript.es.min.js';
+import agentscriptEsm from '../dist/agentscript.es.js';
+import agentscriptEsmMin from '../dist/agentscript.es.min.js';
 
 // Highlight.js has 1 default instance. `lib/common` registers the common
 // languages with it, and `highlight.js` registers all of them. So read the list of
@@ -22,11 +23,13 @@ const markupDir = new URL(`./markup/${LANGUAGE}/`, import.meta.url);
 const detectDir = new URL(`./detect/${LANGUAGE}/`, import.meta.url);
 
 /**
- * Loads dist/agentscript.min.js the way a browser does: as a classic script
- * that finds `hljs` in the global scope and registers the grammar with it.
+ * Loads a file from dist/ the way a browser does: as a classic script that
+ * finds `hljs` in the global scope and registers the grammar with it.
+ *
+ * @param {string} file
  */
-async function loadBrowserBuild() {
-	const code = await readFile(new URL(`../dist/${LANGUAGE}.min.js`, import.meta.url), 'utf8');
+async function loadBrowserBuild(file) {
+	const code = await readFile(new URL(`../dist/${file}`, import.meta.url), 'utf8');
 	const hljs = hljsCore.newInstance();
 	vm.runInNewContext(code, { hljs });
 	return hljs;
@@ -41,9 +44,11 @@ function instanceWith(grammar) {
 
 const builds = {
 	'src/languages/agentscript.js': async () => instanceWith(agentscriptSource),
-	'dist/agentscript.es.min.js': async () => instanceWith(agentscriptEsm),
 	'dist/agentscript.cjs': async () => instanceWith(agentscriptCjs),
-	'dist/agentscript.min.js': loadBrowserBuild
+	'dist/agentscript.es.js': async () => instanceWith(agentscriptEsm),
+	'dist/agentscript.js': () => loadBrowserBuild('agentscript.js'),
+	'dist/agentscript.es.min.js': async () => instanceWith(agentscriptEsmMin),
+	'dist/agentscript.min.js': () => loadBrowserBuild('agentscript.min.js')
 };
 
 /**
