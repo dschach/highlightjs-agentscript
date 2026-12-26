@@ -22,8 +22,9 @@ concurrency:
 
 jobs:
   test:
-    # The release pull request changes only the version and the changelog.
-    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    # The release pull request changes only the version and the changelog. A fork
+    # can use the same branch name, so the branch must be in this repository.
+    if: ${{ !(startsWith(github.head_ref, 'release-please--') && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -60,7 +61,7 @@ jobs:
   # minifies files, this job fails although the grammar works. Then run
   # `npm run build:cdn` and commit dist/.
   extra-build:
-    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    if: ${{ !(startsWith(github.head_ref, 'release-please--') && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
