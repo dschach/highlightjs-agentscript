@@ -11,13 +11,20 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
-      "enabled": true
+      "enabled": true,
+      "dependencyDashboardApproval": false,
+      "automerge": false,
+      "autoApprove": false
     },
     {
       "description": "Keep the x2od reusable workflow on its main branch",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["workflow"],
-      "pinDigests": false
+      "pinDigests": false,
+      "enabled": true,
+      "dependencyDashboardApproval": false,
+      "automerge": false,
+      "autoApprove": false
     }
   ]
 }
