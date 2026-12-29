@@ -21,6 +21,7 @@
       "require": "./dist/agentscript.cjs"
     },
     "./dist/*": "./dist/*",
+    "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
   "files": [
