@@ -45,6 +45,7 @@
     "prepare": "husky",
     "prettier": "prettier --write .",
     "prettier:verify": "prettier --check .",
+    "preview": "echo Developer page: http://localhost:8080/tools/developer.html && python3 -m http.server 8080",
     "test": "npm run build && mocha"
   },
   "dependencies": {
