@@ -6,11 +6,15 @@
 // this script clones Highlight.js into node_modules/.cache/highlight.js (the
 // first time only), copies src/ into its extra/ folder, runs
 // `node tools/build.js -t cdn`, and copies the 2 files back into dist/.
+//
+// It uses the branch 11-stable, because the main branch of Highlight.js removed
+// tools/build.js and the extra/ folder.
 
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 
 const LANGUAGE = 'agentscript';
+const HLJS_BRANCH = '11-stable';
 const HLJS_DIR = 'node_modules/.cache/highlight.js';
 const EXTRA_DIR = `${HLJS_DIR}/extra/highlightjs-${LANGUAGE}`;
 const FILES = [`${LANGUAGE}.min.js`, `${LANGUAGE}.es.min.js`];
@@ -28,10 +32,12 @@ function run(command, args, cwd) {
 }
 
 if (existsSync(HLJS_DIR)) {
-	// Use the latest Highlight.js, as the CI job does.
-	run('git', ['pull', '--ff-only', '--quiet'], HLJS_DIR);
+	// Use the latest commit of the branch, as the CI job does. An older clone can be
+	// on another branch, so get this branch by name.
+	run('git', ['fetch', '--depth', '1', '--quiet', 'origin', HLJS_BRANCH], HLJS_DIR);
+	run('git', ['checkout', '--force', '--quiet', 'FETCH_HEAD'], HLJS_DIR);
 } else {
-	run('git', ['clone', '--depth', '1', '--quiet', 'https://github.com/highlightjs/highlight.js.git', HLJS_DIR]);
+	run('git', ['clone', '--depth', '1', '--branch', HLJS_BRANCH, '--quiet', 'https://github.com/highlightjs/highlight.js.git', HLJS_DIR]);
 }
 run('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel', 'error'], HLJS_DIR);
 

@@ -77,11 +77,13 @@ jobs:
         run: git diff --exit-code -I'compiled for Highlight\.js [0-9.]* \*/$' -- dist/
 
       # The minified files: the same steps as the `extra-build` job in ci.yml. The first
-      # checkout replaces the files of this repository in the workspace.
+      # checkout replaces the files of this repository in the workspace. It uses the
+      # branch 11-stable, because the main branch of Highlight.js removed tools/build.js.
       - name: "Check out Highlight.js"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: highlightjs/highlight.js
+          ref: 11-stable
           persist-credentials: false
 
       - name: "Check out the released commit into extra/"
