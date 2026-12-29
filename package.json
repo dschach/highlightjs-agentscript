@@ -41,7 +41,7 @@
   ],
   "scripts": {
     "build": "rollup -c",
-    "lint-staged": "lint-staged",
+    "precommit": "lint-staged",
     "prepare": "husky",
     "prettier": "prettier --write .",
     "prettier:verify": "prettier --check .",
