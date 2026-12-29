@@ -57,9 +57,10 @@ jobs:
   # and fails if the committed files differ from what it makes. -I ignores the line
   # that names the Highlight.js version.
   #
-  # This builds with the newest Highlight.js commit. If Highlight.js changes how it
-  # minifies files, this job fails although the grammar works. Then run
-  # `npm run build:cdn` and commit dist/.
+  # This builds with the newest commit of the Highlight.js branch 11-stable, because
+  # the main branch removed tools/build.js. If 11-stable changes how it minifies
+  # files, this job fails although the grammar works. Then run `npm run build:cdn`
+  # and commit dist/.
   extra-build:
     if: ${{ !(startsWith(github.head_ref, 'release-please--') && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
@@ -69,6 +70,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: highlightjs/highlight.js
+          ref: 11-stable
 
       - name: "Check out this repository into extra/"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
