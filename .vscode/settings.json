@@ -2,8 +2,5 @@
   "apexPMD.enableCache": false,
   "[css]": {
     "editor.formatOnSave": true
-  },
-  "[js]": {
-    "editor.formatOnSave": true
   }
 }
