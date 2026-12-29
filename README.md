@@ -216,8 +216,8 @@ After a push to `main`, Release Please opens or updates a release pull request w
 | `dist/agentscript.min.js`              | Browser build that registers itself with the global `hljs` |
 | `dist/agentscript.js`                  | Browser build, not minified                                |
 | `dist/agentscript.es.min.js`           | ES module build                                            |
-| `dist/agentscript.es.js`               | ES module build, not minified                              |
-| `dist/agentscript.cjs`                 | CommonJS build                                             |
+| `dist/agentscript.es.js`               | ES module build, which `import` loads                      |
+| `dist/agentscript.cjs`                 | CommonJS build, which `require` loads                      |
 | `test/markup/agentscript`              | Markup tests                                               |
 | `test/detect/agentscript`              | Language detection tests                                   |
 | `rollup.config.mjs`                    | Build settings                                             |

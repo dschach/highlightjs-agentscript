@@ -14,10 +14,10 @@
   "author": "David Schach (https://github.com/dschach)",
   "license": "MIT",
   "main": "./dist/agentscript.cjs",
-  "module": "./src/languages/agentscript.js",
+  "module": "./dist/agentscript.es.js",
   "exports": {
     ".": {
-      "import": "./src/languages/agentscript.js",
+      "import": "./dist/agentscript.es.js",
       "require": "./dist/agentscript.cjs"
     },
     "./dist/*": "./dist/*",

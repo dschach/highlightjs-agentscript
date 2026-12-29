@@ -29,6 +29,15 @@ const LANGUAGE = 'agentscript';
 const markupDir = new URL(`./markup/${LANGUAGE}/`, import.meta.url);
 const detectDir = new URL(`./detect/${LANGUAGE}/`, import.meta.url);
 
+describe('Package', () => {
+	// Node.js finds this package by its own name with the "exports" in package.json.
+	it('loads the built files with import and with require()', async () => {
+		const { default: imported } = await import('highlightjs-agentscript');
+		assert.equal(imported, agentscriptEsm);
+		assert.equal(require('highlightjs-agentscript'), agentscriptCjs);
+	});
+});
+
 describe('Banner', () => {
 	// Projects that use this package read the Highlight.js version in the first line.
 	for (const file of ['agentscript.cjs', 'agentscript.es.js', 'agentscript.es.min.js', 'agentscript.js', 'agentscript.min.js']) {
