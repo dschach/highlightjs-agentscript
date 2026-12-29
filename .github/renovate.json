@@ -7,6 +7,11 @@
   "ignorePaths": ["**/node_modules/**"],
   "packageRules": [
     {
+      "description": "Users get this package too, so update only the lock file and keep the lowest version in package.json",
+      "matchPackageNames": ["@highlightjs/cdn-assets"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
       "description": "Actions are pinned to commit SHAs, so they need the updates that the shared preset turns off",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
