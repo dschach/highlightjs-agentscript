@@ -29,6 +29,34 @@ const LANGUAGE = 'agentscript';
 const markupDir = new URL(`./markup/${LANGUAGE}/`, import.meta.url);
 const detectDir = new URL(`./detect/${LANGUAGE}/`, import.meta.url);
 
+describe('Banner', () => {
+	// Projects that use this package read the Highlight.js version in the first line.
+	for (const file of ['agentscript.cjs', 'agentscript.es.js', 'agentscript.es.min.js', 'agentscript.js', 'agentscript.min.js']) {
+		it(`names the Highlight.js version in dist/${file}`, async () => {
+			const { version } = require(`${CDN}/package.json`);
+			const [firstLine] = (await readFile(new URL(`../dist/${file}`, import.meta.url), 'utf8')).split('\n');
+			assert.equal(firstLine, `/*! \`${LANGUAGE}\` grammar compiled for Highlight.js ${version} */`);
+		});
+	}
+});
+
+describe('Strict mode', () => {
+	// ES modules are always strict. The other files need the directive, and it works
+	// only as the first statement, so it is on the line after the banner.
+	for (const file of ['agentscript.cjs', 'agentscript.js']) {
+		it(`is on in dist/${file}`, async () => {
+			const [, secondLine] = (await readFile(new URL(`../dist/${file}`, import.meta.url), 'utf8')).split('\n');
+			assert.equal(secondLine, '"use strict";');
+		});
+	}
+
+	// The minified file is the same as the Highlight.js CDN build, which puts the
+	// directive inside the function that holds the grammar.
+	it('is on for the grammar in dist/agentscript.min.js', async () => {
+		assert.match(await readFile(new URL('../dist/agentscript.min.js', import.meta.url), 'utf8'), /\(\(\)=>\{"use strict";return /);
+	});
+});
+
 /**
  * Loads a file from dist/ the way a browser does: as a classic script that
  * finds `hljs` in the global scope and registers the grammar with it.

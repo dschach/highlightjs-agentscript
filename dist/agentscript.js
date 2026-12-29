@@ -1,353 +1,499 @@
 /*! `agentscript` grammar compiled for Highlight.js 11.13.0 */
-var hljsAgentscript = (() => {
-  var __defProp = Object.defineProperty;
-  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
-    return to;
-  };
-  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+"use strict";
+var hljsAgentscript = (function () {
 
-  // src/languages/agentscript.js
-  var agentscript_exports = {};
-  __export(agentscript_exports, {
-    default: () => agentscript
-  });
-  function agentscript(hljs) {
-    const regex = hljs.regex;
-    const IDENT_RE = /[A-Za-z_]\w*/;
-    const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
-    const NAMED_BLOCKS = ["start_agent", "subagent", "topic", "connected_subagent", "connection", "modality"];
-    const TOP_LEVEL_BLOCKS = ["system", "config", "access", "context", "variables", "connection", "knowledge", "language", "model_config", "processors"];
-    const TYPES = ["string", "number", "boolean", "object", "date", "datetime", "time", "timestamp", "currency", "integer", "long", "id"];
-    const KEYWORDS = {
-      $pattern: /\b[A-Za-z_]+\b/,
-      // The last 4 are the word operators from the Agent Script operator
-      // reference. IS_NOT matches `is not` as 1 keyword.
-      keyword: ["if", "else", "run", "set", "with", "transition", "to", "available", "when", "mutable", "linked", "escalate", "and", "or", "not", "is"],
-      literal: ["True", "False", "None"]
-    };
-    const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
-    const NUMBER = {
-      scope: "number",
-      match: /\b\d+(?:\.\d+)?\b/,
-      relevance: 0
-    };
-    const RESOURCE_NAMESPACE = {
-      scope: "built_in",
-      match: regex.concat(/@/, IDENT_RE),
-      // Decorators, annotations, and mentions in other languages look the same.
-      relevance: 0
-    };
-    const KNOWN_NAMESPACE = {
-      scope: "built_in",
-      match: /@(?:subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:variables|outputs|utils|actions|inputs|topic|knowledge)(?=\.)/,
-      relevance: 10
-    };
-    const UTILITY = {
-      match: [/(?<=@utils)\./, IDENT_RE],
-      scope: { 2: "keyword" }
-    };
-    const SYSTEM_VARIABLE = {
-      scope: "built_in",
-      match: regex.concat(/(?<=@system_variables)\./, IDENT_RE),
-      relevance: 0
-    };
-    const PROPERTY = {
-      scope: "variable",
-      match: regex.concat(/\./, IDENT_RE),
-      relevance: 0
-    };
-    const FUNCTION_CALL = {
-      scope: "title.function.invoke",
-      match: regex.concat(/\b(?!(?:and|or|not|is|if|else|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
-      relevance: 0
-    };
-    const SLOT_FILL = {
-      scope: "symbol",
-      match: /\.\.\./
-    };
-    const LOGIC_ARROW = {
-      scope: "punctuation",
-      match: /(?=->)(?<=:[ \t]*)->/,
-      relevance: 2
-    };
-    const OPERATOR = {
-      scope: "operator",
-      match: /==|!=|<=|>=|<|>|=|\+|-/,
-      relevance: 0
-    };
-    const IS_NOT = {
-      scope: "keyword",
-      match: /\bis[ \t]+not\b/,
-      relevance: 0
-    };
-    const ASK_FOR = {
-      scope: "keyword",
-      match: /\bask[ \t]+for\b/
-    };
-    const WITH_PARAM = {
-      match: [/\bwith/, /[ \t]+/, IDENT_RE],
-      scope: { 1: "keyword", 3: "attr" }
-    };
-    const QUOTED_NAME_RE = /"[^"\n]*"/;
-    const WITH_QUOTED_PARAM = {
-      match: [/\bwith/, /[ \t]+/, QUOTED_NAME_RE, /(?=[ \t]*=(?!=))/],
-      scope: { 1: "keyword", 3: "attr" },
-      relevance: 0
-    };
-    const NEXT_WITH_PARAM = {
-      scope: "attr",
-      match: regex.concat(/(?=[A-Za-z_"])(?<=,[ \t]*)/, regex.either(IDENT_RE, QUOTED_NAME_RE), /(?=[ \t]*=(?!=))/),
-      relevance: 0
-    };
-    const PLACEHOLDER = {
-      match: [/</, IDENT_RE, />/],
-      scope: { 1: "variable", 2: "variable", 3: "variable" },
-      relevance: 0
-    };
-    const PUNCTUATION = {
-      //scope: 'punctuation',
-      match: /[:[\]]/,
-      relevance: 0
-    };
-    const NAMED_ARGUMENT = {
-      scope: "attr",
-      match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
-      relevance: 0
-    };
-    const EXPRESSION = [
-      PLACEHOLDER,
-      SLOT_FILL,
-      KNOWN_NAMESPACE,
-      RESOURCE_NAMESPACE,
-      UTILITY,
-      SYSTEM_VARIABLE,
-      PROPERTY,
-      FUNCTION_CALL,
-      NAMED_ARGUMENT,
-      NUMBER,
-      IS_NOT,
-      OPERATOR,
-      PUNCTUATION
-    ];
-    const INTERPOLATION = {
-      scope: "subst",
-      begin: /\{!/,
-      end: /\}/,
-      keywords: KEYWORDS,
-      contains: []
-      // filled in below, after STRING exists
-    };
-    const STRING = {
-      scope: "string",
-      begin: /"/,
-      end: /"/,
-      illegal: /\n/,
-      contains: [hljs.BACKSLASH_ESCAPE, INTERPOLATION],
-      relevance: 0
-    };
-    const URI_STRING = {
-      scope: "string",
-      begin: regex.concat(/(?=")(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
-      end: /"/,
-      illegal: /\n/,
-      contains: [
-        {
-          // `https://example.com`: a web address, not a Salesforce scheme.
-          // This rule must be first, because the scheme rule also matches it.
-          scope: "link",
-          match: /(?<=")https?:\/\/[^"\n]*/,
-          relevance: 0
-        },
-        {
-          // `flow://`
-          scope: "built_in",
-          match: /(?<=")[A-Za-z]\w*:\/\//,
-          relevance: 0
-        },
-        {
-          // `Get_Order`, `Namespace__Get_Order`, or `Server/tool`
-          scope: "title.class",
-          match: /(?<=:\/\/)[^"\n]+/,
-          relevance: 0
-        }
-      ],
-      relevance: 0
-    };
-    const GROUP = {
-      begin: /(?<![\w\])])\(/,
-      end: /\)/,
-      beginScope: "operator",
-      endScope: "operator",
-      keywords: KEYWORDS,
-      contains: [],
-      // filled in below
-      relevance: 0
-    };
-    const CALL_ARGUMENTS = {
-      begin: /(?<=\w)\(/,
-      end: /\)/,
-      beginScope: "punctuation",
-      endScope: "punctuation",
-      keywords: KEYWORDS,
-      contains: [],
-      // filled in below
-      relevance: 0
-    };
-    EXPRESSION.push(GROUP, CALL_ARGUMENTS);
-    GROUP.contains = [STRING, ...EXPRESSION];
-    CALL_ARGUMENTS.contains = [STRING, ...EXPRESSION];
-    INTERPOLATION.contains = [STRING, ...EXPRESSION];
-    function indentAt(text, index) {
-      const lineStart = text.lastIndexOf("\n", index - 1) + 1;
-      return /^[ \t]*/.exec(text.slice(lineStart))[0].length;
-    }
-    function nextContent(text, index) {
-      const line = /[^\n]*(?:\n[ \t\r]*|$)/y;
-      line.lastIndex = index;
-      while (line.lastIndex < text.length) {
-        line.test(text);
-        const char = text[line.lastIndex];
-        if (char !== "#" && char !== "\n" && char !== void 0) return line.lastIndex;
-      }
-      return -1;
-    }
-    const PROMPT = {
-      begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
-      beginScope: "punctuation",
-      // A newline and the indentation of the next non-blank line, or the
-      // last newline of the input. The end must not be zero width: a
-      // zero-width end that is ignored stops the scan from moving forward.
-      end: /\n[ \t]*(?=\S)|\n[ \t]*(?![\s\S])/,
-      returnEnd: true,
-      "on:begin": (match, response) => {
-        response.data._indent = indentAt(match.input, match.index);
-        response.data._textUntil = 0;
-      },
-      "on:end": (match, response) => {
-        const { data } = response;
-        const nextLine = match.index + match[0].length;
-        if (nextLine === match.input.length) return;
-        let continues = match[0].length - 1 > data._indent || nextLine <= data._textUntil;
-        if (!continues && match.input[nextLine] === "#") {
-          const content = nextContent(match.input, nextLine);
-          continues = content !== -1 && indentAt(match.input, content) > data._indent;
-          if (continues) data._textUntil = content;
-        }
-        if (continues) response.ignoreMatch();
-      },
-      contains: [
-        {
-          scope: "string",
-          begin: /(?=\S)/,
-          endsWithParent: true,
-          returnEnd: true,
-          contains: [INTERPOLATION],
-          relevance: 0
-        }
-      ],
-      relevance: 0
-    };
-    const ARROW_PROMPT = {
-      scope: "string",
-      begin: /(?=[^\s#|])(?<=:[ \t]*->[ \t]+)/,
-      end: /$/,
-      contains: [INTERPOLATION],
-      relevance: 0
-    };
-    const NAMED_BLOCK = {
-      match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
-      scope: { 2: "keyword", 4: "title" },
-      relevance: 5
-    };
-    const AGENT_BLOCK = {
-      ...NAMED_BLOCK,
-      match: [LINE_START, /start_agent|(?:connected_)?subagent|modality/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
-      relevance: 10
-    };
-    const TOP_LEVEL_BLOCK = {
-      scope: "keyword",
-      match: regex.concat(/^/, regex.either(...TOP_LEVEL_BLOCKS), /(?=[ \t]*:)/),
-      relevance: 2
-    };
-    const KEY = {
-      scope: "attr",
-      match: regex.concat(LINE_START, /(?!(?:if|else)\b)/, IDENT_RE, /(?=[ \t]*:)/),
-      relevance: 0
-    };
-    const QUOTED_KEY = {
-      scope: "attr",
-      match: regex.concat(/(?=")(?<=^[ \t]*)/, QUOTED_NAME_RE, /(?=[ \t]*:)/),
-      relevance: 0
-    };
-    const AGENT_KEY = {
-      scope: "attr",
-      match: regex.concat(
-        LINE_START,
-        /(?:before_reasoning|after_reasoning|developer_name|agent_label|agent_type|default_agent_user|require_user_confirmation|is_displayable|is_used_by_planner|filter_from_agent|include_in_progress_indicator|progress_indicator_message|adaptive_response_allowed|additional_locales)(?=[ \t]*:)/
-      ),
-      relevance: 10
-    };
-    const DECLARATION = {
-      scope: "keyword",
-      match: /(?=[ml])(?<=:[ \t]*)(?:mutable|linked)(?=[ \t]+[a-z])|\bavailable(?=[ \t]+when\b)/,
-      relevance: 10
-    };
-    const LIST_BULLET = {
-      scope: "bullet",
-      match: /(?=-)(?<=^[ \t]*)-(?=[ \t])/,
-      relevance: 0
-    };
-    const TYPE = {
-      scope: "type",
-      match: regex.concat(
-        /(?=[a-z])(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
-        regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
-      ),
-      relevance: 0
-    };
-    return {
-      name: "Agent Script",
-      aliases: ["agentscript", "agent-script", "agent", "aiforce"],
-      case_insensitive: false,
-      keywords: KEYWORDS,
-      contains: [
-        COMMENT,
-        URI_STRING,
-        // These 2 rules must be before STRING, because they can start with `"`.
-        QUOTED_KEY,
-        NEXT_WITH_PARAM,
-        STRING,
-        PROMPT,
-        ARROW_PROMPT,
-        AGENT_BLOCK,
-        NAMED_BLOCK,
-        TOP_LEVEL_BLOCK,
-        LIST_BULLET,
-        AGENT_KEY,
-        KEY,
-        DECLARATION,
-        TYPE,
-        LOGIC_ARROW,
-        ASK_FOR,
-        WITH_PARAM,
-        WITH_QUOTED_PARAM,
-        ...EXPRESSION
-      ]
-    };
-  }
-  return __toCommonJS(agentscript_exports);
+	/*
+	Language: Agent Script
+	Description: Agent Script is the Salesforce language for building Agentforce agents (.agent files).
+	Author: David Schach (https://github.com/dschach)
+	Website: https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html
+	Category: config, enterprise
+	*/
+
+	/** @type LanguageFn */
+	function agentscript(hljs) {
+		const regex = hljs.regex;
+		const IDENT_RE = /[A-Za-z_]\w*/;
+
+		// Text before a key, a block, or a prompt marker: the line indentation,
+		// and an optional YAML-style list bullet ("- grapheme: ...").
+		const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
+
+		// Blocks that open with a keyword, a name, and a colon.
+		// `topic` is the deprecated name of `subagent`.
+		const NAMED_BLOCKS = ['start_agent', 'subagent', 'topic', 'connected_subagent', 'connection', 'modality'];
+
+		// Top-level blocks that have no name. These names can also be nested
+		// properties (for example `system:` in a subagent, or `language:` in
+		// `modality voice:`), so they are block keywords only in column 0.
+		// `connection` is also in NAMED_BLOCKS, as in `connection messaging:`.
+		const TOP_LEVEL_BLOCKS = ['system', 'config', 'access', 'context', 'variables', 'connection', 'knowledge', 'language', 'model_config', 'processors'];
+
+		// Variable, input, and output types.
+		const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'timestamp', 'currency', 'integer', 'long', 'id'];
+
+		const KEYWORDS = {
+			$pattern: /\b[A-Za-z_]+\b/,
+			// The last 4 are the word operators from the Agent Script operator
+			// reference. IS_NOT matches `is not` as 1 keyword.
+			keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate', 'and', 'or', 'not', 'is'],
+			literal: ['True', 'False', 'None']
+		};
+
+		// The inner rule consumes a run of spaces in 1 step, apart from the last space.
+		// Without it, the rules in `hljs.COMMENT` read the run again from each space,
+		// so a long run takes quadratic time.
+		const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
+
+		const NUMBER = {
+			scope: 'number',
+			match: /\b\d+(?:\.\d+)?\b/,
+			relevance: 0
+		};
+
+		// `@variables.order_id`, `@actions.get_order`, `@MessagingSession.Id`
+		const RESOURCE_NAMESPACE = {
+			scope: 'built_in',
+			match: regex.concat(/@/, IDENT_RE),
+			// Decorators, annotations, and mentions in other languages look the same.
+			relevance: 0
+		};
+
+		// Namespaces of Agent Script. `@variables.`, `@outputs.`, `@utils.`,
+		// `@actions.`, `@inputs.`, `@topic.`, and `@knowledge.` are also instance
+		// variables in Ruby and CoffeeScript, and decorators in Python and
+		// TypeScript, so they count only in a position that Agent Script uses.
+		const KNOWN_NAMESPACE = {
+			scope: 'built_in',
+			match:
+				/@(?:subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:variables|outputs|utils|actions|inputs|topic|knowledge)(?=\.)/,
+			relevance: 10
+		};
+
+		// `transition` in `@utils.transition`, and `setVariables` in
+		// `@utils.setVariables`: Agent Script defines these commands, so each name is
+		// a keyword, as in the statement `transition to`.
+		const UTILITY = {
+			match: [/(?<=@utils)\./, IDENT_RE],
+			scope: { 2: 'keyword' }
+		};
+
+		// `.user_input` in `@system_variables.user_input`: the system variables
+		// are built in, so the `.` and the name are `built_in`.
+		const SYSTEM_VARIABLE = {
+			scope: 'built_in',
+			match: regex.concat(/(?<=@system_variables)\./, IDENT_RE),
+			relevance: 0
+		};
+
+		// `.order_id` in `@variables.order_id`, and `.data.Name` after `[3]`
+		const PROPERTY = {
+			scope: 'variable',
+			match: regex.concat(/\./, IDENT_RE),
+			relevance: 0
+		};
+
+		// `concat(...)`, `len(...)`, `json_path(...)`: a name right before `(`.
+		// Keywords and word operators, as in `not (...)`, are not functions.
+		const FUNCTION_CALL = {
+			scope: 'title.function.invoke',
+			match: regex.concat(/\b(?!(?:and|or|not|is|if|else|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
+			relevance: 0
+		};
+
+		// `...` tells the LLM to fill in the value (slot filling).
+		const SLOT_FILL = {
+			scope: 'symbol',
+			match: /\.\.\./
+		};
+
+		// `instructions: ->` starts logic instructions. The arrow follows a key
+		// and its colon. Without that context, other languages that use `->`
+		// (Erlang, for example) would be detected as Agent Script.
+		const LOGIC_ARROW = {
+			scope: 'punctuation',
+			match: /(?=->)(?<=:[ \t]*)->/,
+			relevance: 2
+		};
+
+		// The symbol operators from the Agent Script operator reference:
+		// comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and arithmetic (`+`, `-`).
+		// `=` assigns a value in `set` and `with`.
+		const OPERATOR = {
+			scope: 'operator',
+			match: /==|!=|<=|>=|<|>|=|\+|-/,
+			relevance: 0
+		};
+
+		// `is not` is 1 operator with 2 words. Like `and`, `or`, `not`, and `is`, it
+		// is a keyword.
+		const IS_NOT = {
+			scope: 'keyword',
+			match: /\bis[ \t]+not\b/,
+			relevance: 0
+		};
+
+		// `ask for @variables.patient_city` collects one value from the customer.
+		// `for` is a keyword only after `ask`.
+		const ASK_FOR = {
+			scope: 'keyword',
+			match: /\bask[ \t]+for\b/
+		};
+
+		// `with order_id = ...`: the name is an action input. It is the same name
+		// as the key under the action's `inputs:`, so it gets the same scope as a
+		// key.
+		const WITH_PARAM = {
+			match: [/\bwith/, /[ \t]+/, IDENT_RE],
+			scope: { 1: 'keyword', 3: 'attr' }
+		};
+
+		// An input of a prompt template has a name in quotes, because of its `:`.
+		// It is a name, not a value, so it has the same scope as other input names.
+		const QUOTED_NAME_RE = /"[^"\n]*"/;
+
+		// `with "Input:email" = ...`
+		const WITH_QUOTED_PARAM = {
+			match: [/\bwith/, /[ \t]+/, QUOTED_NAME_RE, /(?=[ \t]*=(?!=))/],
+			scope: { 1: 'keyword', 3: 'attr' },
+			relevance: 0
+		};
+
+		// `b` in `with a=1, b=2`: each input name after the first one. This rule is only
+		// at the top level, where a comma is not inside `( )`. Inside `( )`, a name
+		// after a comma is a NAMED_ARGUMENT.
+		const NEXT_WITH_PARAM = {
+			scope: 'attr',
+			match: regex.concat(/(?=[A-Za-z_"])(?<=,[ \t]*)/, regex.either(IDENT_RE, QUOTED_NAME_RE), /(?=[ \t]*=(?!=))/),
+			relevance: 0
+		};
+
+		// `<value1>` and `<separator>`: a placeholder in a syntax sample, as in
+		// `concat(<value1>, <value2>, ..., sep="<separator>")`. It is 1 match, so
+		// `<` and `>` are not operators. Each of the 3 parts has its own scope.
+		const PLACEHOLDER = {
+			match: [/</, IDENT_RE, />/],
+			scope: { 1: 'variable', 2: 'variable', 3: 'variable' },
+			relevance: 0
+		};
+
+		// The `:` after a key or a block name, and the `[`, `:`, and `]` of an
+		// index or a slice, as in `[3]` and `[0:5]`. For now the rule only consumes
+		// them, with no scope.
+		const PUNCTUATION = {
+			//scope: 'punctuation',
+			match: /[:[\]]/,
+			relevance: 0
+		};
+
+		// `sep="-"` in `concat(..., sep="-")`: a named argument of a function
+		const NAMED_ARGUMENT = {
+			scope: 'attr',
+			match: regex.concat(/(?=[A-Za-z_])(?<=[(,][ \t]*)/, IDENT_RE, /(?=[ \t]*=(?!=))/),
+			relevance: 0
+		};
+
+		const EXPRESSION = [
+			PLACEHOLDER,
+			SLOT_FILL,
+			KNOWN_NAMESPACE,
+			RESOURCE_NAMESPACE,
+			UTILITY,
+			SYSTEM_VARIABLE,
+			PROPERTY,
+			FUNCTION_CALL,
+			NAMED_ARGUMENT,
+			NUMBER,
+			IS_NOT,
+			OPERATOR,
+			PUNCTUATION
+		];
+
+		// `{!@variables.name}` in prompt text and in strings
+		const INTERPOLATION = {
+			scope: 'subst',
+			begin: /\{!/,
+			end: /\}/,
+			keywords: KEYWORDS,
+			contains: [] // filled in below, after STRING exists
+		};
+
+		const STRING = {
+			scope: 'string',
+			begin: /"/,
+			end: /"/,
+			illegal: /\n/,
+			contains: [hljs.BACKSLASH_ESCAPE, INTERPOLATION],
+			relevance: 0
+		};
+
+		// `"flow://Get_Order"` after `target:`, and `"model://..."` after `model:`.
+		// The key and the `://` give the context, so there is no list of schemes:
+		// Salesforce adds schemes, and its documentation does not name them all.
+		// The quotes stay `string`. A value with no `://` is a STRING.
+		const URI_STRING = {
+			scope: 'string',
+			begin: regex.concat(/(?=")(?<=^[ \t]*(?:-[ \t]+)?(?:target|model)[ \t]*:[ \t]*)/, /"/, /(?=[A-Za-z]\w*:\/\/)/),
+			end: /"/,
+			illegal: /\n/,
+			contains: [
+				{
+					// `https://example.com`: a web address, not a Salesforce scheme.
+					// This rule must be first, because the scheme rule also matches it.
+					scope: 'link',
+					match: /(?<=")https?:\/\/[^"\n]*/,
+					relevance: 0
+				},
+				{
+					// `flow://`
+					scope: 'built_in',
+					match: /(?<=")[A-Za-z]\w*:\/\//,
+					relevance: 0
+				},
+				{
+					// `Get_Order`, `Namespace__Get_Order`, or `Server/tool`
+					scope: 'title.class',
+					match: /(?<=:\/\/)[^"\n]+/,
+					relevance: 0
+				}
+			],
+			relevance: 0
+		};
+
+		// `( )` that group a condition are the grouping operator:
+		// `(@variables.x or @variables.y) and @variables.z`.
+		const GROUP = {
+			begin: /(?<![\w\])])\(/,
+			end: /\)/,
+			beginScope: 'operator',
+			endScope: 'operator',
+			keywords: KEYWORDS,
+			contains: [], // filled in below
+			relevance: 0
+		};
+
+		// The `( )` of a function call, as in `len(...)`, are punctuation, not
+		// operators. This mode keeps the pairs balanced, so that `)` in
+		// `(len(x) > 1)` does not end the group.
+		const CALL_ARGUMENTS = {
+			begin: /(?<=\w)\(/,
+			end: /\)/,
+			beginScope: 'punctuation',
+			endScope: 'punctuation',
+			keywords: KEYWORDS,
+			contains: [], // filled in below
+			relevance: 0
+		};
+
+		EXPRESSION.push(GROUP, CALL_ARGUMENTS);
+		GROUP.contains = [STRING, ...EXPRESSION];
+		CALL_ARGUMENTS.contains = [STRING, ...EXPRESSION];
+		INTERPOLATION.contains = [STRING, ...EXPRESSION];
+
+		/**
+		 * Gets the indentation of the line that contains a position.
+		 *
+		 * @param {string} text
+		 * @param {number} index
+		 * @returns {number}
+		 */
+		function indentAt(text, index) {
+			const lineStart = text.lastIndexOf('\n', index - 1) + 1;
+			return /^[ \t]*/.exec(text.slice(lineStart))[0].length;
+		}
+
+		/**
+		 * Gets the position of the first character after a `#` line that is not in a
+		 * blank line or another `#` line. Returns -1 if there is none.
+		 *
+		 * @param {string} text
+		 * @param {number} index
+		 * @returns {number}
+		 */
+		function nextContent(text, index) {
+			const line = /[^\n]*(?:\n[ \t\r]*|$)/y;
+			line.lastIndex = index;
+			while (line.lastIndex < text.length) {
+				line.test(text);
+				const char = text[line.lastIndex];
+				if (char !== '#' && char !== '\n' && char !== undefined) return line.lastIndex;
+			}
+			return -1;
+		}
+
+		// Prompt instructions and multiline strings start with `|`:
+		//
+		//     | Greet the user.            (a prompt line)
+		//       This line continues it.
+		//     description: |              (a multiline string)
+		//         Text on the next lines.
+		//
+		// The text continues on each line that is indented deeper than the line
+		// with the `|`. It stops at the first non-blank line that is not.
+		//
+		// A `#` in the text is text, also at the start of a line. The official parser
+		// (https://github.com/salesforce/agentscript) sends it to the LLM. A `#` line
+		// that is not deeper than the `|` line is a comment only when the prompt does
+		// not continue after it.
+		//
+		// The mode has no scope, so that `|` is only `punctuation`, the same as `->`.
+		// The text inside it is 1 `string`, from its first character to its last line.
+		const PROMPT = {
+			begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
+			beginScope: 'punctuation',
+			// A newline and the indentation of the next non-blank line, or the
+			// last newline of the input. The end must not be zero width: a
+			// zero-width end that is ignored stops the scan from moving forward.
+			end: /\n[ \t]*(?=\S)|\n[ \t]*(?![\s\S])/,
+			returnEnd: true,
+			'on:begin': (match, response) => {
+				response.data._indent = indentAt(match.input, match.index);
+				response.data._textUntil = 0;
+			},
+			'on:end': (match, response) => {
+				const { data } = response;
+				const nextLine = match.index + match[0].length;
+				if (nextLine === match.input.length) return;
+				// match[0] is the newline plus the indentation of the next line.
+				let continues = match[0].length - 1 > data._indent || nextLine <= data._textUntil;
+				if (!continues && match.input[nextLine] === '#') {
+					// Find the next line that is not blank and does not start with `#`.
+					// Keep its position, so that a run of `#` lines is read only 1 time.
+					const content = nextContent(match.input, nextLine);
+					continues = content !== -1 && indentAt(match.input, content) > data._indent;
+					if (continues) data._textUntil = content;
+				}
+				if (continues) response.ignoreMatch();
+			},
+			contains: [
+				{
+					scope: 'string',
+					begin: /(?=\S)/,
+					endsWithParent: true,
+					returnEnd: true,
+					contains: [INTERPOLATION],
+					relevance: 0
+				}
+			],
+			relevance: 0
+		};
+
+		// Prompt text on the same line as `->`, with no `|`:
+		//
+		//     instructions: -> Ask the user for their full name.
+		//
+		// The text runs to the end of the line.
+		const ARROW_PROMPT = {
+			scope: 'string',
+			begin: /(?=[^\s#|])(?<=:[ \t]*->[ \t]+)/,
+			end: /$/,
+			contains: [INTERPOLATION],
+			relevance: 0
+		};
+
+		// `subagent Order_Management:`, `modality voice:`
+		const NAMED_BLOCK = {
+			match: [LINE_START, regex.either(...NAMED_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+			scope: { 2: 'keyword', 4: 'title' },
+			relevance: 5
+		};
+
+		// `start_agent agent_router:`: these block names are only in Agent Script.
+		const AGENT_BLOCK = {
+			...NAMED_BLOCK,
+			match: [LINE_START, /start_agent|(?:connected_)?subagent|modality/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+			relevance: 10
+		};
+
+		// `system:`, `config:`, and the other top-level blocks
+		const TOP_LEVEL_BLOCK = {
+			scope: 'keyword',
+			match: regex.concat(/^/, regex.either(...TOP_LEVEL_BLOCKS), /(?=[ \t]*:)/),
+			relevance: 2
+		};
+
+		// `description:`, `go_to_order:`, `order_id:`
+		// `if` and `else` are not keys: `else:` ends with a colon too.
+		const KEY = {
+			scope: 'attr',
+			match: regex.concat(LINE_START, /(?!(?:if|else)\b)/, IDENT_RE, /(?=[ \t]*:)/),
+			relevance: 0
+		};
+
+		// `"Input:email": string` under `inputs:`
+		const QUOTED_KEY = {
+			scope: 'attr',
+			match: regex.concat(/(?=")(?<=^[ \t]*)/, QUOTED_NAME_RE, /(?=[ \t]*:)/),
+			relevance: 0
+		};
+
+		// Property keys that are only in Agent Script
+		const AGENT_KEY = {
+			scope: 'attr',
+			match: regex.concat(
+				LINE_START,
+				/(?:before_reasoning|after_reasoning|developer_name|agent_label|agent_type|default_agent_user|require_user_confirmation|is_displayable|is_used_by_planner|filter_from_agent|include_in_progress_indicator|progress_indicator_message|adaptive_response_allowed|additional_locales)(?=[ \t]*:)/
+			),
+			relevance: 10
+		};
+
+		// `mutable string` and `linked string` after a key, and `available when`
+		const DECLARATION = {
+			scope: 'keyword',
+			match: /(?=[ml])(?<=:[ \t]*)(?:mutable|linked)(?=[ \t]+[a-z])|\bavailable(?=[ \t]+when\b)/,
+			relevance: 10
+		};
+
+		const LIST_BULLET = {
+			scope: 'bullet',
+			match: /(?=-)(?<=^[ \t]*)-(?=[ \t])/,
+			relevance: 0
+		};
+
+		// `mutable list[string]`, `linked string`, `query: string`
+		// A type name is a type only right after a key and its colon, so that
+		// keys such as `id:`, `type:`, and `date:` stay keys.
+		const TYPE = {
+			scope: 'type',
+			match: regex.concat(
+				/(?=[a-z])(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
+				regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
+			),
+			relevance: 0
+		};
+
+		return {
+			name: 'Agent Script',
+			aliases: ['agentscript', 'agent-script', 'agent', 'aiforce'],
+			case_insensitive: false,
+			keywords: KEYWORDS,
+			contains: [
+				COMMENT,
+				URI_STRING,
+				// These 2 rules must be before STRING, because they can start with `"`.
+				QUOTED_KEY,
+				NEXT_WITH_PARAM,
+				STRING,
+				PROMPT,
+				ARROW_PROMPT,
+				AGENT_BLOCK,
+				NAMED_BLOCK,
+				TOP_LEVEL_BLOCK,
+				LIST_BULLET,
+				AGENT_KEY,
+				KEY,
+				DECLARATION,
+				TYPE,
+				LOGIC_ARROW,
+				ASK_FOR,
+				WITH_PARAM,
+				WITH_QUOTED_PARAM,
+				...EXPRESSION
+			]
+		};
+	}
+
+	return agentscript;
+
 })();
-hljsAgentscript = hljsAgentscript.default;
 hljs.registerLanguage('agentscript', hljsAgentscript);
