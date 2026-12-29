@@ -49,8 +49,8 @@
     "prettier:verify": "prettier --check .",
     "test": "npm run build && mocha"
   },
-  "peerDependencies": {
-    "highlight.js": "^11.3.0"
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.13.0"
   },
   "devDependencies": {
     "@x2od/prettier-config": "^0.9.1",

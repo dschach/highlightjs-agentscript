@@ -2,18 +2,25 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readdir, readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import hljsCore from 'highlight.js/lib/core';
+import hljsCore from '@highlightjs/cdn-assets/es/core.min.js';
 
 import agentscriptSource from '../src/languages/agentscript.js';
 import agentscriptEsm from '../dist/agentscript.es.js';
 import agentscriptEsmMin from '../dist/agentscript.es.min.js';
 
-// Highlight.js has 1 default instance. `lib/common` registers the common
-// languages with it, and `highlight.js` registers all of them. So read the list of
-// common languages before the full build loads.
-const { default: hljsCommon } = await import('highlight.js/lib/common');
+// The tests use the published browser build of Highlight.js.
+const CDN = '@highlightjs/cdn-assets';
+// The common bundle is a separate instance with only the common languages.
+const { default: hljsCommon } = await import(`${CDN}/es/highlight.min.js`);
 const COMMON_LANGUAGES = hljsCommon.listLanguages();
-const { default: hljsFull } = await import('highlight.js');
+// cdn-assets has no bundle with all languages, so register each one.
+const hljsFull = hljsCore.newInstance();
+const languageDir = new URL('.', import.meta.resolve(`${CDN}/es/languages/apache.min.js`));
+for (const file of await readdir(languageDir)) {
+	if (!file.endsWith('.min.js')) continue;
+	const { default: grammar } = await import(new URL(file, languageDir));
+	hljsFull.registerLanguage(file.replace('.min.js', ''), grammar);
+}
 
 const require = createRequire(import.meta.url);
 const agentscriptCjs = require('../dist/agentscript.cjs');
@@ -126,8 +133,7 @@ describe('Agent Script language registration', () => {
 });
 
 describe('Agent Script detection', () => {
-	// `hljs.newInstance()` has no languages, so these tests use the default
-	// instance, which has every core language registered.
+	// These tests use the instance that has every core language registered.
 	before(() => {
 		hljsFull.registerLanguage(LANGUAGE, agentscriptSource);
 	});
