@@ -1,5 +1,58 @@
 # Changelog
 
+## [1.68.0](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.1...v1.68.0) (2026-12-29)
+
+
+### ✨ Features
+
+* **dist:** add readable browser and ES module files to the package ([#32](https://github.com/dschach/highlightjs-agentscript/issues/32)) ([641f14d](https://github.com/dschach/highlightjs-agentscript/commit/641f14d4c2604d541087e828e04c62503dcb5bff))
+
+
+### 🔧 Miscellaneous Chores
+
+* **commit-lint:** check the style of titles and trailers ([#45](https://github.com/dschach/highlightjs-agentscript/issues/45)) ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **developer:** list all themes and remove auto-detection from the developer page ([#42](https://github.com/dschach/highlightjs-agentscript/issues/42)) ([58d8f12](https://github.com/dschach/highlightjs-agentscript/commit/58d8f12ca9b5abd9f6790cf674074b92e91b3f28))
+* **developer:** show an error that stops the grammar from loading ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **husky:** stop a commit when the npm packages are missing ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **node:** update dependency node from v24.24.0 to v26.15.1 ([#34](https://github.com/dschach/highlightjs-agentscript/issues/34)) ([15ff44d](https://github.com/dschach/highlightjs-agentscript/commit/15ff44d59940375d71589bf38e5d7adb61e29983))
+* **npm:** remove a settings file that has only a comment ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **package:** remove settings that have no effect ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **prettier:** remove settings that repeat the shared config ([#47](https://github.com/dschach/highlightjs-agentscript/issues/47)) ([dfc633e](https://github.com/dschach/highlightjs-agentscript/commit/dfc633e5b13fcf590b3e0d8455979f407db8b96b))
+* **release-please:** exit prerelease status ([b198cc2](https://github.com/dschach/highlightjs-agentscript/commit/b198cc2e01408d7c596e8ef833f458d6c6d59d30))
+* **release:** release as 1.68.0 ([#46](https://github.com/dschach/highlightjs-agentscript/issues/46)) ([b198cc2](https://github.com/dschach/highlightjs-agentscript/commit/b198cc2e01408d7c596e8ef833f458d6c6d59d30))
+* **vscode:** format JavaScript files when they are saved ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+
+
+### 🐛 Bug Fixes
+
+* **cdn-assets:** accept version 11.11.1 of the Highlight.js assets ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **grammar:** stop detecting Python and TypeScript decorators as Agent Script ([#35](https://github.com/dschach/highlightjs-agentscript/issues/35)) ([28afe74](https://github.com/dschach/highlightjs-agentscript/commit/28afe744f0ce752328f038034913494a1c1cadc4))
+* **package:** let users load the files in src by path ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **package:** load the built ES module with import ([#44](https://github.com/dschach/highlightjs-agentscript/issues/44)) ([af38cce](https://github.com/dschach/highlightjs-agentscript/commit/af38cce99ae4a2a0f64b46582b4aab42e8ed2ddc))
+
+
+### 🏗️ Build System
+
+* **@x2od/prettier-config:** update devDependency @x2od/prettier-config from 0.7.0 to 0.9.1 ([#36](https://github.com/dschach/highlightjs-agentscript/issues/36)) ([b6770c8](https://github.com/dschach/highlightjs-agentscript/commit/b6770c85e08a5b40f59716a1f5a8a197d14eb3d2))
+* **cdn-assets:** replace the highlight.js peer dependency with the CDN assets package ([#39](https://github.com/dschach/highlightjs-agentscript/issues/39)) ([50c373f](https://github.com/dschach/highlightjs-agentscript/commit/50c373f4c769d25e1061a5c32f0c278e91844510))
+* **highlight.js:** make the minified files with the 11-stable branch ([#38](https://github.com/dschach/highlightjs-agentscript/issues/38)) ([d866ce2](https://github.com/dschach/highlightjs-agentscript/commit/d866ce2b42d1fd3cfc07d1c8e8a1f85dc113d51e))
+* **rollup:** build all 5 files with Rollup and terser ([#40](https://github.com/dschach/highlightjs-agentscript/issues/40)) ([5d4eeb7](https://github.com/dschach/highlightjs-agentscript/commit/5d4eeb7f9b1e45c46e09b8366d8d45f1f2bd83e2))
+
+
+### 👷 Continuous Integration
+
+* **dist:** accept a beta version of Highlight.js in the dist check ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+* **github-actions:** run the tests for a fork with a release branch name ([28afe74](https://github.com/dschach/highlightjs-agentscript/commit/28afe744f0ce752328f038034913494a1c1cadc4))
+* **release-please:** remove the Highlight.js build from the release checks ([#41](https://github.com/dschach/highlightjs-agentscript/issues/41)) ([c7c4f86](https://github.com/dschach/highlightjs-agentscript/commit/c7c4f866cb3397d3a66c44fcc622fdc14165a7ef))
+* **renovate:** enable GitHub Actions updates without auto-approval ([#37](https://github.com/dschach/highlightjs-agentscript/issues/37)) ([1a54631](https://github.com/dschach/highlightjs-agentscript/commit/1a54631326f7902d66128d26f0546e33f0fecdb9))
+* **renovate:** keep the lowest version of the Highlight.js assets ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+
+
+### 📝 Documentation
+
+* **readme:** put the work instructions in the README ([#43](https://github.com/dschach/highlightjs-agentscript/issues/43)) ([93e54d4](https://github.com/dschach/highlightjs-agentscript/commit/93e54d4b963d0e2e80e994cb9e5a9f0015b0b766))
+* **readme:** say how to prepare for Highlight.js 12 ([54cd35d](https://github.com/dschach/highlightjs-agentscript/commit/54cd35da4f3a559bf833a8ee36ff1aa1129301bd))
+
 ## [0.1.1](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.0...v0.1.1) (2026-12-25)
 
 
