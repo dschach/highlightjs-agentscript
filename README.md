@@ -58,8 +58,8 @@ npm install highlight.js highlightjs-agentscript
 Load this grammar after Highlight.js. The file in `dist` registers itself when it loads.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/styles/github.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
 <script src="/path/to/agentscript.min.js"></script>
 <script>
   hljs.highlightAll();
@@ -134,19 +134,19 @@ The grammar uses only standard Highlight.js scopes, so Highlight.js themes style
 | The name after that scheme, such as `Get_Order` in `"flow://Get_Order"`                       | `title.class`           |
 | A web address in one of these values, such as `https://example.com`                           | `link`                  |
 
-## Development
+## Work on this repository
 
-Development needs Node.js 22.22.1 or later, because lint-staged 17 needs that version. The CI jobs use the version in `.node-version`.
+### Set up
+
+You need Node.js 22.22.1 or later, because lint-staged 17 needs that version, and Python 3 for the preview. The CI jobs use the version in `.node-version`. We recommend nvm to manage more than one Node.js version.
 
 ```bash
+git clone https://github.com/dschach/highlightjs-agentscript.git
+cd highlightjs-agentscript
 npm install
 ```
 
-```bash
-npm test
-```
-
-`npm test` builds the 5 files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` and each script in `tools/agent-script-recipes-all.agent` as Agent Script, that it does not detect some samples of other languages as Agent Script, and that long runs of spaces do not make the grammar slow.
+The build and the tests use only the npm dependencies. You do not need a copy of the [Highlight.js](https://github.com/highlightjs/highlight.js) repository.
 
 ### Build
 
@@ -156,34 +156,24 @@ npm run build
 
 This uses Rollup and terser (`rollup.config.mjs`) to make the 5 files in `dist` from `src/languages/agentscript.js`. The first line of each file names the Highlight.js version that it was built with. The files are committed, and CI checks that they match the source. After a change to the grammar, build them again and commit them.
 
-The build uses only the npm dependencies. You do not need a copy of the Highlight.js repository. The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`, are the same as the files that the Highlight.js CDN build makes. The `extra-build` job in `.github/workflows/ci.yml` checks this.
+The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`, are the same as the files that the Highlight.js CDN build makes. The `extra-build` job in `.github/workflows/ci.yml` checks this.
 
-To run the Highlight.js markup tests for this grammar, clone this repository into the `extra` folder of a Highlight.js checkout:
-
-```bash
-git clone https://github.com/highlightjs/highlight.js.git
-cd highlight.js
-```
+### Test
 
 ```bash
-git clone https://github.com/dschach/highlightjs-agentscript.git extra/highlightjs-agentscript
-npm install
-npm run build
-ONLY_EXTRA=true npm run test-markup
+npm test
 ```
 
-### Commits and releases
+The command builds `dist` first. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that:
 
-`npm install` sets up the Husky git hooks:
+- The first line of each file in `dist` names the Highlight.js version, and strict mode is on.
+- Highlight.js detects the samples in `test/detect/agentscript` and each script in `tools/agent-script-recipes-all.agent` as Agent Script.
+- Highlight.js does not detect some samples of other languages as Agent Script.
+- Long runs of spaces do not make the grammar slow.
 
-- The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
-- The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
+### Preview
 
-After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and publishes a GitHub release. The same workflow then tests the released commit and stages the package on npm. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
-
-### Demo and developer pages
-
-To see the grammar in a browser, start a web server in this folder. This needs Python 3:
+To see the grammar in a browser, start a web server in this folder:
 
 ```bash
 npm run preview
@@ -200,6 +190,24 @@ You can select a theme and the grammar: the source file, the built file, or the 
 
 The demo page is at <http://localhost:8080/demo/>. It loads `dist/agentscript.min.js`.
 
+### Format
+
+CI runs the first command. The second command fixes the format.
+
+```bash
+npm run prettier:verify
+npm run prettier
+```
+
+### Commits and releases
+
+`npm install` sets up the Husky git hooks:
+
+- The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
+- The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
+
+After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and publishes a GitHub release. The same workflow then tests the released commit and stages the package on npm. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
+
 ### Files
 
 | Path                                   | Contents                                                   |
@@ -212,8 +220,10 @@ The demo page is at <http://localhost:8080/demo/>. It loads `dist/agentscript.mi
 | `dist/agentscript.cjs`                 | CommonJS build                                             |
 | `test/markup/agentscript`              | Markup tests                                               |
 | `test/detect/agentscript`              | Language detection tests                                   |
+| `rollup.config.mjs`                    | Build settings                                             |
 | `demo/index.html`                      | Demo page                                                  |
 | `tools/developer.html`                 | Developer page                                             |
+| `tools/custom-themes`                  | Your own themes for the developer page                     |
 | `tools/agent-script-recipes-all.agent` | Sample for the developer page and the detection tests      |
 
 ## License
