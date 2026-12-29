@@ -183,22 +183,22 @@ After a push to `main`, Release Please opens or updates a release pull request w
 
 ### Demo and developer pages
 
-To see the grammar in a browser, serve the repository folder and open `demo/index.html`. The demo page loads `dist/agentscript.min.js`:
+To see the grammar in a browser, start a web server in this folder. This needs Python 3:
 
 ```bash
-python3 -m http.server 8080
+npm run preview
 ```
 
-Then open <http://localhost:8080/demo/>.
+The command prints the address of the developer page, <http://localhost:8080/tools/developer.html>. Paste code into the page to see:
 
-The developer page is at <http://localhost:8080/tools/developer.html>. It works like the `tools/developer.html` page in the Highlight.js repository. Paste code into it to see:
-
-- The highlighted code, the time it took, and the relevance of the best and second-best languages.
+- The highlighted code, and the time it took.
 - The HTML markup that Highlight.js made.
 - The scope of each span, when you click "Show/hide structure".
 - Any grammar error, because the page runs Highlight.js in debug mode.
 
-The page loads the grammar from `src/languages/agentscript.js` by default, so you do not need to build after each change. Select `dist/agentscript.min.js` in the Grammar list to test the build. The page keeps your code, language, theme, and grammar in the browser's local storage.
+You can select a theme and the grammar: the source file, the built file, or the published version. Use the published version to compare the colors before and after a change. The source file is the default, so you do not need to build after each change. The themes come from `tools/custom-themes` and the installed `@highlightjs/cdn-assets` package. The page always uses the language in the Language list, and does not detect the language. It keeps your code, language, theme, and grammar in the browser's local storage.
+
+The demo page is at <http://localhost:8080/demo/>. It loads `dist/agentscript.min.js`.
 
 ### Files
 
