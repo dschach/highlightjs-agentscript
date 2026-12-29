@@ -42,8 +42,30 @@ The screenshot was captured from a webpage using `agentscript.min.js` from the `
 
 ## Requirements
 
-- Highlight.js 11.3.0 or later.
+- Highlight.js 11, from version 11.3.0. See [Highlight.js compatibility](#highlightjs-compatibility).
 - A JavaScript engine with regular expression lookbehind. The grammar uses lookbehind to find keys, types, and prompt markers at the start of a line. Safari supports lookbehind from version 16.4.
+
+## Highlight.js compatibility
+
+| `highlightjs-agentscript` | Highlight.js |
+| ------------------------- | ------------ |
+| Versions 0 and 1          | Version 11   |
+
+Version 2 of `highlightjs-agentscript` will be compatible with version 12 of Highlight.js, when version 12 is released.
+
+### Prepare for Highlight.js 12
+
+Highlight.js 12 will remove language auto-detection. `highlightAuto` will no longer exist, and `highlightAll` will not highlight a block that has no language. You can make these changes now, because they also work with version 11:
+
+- Add the language to each code block: `<pre><code class="language-agentscript">`.
+- Replace `hljs.highlightAuto(code)` with `hljs.highlight(code, { language: "agentscript" })`.
+
+If every block without a language on your page is Agent Script, set the language before you highlight:
+
+```js
+document.querySelectorAll("pre:not([class]) > code:not([class])").forEach((block) => block.classList.add("language-agentscript"));
+hljs.highlightAll();
+```
 
 ## Installation
 
@@ -199,14 +221,12 @@ npm run prettier:verify
 npm run prettier
 ```
 
-### Commits and releases
+### Commits
 
 `npm install` sets up the Husky git hooks:
 
 - The `commit-msg` hook runs `scripts/lint-commit-msg.cjs`. Each commit title must be a Conventional Commit with a scope, such as `fix(grammar): end a prompt at a comment line`.
 - The `pre-commit` hook runs lint-staged, which formats the staged files with Prettier.
-
-After a push to `main`, Release Please opens or updates a release pull request with the next version and the new `CHANGELOG.md` entries. When that pull request merges, Release Please tags the version and publishes a GitHub release. The same workflow then tests the released commit and stages the package on npm. A maintainer approves the staged version on npm before it is public. Renovate opens version updates, and Dependabot opens security updates only.
 
 ### Files
 

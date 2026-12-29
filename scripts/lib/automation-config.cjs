@@ -1,6 +1,6 @@
 'use strict';
 /**
- * automation-config.js
+ * automation-config.cjs
  *
  * Shared config loader for the git-automation scripts. Reads an optional
  * `git-automation.config.json` from the repo root and fills in sensible

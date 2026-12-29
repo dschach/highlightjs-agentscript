@@ -3,7 +3,7 @@
   "[css]": {
     "editor.formatOnSave": true
   },
-  "[js]": {
+  "[javascript]": {
     "editor.formatOnSave": true
   }
 }

@@ -1,4 +1,5 @@
 {
   "spec": "test/index.js",
-  "reporter": "spec"
+  "reporter": "spec",
+  "checkLeaks": true
 }

@@ -21,6 +21,7 @@
       "require": "./dist/agentscript.cjs"
     },
     "./dist/*": "./dist/*",
+    "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -41,7 +42,7 @@
   ],
   "scripts": {
     "build": "rollup -c",
-    "lint-staged": "lint-staged",
+    "precommit": "lint-staged",
     "prepare": "husky",
     "prettier": "prettier --write .",
     "prettier:verify": "prettier --check .",
@@ -49,7 +50,7 @@
     "test": "npm run build && mocha"
   },
   "dependencies": {
-    "@highlightjs/cdn-assets": "^11.13.0"
+    "@highlightjs/cdn-assets": "^11.11.1"
   },
   "devDependencies": {
     "@x2od/prettier-config": "^0.9.1",
