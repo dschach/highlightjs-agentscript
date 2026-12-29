@@ -5,7 +5,7 @@
 node_modules
 package-lock.json
 
-# Build output, made by scripts/build.js
+# Build output, made by rollup.config.mjs
 dist/
 
 # Test fixtures: the input and the expected HTML are compared exactly.

@@ -146,19 +146,17 @@ npm install
 npm test
 ```
 
-`npm test` builds the 3 readable files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` and each script in `tools/agent-script-recipes-all.agent` as Agent Script, that it does not detect some samples of other languages as Agent Script, and that long runs of spaces do not make the grammar slow.
+`npm test` builds the 5 files in `dist` and then runs the tests. The tests compare the highlighted output of each file in `test/markup/agentscript` with its `.expect.txt` file. They run against the source file and against each file in `dist`. They also check that Highlight.js detects the samples in `test/detect/agentscript` and each script in `tools/agent-script-recipes-all.agent` as Agent Script, that it does not detect some samples of other languages as Agent Script, and that long runs of spaces do not make the grammar slow.
 
-### Build the minified files
-
-The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`, come from the Highlight.js CDN build, as in the [Highlight.js grammar template](https://github.com/highlightjs/highlightjs-grammar-template). `npm run build` does not make them. After a change to the grammar, make them again and commit them:
+### Build
 
 ```bash
-npm run build:cdn
+npm run build
 ```
 
-To make all 5 files in `dist` with 1 command, run `npm run build:all`.
+This uses Rollup and terser (`rollup.config.mjs`) to make the 5 files in `dist` from `src/languages/agentscript.js`. The first line of each file names the Highlight.js version that it was built with. The files are committed, and CI checks that they match the source. After a change to the grammar, build them again and commit them.
 
-The CDN build is in the Highlight.js repository, not in the npm package. The first time, the script clones Highlight.js into `node_modules/.cache/highlight.js`. Then it runs the CDN build on `src/` and copies the 2 files into `dist`. The `extra-build` job in `.github/workflows/ci.yml` runs the same build and fails if the committed files differ from it.
+The build uses only the npm dependencies. You do not need a copy of the Highlight.js repository. The 2 minified files, `dist/agentscript.min.js` and `dist/agentscript.es.min.js`, are the same as the files that the Highlight.js CDN build makes. The `extra-build` job in `.github/workflows/ci.yml` checks this.
 
 To run the Highlight.js markup tests for this grammar, clone this repository into the `extra` folder of a Highlight.js checkout:
 
