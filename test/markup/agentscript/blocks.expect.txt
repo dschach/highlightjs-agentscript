@@ -72,3 +72,25 @@
 
 <span class="hljs-keyword">topic</span> <span class="hljs-title">Legacy_Topic</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Deprecated block name.&quot;</span>
+
+<span class="hljs-keyword">orchestrator</span> <span class="hljs-title">Sales_Orchestrator</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Coordinate the other agents.&quot;</span>
+
+<span class="hljs-keyword">workflow</span> <span class="hljs-title">Refund</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Refund an order.&quot;</span>
+    <span class="hljs-attr">trigger</span>: <span class="hljs-string">&quot;A key, not a block&quot;</span>
+
+<span class="hljs-keyword">trigger</span> <span class="hljs-title">Daily_Report</span>:
+    <span class="hljs-attr">schedule</span>: <span class="hljs-string">&quot;30 8 * * *&quot;</span>
+    <span class="hljs-attr">target</span>: <span class="hljs-built_in">@workflows</span><span class="hljs-variable">.Refund</span>
+
+<span class="hljs-keyword">orchestrator</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;A block with no name.&quot;</span>
+
+<span class="hljs-keyword">workflow</span>:
+    <span class="hljs-attr">Follow_Up</span>:
+        <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Follow up on an order.&quot;</span>
+
+<span class="hljs-keyword">trigger</span>:
+    <span class="hljs-attr">Weekly_Report</span>:
+        <span class="hljs-attr">schedule</span>: <span class="hljs-string">&quot;0 9 * * 1&quot;</span>

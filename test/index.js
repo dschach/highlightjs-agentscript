@@ -126,6 +126,8 @@ const otherLanguages = {
 		'/**\n * Adds 2 numbers.\n *\n * @param {number} a the first number\n * @param {number} b the second number\n * @returns {number} the sum of a and b\n */\nexport function add(a, b) {\n  const sum = a + b;\n  return sum;\n}\n',
 	'YAML workflow':
 		'name: CI\non:\n  push:\n    branches:\n      - main\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          # Install and test\n          npm ci\n          npm test\n',
+	'YAML pipeline that starts with trigger':
+		'trigger:\n  - main\npool:\n  vmImage: ubuntu-latest\nvariables:\n  buildConfiguration: Release\nsteps:\n  - script: npm test\n    displayName: "Run the tests"\n',
 	'CoffeeScript functions':
 		'class Account\n  constructor: (@name, @balance = 0) ->\n\n  deposit: (amount) ->\n    @balance += amount if amount > 0\n    console.log "#{@name}: #{@balance}"\n',
 	'Python decorators from a module':

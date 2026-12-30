@@ -17,13 +17,20 @@ export default function agentscript(hljs) {
 
 	// Blocks that open with a keyword, a name, and a colon.
 	// `topic` is the deprecated name of `subagent`.
-	const NAMED_BLOCKS = ['start_agent', 'subagent', 'topic', 'connected_subagent', 'connection', 'modality'];
+	// `orchestrator`, `workflow`, and `trigger` are in the official parser
+	// (https://github.com/salesforce/agentscript), but not yet in the reference.
+	const NAMED_BLOCKS = ['start_agent', 'subagent', 'topic', 'connected_subagent', 'connection', 'modality', 'orchestrator', 'workflow', 'trigger'];
 
 	// Top-level blocks that have no name. These names can also be nested
 	// properties (for example `system:` in a subagent, or `language:` in
 	// `modality voice:`), so they are block keywords only in column 0.
 	// `connection` is also in NAMED_BLOCKS, as in `connection messaging:`.
 	const TOP_LEVEL_BLOCKS = ['system', 'config', 'access', 'context', 'variables', 'connection', 'knowledge', 'language', 'model_config', 'processors'];
+
+	// These blocks can have a name, as in `workflow Refund:`, or no name, as in
+	// `trigger:`. CI files in YAML also start with `trigger:` or `workflow:`, so
+	// the form with no name adds no relevance.
+	const OPTIONAL_NAME_BLOCKS = ['orchestrator', 'workflow', 'trigger'];
 
 	// Variable, input, and output types.
 	const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'timestamp', 'currency', 'integer', 'long', 'id'];
@@ -112,12 +119,13 @@ export default function agentscript(hljs) {
 		relevance: 2
 	};
 
-	// The symbol operators from the Agent Script operator reference:
-	// comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and arithmetic (`+`, `-`).
+	// The symbol operators: comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and
+	// arithmetic (`+`, `-`, `*`, `/`). The Agent Script operator reference does
+	// not list `*` and `/`, but the official parser accepts them.
 	// `=` assigns a value in `set` and `with`.
 	const OPERATOR = {
 		scope: 'operator',
-		match: /==|!=|<=|>=|<|>|=|\+|-/,
+		match: /==|!=|<=|>=|[<>=+\-*/]/,
 		relevance: 0
 	};
 
@@ -408,6 +416,13 @@ export default function agentscript(hljs) {
 		relevance: 2
 	};
 
+	// `orchestrator:`, `workflow:`, and `trigger:`, with no name
+	const OPTIONAL_NAME_BLOCK = {
+		scope: 'keyword',
+		match: regex.concat(/^/, regex.either(...OPTIONAL_NAME_BLOCKS), /(?=[ \t]*:)/),
+		relevance: 0
+	};
+
 	// `description:`, `go_to_order:`, `order_id:`
 	// `if` and `else` are not keys: `else:` ends with a colon too.
 	const KEY = {
@@ -475,6 +490,7 @@ export default function agentscript(hljs) {
 			AGENT_BLOCK,
 			NAMED_BLOCK,
 			TOP_LEVEL_BLOCK,
+			OPTIONAL_NAME_BLOCK,
 			LIST_BULLET,
 			AGENT_KEY,
 			KEY,

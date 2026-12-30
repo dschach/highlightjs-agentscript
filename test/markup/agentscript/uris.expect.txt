@@ -25,7 +25,7 @@
             <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">httpAction://</span><span class="hljs-title class_">Get_Order</span>&quot;</span>
 
 <span class="hljs-comment"># These values keep their usual scopes</span>
-<span class="hljs-attr">trigger</span>:
+<span class="hljs-keyword">trigger</span>:
     <span class="hljs-attr">daily</span>:
         <span class="hljs-attr">target</span>: <span class="hljs-built_in">@workflows</span><span class="hljs-variable">.lead_generation</span>
     <span class="hljs-attr">no_scheme</span>:
