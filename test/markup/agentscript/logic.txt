@@ -13,6 +13,7 @@ reasoning:
         else:
             set @variables.SkiSeason = concat(@variables.FirstMonth, @variables.LastMonth, sep="-")
             set @variables.count = len(@system_variables.uploaded_files[0:5]) - 1
+            set @variables.average = (@variables.total * 2) / @variables.count
             set @variables.name = json_path(@variables.all_accounts, "$[2].data.Name")
             set @variables.fourth = @variables.all_accounts[3].data.Name
 

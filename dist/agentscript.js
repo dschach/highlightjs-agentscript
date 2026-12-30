@@ -116,12 +116,13 @@ var hljsAgentscript = (function () {
 			relevance: 2
 		};
 
-		// The symbol operators from the Agent Script operator reference:
-		// comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and arithmetic (`+`, `-`).
+		// The symbol operators: comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and
+		// arithmetic (`+`, `-`, `*`, `/`). The Agent Script operator reference does
+		// not list `*` and `/`, but the official parser accepts them.
 		// `=` assigns a value in `set` and `with`.
 		const OPERATOR = {
 			scope: 'operator',
-			match: /==|!=|<=|>=|<|>|=|\+|-/,
+			match: /==|!=|<=|>=|[<>=+\-*/]/,
 			relevance: 0
 		};
 
