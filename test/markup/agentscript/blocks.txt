@@ -72,3 +72,25 @@ subagent Order_Management:
 
 topic Legacy_Topic:
     description: "Deprecated block name."
+
+orchestrator Sales_Orchestrator:
+    description: "Coordinate the other agents."
+
+workflow Refund:
+    description: "Refund an order."
+    trigger: "A key, not a block"
+
+trigger Daily_Report:
+    schedule: "30 8 * * *"
+    target: @workflows.Refund
+
+orchestrator:
+    description: "A block with no name."
+
+workflow:
+    Follow_Up:
+        description: "Follow up on an order."
+
+trigger:
+    Weekly_Report:
+        schedule: "0 9 * * 1"
