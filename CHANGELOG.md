@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.68.1](https://github.com/dschach/highlightjs-agentscript/compare/v1.68.0...v1.68.1) (2026-12-30)
+
+
+### 🔧 Miscellaneous Chores
+
+* **developer:** remove the copies of the Apex themes ([#50](https://github.com/dschach/highlightjs-agentscript/issues/50)) ([d126bcf](https://github.com/dschach/highlightjs-agentscript/commit/d126bcfb0ece8092da4a2be262925d16070c0f7b))
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** highlight orchestrator, workflow, and trigger blocks ([b50601f](https://github.com/dschach/highlightjs-agentscript/commit/b50601faffa5c66fdeb0743b24d6efc820d9933d))
+* **grammar:** highlight the * and / operators ([#51](https://github.com/dschach/highlightjs-agentscript/issues/51)) ([b50601f](https://github.com/dschach/highlightjs-agentscript/commit/b50601faffa5c66fdeb0743b24d6efc820d9933d))
+
 ## [1.68.0](https://github.com/dschach/highlightjs-agentscript/compare/v0.1.1...v1.68.0) (2026-12-29)
 
 
