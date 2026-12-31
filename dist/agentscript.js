@@ -103,11 +103,12 @@ var hljsAgentscript = (function () {
 		// so a long run takes quadratic time.
 		const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
 
-		// `12`, `1.5`, and `.5`. A `.` after a name, `)`, `]`, or `}` is not the
-		// start of a number.
+		// `12`, `1.5`, `5.`, and `.5`. A `.` after a name, `)`, `]`, or `}` is not the
+		// start of a number. A `.` after the digits is part of the number, but not
+		// before a name or another `.`.
 		const NUMBER = {
 			scope: 'number',
-			match: /(?:\b\d+(?:\.\d+)?|(?<![\w\])}.])\.\d+)\b/,
+			match: /\b\d+(?:\.\d+\b|\.(?![\w.])|\b)|(?<![\w\])}.])\.\d+\b/,
 			relevance: 0
 		};
 
