@@ -19,11 +19,14 @@ var hljsAgentscript = (function () {
 		// and an optional YAML-style list bullet ("- grapheme: ...").
 		const LINE_START = /(?=[A-Za-z_])(?<=^[ \t]*(?:-[ \t]+)?)/;
 
+		// Blocks with a name that are only in Agent Script, as in `subagent Orders:`
+		const AGENT_BLOCKS = ['start_agent', 'subagent', 'connected_subagent', 'modality'];
+
 		// Blocks that open with a keyword, a name, and a colon.
 		// `topic` is the deprecated name of `subagent`.
 		// `orchestrator`, `workflow`, and `trigger` are in the official parser
 		// (https://github.com/salesforce/agentscript), but not yet in the reference.
-		const NAMED_BLOCKS = ['start_agent', 'subagent', 'topic', 'connected_subagent', 'connection', 'modality', 'orchestrator', 'workflow', 'trigger'];
+		const NAMED_BLOCKS = [...AGENT_BLOCKS, 'topic', 'connection', 'orchestrator', 'workflow', 'trigger'];
 
 		// Top-level blocks that have no name. These names can also be nested
 		// properties (for example `system:` in a subagent, or `language:` in
@@ -58,6 +61,33 @@ var hljsAgentscript = (function () {
 		// Variable, input, and output types.
 		const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'timestamp', 'currency', 'integer', 'long', 'id'];
 
+		// Property keys that are only in Agent Script
+		const AGENT_KEYS = [
+			'before_reasoning',
+			'after_reasoning',
+			'developer_name',
+			'agent_label',
+			'agent_type',
+			'default_agent_user',
+			'require_user_confirmation',
+			'is_displayable',
+			'is_used_by_planner',
+			'filter_from_agent',
+			'include_in_progress_indicator',
+			'progress_indicator_message',
+			'adaptive_response_allowed',
+			'additional_locales'
+		];
+
+		// Resource namespaces that are only in Agent Script, as in `@subagent.`
+		const AGENT_NAMESPACES = ['subagent', 'start_agent', 'connected_subagent', 'system_variables', 'MessagingSession', 'MessagingEndUser', 'VoiceCall'];
+
+		// Resource namespaces that other languages also use after `@`
+		const SHARED_NAMESPACES = ['variables', 'outputs', 'utils', 'actions', 'inputs', 'topic', 'knowledge'];
+
+		// Words that can come before `(` and are not function names
+		const NOT_FUNCTIONS = ['and', 'or', 'not', 'is', 'if', 'else', 'elif', 'when', 'to', 'with', 'run', 'set'];
+
 		const KEYWORDS = {
 			$pattern: /\b[A-Za-z_]+\b/,
 			// The last 4 are the word operators from the Agent Script operator
@@ -81,11 +111,12 @@ var hljsAgentscript = (function () {
 			relevance: 0
 		};
 
-		// `2025-09-04` and `2025-09-04T12:01:59.123Z`: a date or a date and time is
-		// 1 value, so it has the same scope as a number.
+		// `2025-09-04`, `2025-09-04T12:01:59.123Z`, and `2025-09-04T12:01+10:00`: a
+		// date or a date and time is 1 value, so it has the same scope as a number.
+		// The official parser accepts `Z`, but not yet an offset such as `+10:00`.
 		const DATETIME = {
 			scope: 'number',
-			match: /\b\d{4}-\d{2}-\d{2}(?:T\d{1,2}(?::\d{2}){0,2}(?:\.\d+)?Z?)?\b/,
+			match: /\b\d{4}-\d{2}-\d{2}(?:T\d{1,2}(?::\d{2}){0,2}(?:\.\d+)?(?:Z|[-+]\d{2}:\d{2})?)?\b/,
 			relevance: 0
 		};
 
@@ -103,8 +134,10 @@ var hljsAgentscript = (function () {
 		// TypeScript, so they count only in a position that Agent Script uses.
 		const KNOWN_NAMESPACE = {
 			scope: 'built_in',
-			match:
-				/@(?:subagent|start_agent|connected_subagent|system_variables|MessagingSession|MessagingEndUser|VoiceCall)(?=\.)|(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@(?:variables|outputs|utils|actions|inputs|topic|knowledge)(?=\.)/,
+			match: regex.either(
+				regex.concat(/@/, regex.either(...AGENT_NAMESPACES), /(?=\.)/),
+				regex.concat(/(?=@)(?<=\brun |\{!|\bto |: ?|= ?)@/, regex.either(...SHARED_NAMESPACES), /(?=\.)/)
+			),
 			relevance: 10
 		};
 
@@ -135,7 +168,7 @@ var hljsAgentscript = (function () {
 		// Keywords and word operators, as in `not (...)`, are not functions.
 		const FUNCTION_CALL = {
 			scope: 'title.function.invoke',
-			match: regex.concat(/\b(?!(?:and|or|not|is|if|else|elif|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
+			match: regex.concat(/\b/, `(?!${regex.either(...NOT_FUNCTIONS)}\\b)`, IDENT_RE, /(?=\()/),
 			relevance: 0
 		};
 
@@ -152,6 +185,12 @@ var hljsAgentscript = (function () {
 			scope: 'operator',
 			match: /(?=->)(?<=:[ \t]*)->/,
 			relevance: 2
+		};
+
+		// The `|` that starts a prompt or a multiline string
+		const PIPE = {
+			scope: 'operator',
+			match: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/)
 		};
 
 		// The symbol operators: comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) and
@@ -369,12 +408,6 @@ var hljsAgentscript = (function () {
 			return -1;
 		}
 
-		// The `|` that starts a prompt or a multiline string
-		const PIPE = {
-			scope: 'operator',
-			match: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/)
-		};
-
 		// Prompt instructions and multiline strings start with `|`:
 		//
 		//     | Greet the user.            (a prompt line)
@@ -455,7 +488,7 @@ var hljsAgentscript = (function () {
 		// `start_agent agent_router:`: these block names are only in Agent Script.
 		const AGENT_BLOCK = {
 			...NAMED_BLOCK,
-			match: [LINE_START, /start_agent|(?:connected_)?subagent|modality/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+			match: [LINE_START, regex.either(...AGENT_BLOCKS), /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
 			relevance: 10
 		};
 
@@ -505,13 +538,10 @@ var hljsAgentscript = (function () {
 			relevance: 0
 		};
 
-		// Property keys that are only in Agent Script
+		// The keys in AGENT_KEYS
 		const AGENT_KEY = {
 			scope: 'attr',
-			match: regex.concat(
-				LINE_START,
-				/(?:before_reasoning|after_reasoning|developer_name|agent_label|agent_type|default_agent_user|require_user_confirmation|is_displayable|is_used_by_planner|filter_from_agent|include_in_progress_indicator|progress_indicator_message|adaptive_response_allowed|additional_locales)(?=[ \t]*:)/
-			),
+			match: regex.concat(LINE_START, regex.either(...AGENT_KEYS), /(?=[ \t]*:)/),
 			relevance: 10
 		};
 

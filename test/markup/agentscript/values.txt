@@ -3,6 +3,8 @@ variables:
   seen_at: mutable datetime = 2025-09-04T12:01:59Z
   precise: mutable datetime = 2025-09-04T12:01:59.123Z
   short: mutable datetime = 2025-09-04T9:05
+  east: mutable datetime = 2025-09-04T12:01:59+10:00
+  west: mutable datetime = 2025-09-04T12:01-05:00
   ratio: mutable number = .5
 reasoning:
   instructions: ->
