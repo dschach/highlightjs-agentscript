@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.68.2](https://github.com/dschach/highlightjs-agentscript/compare/v1.68.1...v1.68.2) (2026-12-31)
+
+
+### 🐛 Bug Fixes
+
+* **grammar:** color the arrow and the pipe as operators ([9a34266](https://github.com/dschach/highlightjs-agentscript/commit/9a34266d5316ca08aec09bf990aba58f1cf35d43))
+* **grammar:** highlight 6 more top-level blocks and workflow steps ([d6c33b4](https://github.com/dschach/highlightjs-agentscript/commit/d6c33b4105bcc4ff45ee794542010903c5999759))
+* **grammar:** highlight dates, date and time values, and .5 as numbers ([#54](https://github.com/dschach/highlightjs-agentscript/issues/54)) ([9a34266](https://github.com/dschach/highlightjs-agentscript/commit/9a34266d5316ca08aec09bf990aba58f1cf35d43))
+* **grammar:** highlight render and show_and_return as keywords ([d6c33b4](https://github.com/dschach/highlightjs-agentscript/commit/d6c33b4105bcc4ff45ee794542010903c5999759))
+* **grammar:** highlight the last dot of a number ([#55](https://github.com/dschach/highlightjs-agentscript/issues/55)) ([a0ae69c](https://github.com/dschach/highlightjs-agentscript/commit/a0ae69c50254474b9a3d8df9f39cc6c52eaccbf9))
+* **grammar:** highlight the say and end_session statements ([#52](https://github.com/dschach/highlightjs-agentscript/issues/52)) ([d6c33b4](https://github.com/dschach/highlightjs-agentscript/commit/d6c33b4105bcc4ff45ee794542010903c5999759))
+* **grammar:** highlight the value empty and the type list ([d6c33b4](https://github.com/dschach/highlightjs-agentscript/commit/d6c33b4105bcc4ff45ee794542010903c5999759))
+
 ## [1.68.1](https://github.com/dschach/highlightjs-agentscript/compare/v1.68.0...v1.68.1) (2026-12-30)
 
 
