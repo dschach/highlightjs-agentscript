@@ -6,7 +6,7 @@
 
 <span class="hljs-keyword">workflow</span> <span class="hljs-title">Close_Request</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;This step runs when the customer is ready.&quot;</span>
-    <span class="hljs-keyword">step</span> <span class="hljs-title">confirm</span>: <span class="hljs-punctuation">-&gt;</span>
+    <span class="hljs-keyword">step</span> <span class="hljs-title">confirm</span>: <span class="hljs-operator">-&gt;</span>
         <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.end_session_date</span> <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
             <span class="hljs-keyword">say</span> <span class="hljs-string">&quot;We close request <span class="hljs-subst">{!<span class="hljs-built_in">@variables</span><span class="hljs-variable">.request_id</span>}</span>. Then we say goodbye, and end_session.&quot;</span>
         <span class="hljs-keyword">else</span>:
@@ -19,8 +19,8 @@
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Goodbye</span>:
     <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Use this to say goodbye, set a date, or end_session.&quot;</span>
     <span class="hljs-attr">reasoning</span>:
-        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
-            <span class="hljs-punctuation">|</span> <span class="hljs-string">If the customer has no more questions, say &quot;Goodbye&quot; and then
+        <span class="hljs-attr">instructions</span>: <span class="hljs-operator">-&gt;</span>
+            <span class="hljs-operator">|</span> <span class="hljs-string">If the customer has no more questions, say &quot;Goodbye&quot; and then
               end_session</span>
             <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.is_urgent</span>:
                 <span class="hljs-keyword">escalate</span>
@@ -72,7 +72,7 @@
         <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">bundle://</span><span class="hljs-title class_">outreach</span>&quot;</span>
 
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">Orders</span>:
-    <span class="hljs-attr">description</span>: <span class="hljs-punctuation">|</span>
+    <span class="hljs-attr">description</span>: <span class="hljs-operator">|</span>
         <span class="hljs-string">Render: @response_formats.order_card is text, and
         empty</span>
     <span class="hljs-attr">reasoning</span>:

@@ -131,30 +131,30 @@ hljs.registerLanguage("agentscript", agentscript);
 
 The grammar uses only standard Highlight.js scopes, so Highlight.js themes style it without changes. The demo page lets you compare six themes.
 
-| Agent Script                                                                                                        | Scope                   |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| Block keywords, logic keywords, `mutable`, `linked`, `escalate`, `end_session`, `say`, `and`, `or`, `not`, and `is` | `keyword`               |
-| Block names, such as `Order_Management` in `subagent Order_Management:`                                             | `title`                 |
-| Property keys, and input names after `with`, also in quotes, such as `"Input:email"`                                | `attr`                  |
-| Types                                                                                                               | `type`                  |
-| `@variables`, `@actions`, and other resource namespaces                                                             | `built_in`              |
-| `.order_id` and other names after a dot, and placeholders such as `<value1>`                                        | `variable`              |
-| Named arguments in a function call, such as `sep`                                                                   | `attr`                  |
-| Strings, prompt instructions, and multiline strings                                                                 | `string`                |
-| `{!...}` expressions                                                                                                | `subst`                 |
-| Symbol operators, such as `==`, `=`, and `+`, and the `( )` that group a condition                                  | `operator`              |
-| `->`, `\|`, and the `( )` of a function call                                                                        | `punctuation`           |
-| `True`, `False`, `None`, and `empty`                                                                                | `literal`               |
-| Numbers                                                                                                             | `number`                |
-| `#` comments                                                                                                        | `comment`               |
-| `...`                                                                                                               | `symbol`                |
-| Function names before `(`, such as `concat`, `len`, and `json_path`                                                 | `title.function.invoke` |
-| The name after `@utils.`, such as `setVariables`                                                                    | `keyword`               |
-| The name after `@system_variables.`, such as `.user_input`                                                          | `built_in`              |
-| `-` at the start of a list item                                                                                     | `bullet`                |
-| The scheme in a `target:` or `model:` value, such as `flow://`                                                      | `built_in`              |
-| The name after that scheme, such as `Get_Order` in `"flow://Get_Order"`                                             | `title.class`           |
-| A web address in one of these values, such as `https://example.com`                                                 | `link`                  |
+| Agent Script                                                                                                            | Scope                   |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Block keywords, logic keywords, `mutable`, `linked`, `escalate`, `end_session`, `say`, `and`, `or`, `not`, and `is`     | `keyword`               |
+| Block names, such as `Order_Management` in `subagent Order_Management:`                                                 | `title`                 |
+| Property keys, and input names after `with`, also in quotes, such as `"Input:email"`                                    | `attr`                  |
+| Types                                                                                                                   | `type`                  |
+| `@variables`, `@actions`, and other resource namespaces                                                                 | `built_in`              |
+| `.order_id` and other names after a dot, and placeholders such as `<value1>`                                            | `variable`              |
+| Named arguments in a function call, such as `sep`                                                                       | `attr`                  |
+| Strings, prompt instructions, and multiline strings                                                                     | `string`                |
+| `{!...}` expressions                                                                                                    | `subst`                 |
+| Symbol operators, such as `==`, `=`, and `+`, `->`, the `\|` that starts a prompt, and the `( )` that group a condition | `operator`              |
+| The `( )` of a function call                                                                                            | `punctuation`           |
+| `True`, `False`, `None`, and `empty`                                                                                    | `literal`               |
+| Numbers, dates, and date and time values                                                                                | `number`                |
+| `#` comments                                                                                                            | `comment`               |
+| `...`                                                                                                                   | `symbol`                |
+| Function names before `(`, such as `concat`, `len`, and `json_path`                                                     | `title.function.invoke` |
+| The name after `@utils.`, such as `setVariables`                                                                        | `keyword`               |
+| The name after `@system_variables.`, such as `.user_input`                                                              | `built_in`              |
+| `-` at the start of a list item                                                                                         | `bullet`                |
+| The scheme in a `target:` or `model:` value, such as `flow://`                                                          | `built_in`              |
+| The name after that scheme, such as `Get_Order` in `"flow://Get_Order"`                                                 | `title.class`           |
+| A web address in one of these values, such as `https://example.com`                                                     | `link`                  |
 
 ## Work on this repository
 
