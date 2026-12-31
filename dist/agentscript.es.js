@@ -70,9 +70,19 @@ function agentscript(hljs) {
 	// so a long run takes quadratic time.
 	const COMMENT = hljs.COMMENT(/#/, /$/, { contains: [{ match: / +(?= )/, relevance: 0 }], relevance: 0 });
 
+	// `12`, `1.5`, and `.5`. A `.` after a name, `)`, `]`, or `}` is not the
+	// start of a number.
 	const NUMBER = {
 		scope: 'number',
-		match: /\b\d+(?:\.\d+)?\b/,
+		match: /(?:\b\d+(?:\.\d+)?|(?<![\w\])}.])\.\d+)\b/,
+		relevance: 0
+	};
+
+	// `2025-09-04` and `2025-09-04T12:01:59.123Z`: a date or a date and time is
+	// 1 value, so it has the same scope as a number.
+	const DATETIME = {
+		scope: 'number',
+		match: /\b\d{4}-\d{2}-\d{2}(?:T\d{1,2}(?::\d{2}){0,2}(?:\.\d+)?Z?)?\b/,
 		relevance: 0
 	};
 
@@ -136,7 +146,7 @@ function agentscript(hljs) {
 	// and its colon. Without that context, other languages that use `->`
 	// (Erlang, for example) would be detected as Agent Script.
 	const LOGIC_ARROW = {
-		scope: 'punctuation',
+		scope: 'operator',
 		match: /(?=->)(?<=:[ \t]*)->/,
 		relevance: 2
 	};
@@ -237,6 +247,7 @@ function agentscript(hljs) {
 		PROPERTY,
 		FUNCTION_CALL,
 		NAMED_ARGUMENT,
+		DATETIME,
 		NUMBER,
 		IS_NOT,
 		OPERATOR,
@@ -355,6 +366,12 @@ function agentscript(hljs) {
 		return -1;
 	}
 
+	// The `|` that starts a prompt or a multiline string
+	const PIPE = {
+		scope: 'operator',
+		match: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/)
+	};
+
 	// Prompt instructions and multiline strings start with `|`:
 	//
 	//     | Greet the user.            (a prompt line)
@@ -370,11 +387,11 @@ function agentscript(hljs) {
 	// that is not deeper than the `|` line is a comment only when the prompt does
 	// not continue after it.
 	//
-	// The mode has no scope, so that `|` is only `punctuation`, the same as `->`.
+	// The mode has no scope, so that `|` has only the scope of the PIPE rule.
 	// The text inside it is 1 `string`, from its first character to its last line.
 	const PROMPT = {
-		begin: regex.concat(/(?=\|)(?<=^[ \t]*|:[ \t]*)/, /\|/),
-		beginScope: 'punctuation',
+		begin: PIPE.match,
+		beginScope: PIPE.scope,
 		// A newline and the indentation of the next non-blank line, or the
 		// last newline of the input. The end must not be zero width: a
 		// zero-width end that is ignored stops the scan from moving forward.

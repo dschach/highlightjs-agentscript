@@ -1,5 +1,5 @@
 <span class="hljs-attr">reasoning</span>:
-    <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
+    <span class="hljs-attr">instructions</span>: <span class="hljs-operator">-&gt;</span>
         <span class="hljs-comment"># Logic instructions</span>
         <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.num_turns</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.num_turns</span> <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
         <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.tracking_number</span> <span class="hljs-keyword">is not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.tracking_number</span> <span class="hljs-operator">!=</span> <span class="hljs-string">&quot;&quot;</span>:
@@ -17,12 +17,12 @@
             <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.name</span> <span class="hljs-operator">=</span> <span class="hljs-title function_ invoke__">json_path</span><span class="hljs-punctuation">(</span><span class="hljs-built_in">@variables</span><span class="hljs-variable">.all_accounts</span>, <span class="hljs-string">&quot;$[2].data.Name&quot;</span><span class="hljs-punctuation">)</span>
             <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.fourth</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.all_accounts</span>[<span class="hljs-number">3</span>]<span class="hljs-variable">.data</span><span class="hljs-variable">.Name</span>
 
-    <span class="hljs-attr">after_reasoning</span>:<span class="hljs-punctuation">-&gt;</span>
+    <span class="hljs-attr">after_reasoning</span>:<span class="hljs-operator">-&gt;</span>
         <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.case_type</span> <span class="hljs-operator">==</span> <span class="hljs-string">&quot;urgent&quot;</span>:
             <span class="hljs-keyword">transition</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">@subagent</span><span class="hljs-variable">.case_creation</span>
 
 <span class="hljs-keyword">subagent</span> <span class="hljs-title">patient_intake</span>:
     <span class="hljs-attr">reasoning</span>:
-        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
+        <span class="hljs-attr">instructions</span>: <span class="hljs-operator">-&gt;</span>
             <span class="hljs-keyword">ask for</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.patient_city</span>
-                <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">|</span><span class="hljs-string">Please provide your town or city.</span>
+                <span class="hljs-attr">instructions</span>: <span class="hljs-operator">|</span><span class="hljs-string">Please provide your town or city.</span>
