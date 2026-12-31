@@ -25,12 +25,31 @@ export default function agentscript(hljs) {
 	// properties (for example `system:` in a subagent, or `language:` in
 	// `modality voice:`), so they are block keywords only in column 0.
 	// `connection` is also in NAMED_BLOCKS, as in `connection messaging:`.
-	const TOP_LEVEL_BLOCKS = ['system', 'config', 'access', 'context', 'variables', 'connection', 'knowledge', 'language', 'model_config', 'processors'];
+	const TOP_LEVEL_BLOCKS = [
+		'system',
+		'config',
+		'access',
+		'context',
+		'variables',
+		'connection',
+		'knowledge',
+		'language',
+		'model_config',
+		'processors',
+		'mcp_servers',
+		'live',
+		'skill_definitions'
+	];
 
 	// These blocks can have a name, as in `workflow Refund:`, or no name, as in
 	// `trigger:`. CI files in YAML also start with `trigger:` or `workflow:`, so
 	// the form with no name adds no relevance.
 	const OPTIONAL_NAME_BLOCKS = ['orchestrator', 'workflow', 'trigger'];
+
+	// Top-level blocks with names that are also common in YAML files, so they add
+	// no relevance. `actions:` is a nested key in a subagent, so it is a block
+	// keyword only in column 0.
+	const COMMON_NAME_BLOCKS = ['actions', 'workflows', 'bundles'];
 
 	// Variable, input, and output types.
 	const TYPES = ['string', 'number', 'boolean', 'object', 'date', 'datetime', 'time', 'timestamp', 'currency', 'integer', 'long', 'id'];
@@ -39,7 +58,9 @@ export default function agentscript(hljs) {
 		$pattern: /\b[A-Za-z_]+\b/,
 		// The last 4 are the word operators from the Agent Script operator
 		// reference. IS_NOT matches `is not` as 1 keyword.
-		keyword: ['if', 'else', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate', 'and', 'or', 'not', 'is'],
+		// Agent Script does not support `elif` now. It is here in case Salesforce
+		// adds it, with no relevance, because it is a Python keyword.
+		keyword: ['if', 'else', 'elif|0', 'run', 'set', 'with', 'transition', 'to', 'available', 'when', 'mutable', 'linked', 'escalate', 'end_session', 'and', 'or', 'not', 'is'],
 		literal: ['True', 'False', 'None']
 	};
 
@@ -100,7 +121,7 @@ export default function agentscript(hljs) {
 	// Keywords and word operators, as in `not (...)`, are not functions.
 	const FUNCTION_CALL = {
 		scope: 'title.function.invoke',
-		match: regex.concat(/\b(?!(?:and|or|not|is|if|else|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
+		match: regex.concat(/\b(?!(?:and|or|not|is|if|else|elif|when|to|with|run|set)\b)/, IDENT_RE, /(?=\()/),
 		relevance: 0
 	};
 
@@ -142,6 +163,14 @@ export default function agentscript(hljs) {
 	const ASK_FOR = {
 		scope: 'keyword',
 		match: /\bask[ \t]+for\b/
+	};
+
+	// `say "Goodbye"` sends a fixed message. `say` is a keyword only before a
+	// string. Perl and Ruby have the same statement, so it adds no relevance.
+	const SAY = {
+		scope: 'keyword',
+		match: /\bsay(?=[ \t]*")/,
+		relevance: 0
 	};
 
 	// `with order_id = ...`: the name is an action input. It is the same name
@@ -416,10 +445,27 @@ export default function agentscript(hljs) {
 		relevance: 2
 	};
 
-	// `orchestrator:`, `workflow:`, and `trigger:`, with no name
-	const OPTIONAL_NAME_BLOCK = {
+	// `orchestrator:`, `workflow:`, and `trigger:`, with no name, and `actions:`,
+	// `workflows:`, and `bundles:`
+	const NO_RELEVANCE_BLOCK = {
 		scope: 'keyword',
-		match: regex.concat(/^/, regex.either(...OPTIONAL_NAME_BLOCKS), /(?=[ \t]*:)/),
+		match: regex.concat(/^/, regex.either(...OPTIONAL_NAME_BLOCKS, ...COMMON_NAME_BLOCKS), /(?=[ \t]*:)/),
+		relevance: 0
+	};
+
+	// `step greet: ->` in a workflow
+	const STEP = {
+		...NAMED_BLOCK,
+		match: [LINE_START, /step/, /[ \t]+/, IDENT_RE, /(?=[ \t]*:)/],
+		relevance: 0
+	};
+
+	// `render: @response_formats.order_card` and `show_and_return: True` are
+	// statements in the official parser. An action can have the name `render`, as
+	// in `render: @actions.render`, so the rule reads the namespace after it.
+	const RENDER_RULE = {
+		scope: 'keyword',
+		match: regex.concat(LINE_START, /(?:render(?=[ \t]*:[ \t]*@(?:response_formats|connection)\.)|show_and_return(?=[ \t]*:))/),
 		relevance: 0
 	};
 
@@ -461,14 +507,22 @@ export default function agentscript(hljs) {
 		relevance: 0
 	};
 
-	// `mutable list[string]`, `linked string`, `query: string`
+	// `empty` is a value or the body of a block: `inputs: empty`. It is the only
+	// text after the colon, or the only text on its line.
+	const EMPTY = {
+		scope: 'literal',
+		match: /(?=e)(?<=(?:^|:)[ \t]*)empty(?=[ \t]*(?:#|$))/,
+		relevance: 0
+	};
+
+	// `mutable list[string]`, `linked string`, `query: string`, and `type: list`
 	// A type name is a type only right after a key and its colon, so that
 	// keys such as `id:`, `type:`, and `date:` stay keys.
 	const TYPE = {
 		scope: 'type',
 		match: regex.concat(
 			/(?=[a-z])(?<=:[ \t]*(?:(?:mutable|linked)[ \t]+)?)/,
-			regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), regex.concat(regex.either(...TYPES), /\b/))
+			regex.either(regex.concat(/list\[/, regex.either(...TYPES), /\]/), /list\b(?!\[)/, regex.concat(regex.either(...TYPES), /\b/))
 		),
 		relevance: 0
 	};
@@ -490,14 +544,18 @@ export default function agentscript(hljs) {
 			AGENT_BLOCK,
 			NAMED_BLOCK,
 			TOP_LEVEL_BLOCK,
-			OPTIONAL_NAME_BLOCK,
+			NO_RELEVANCE_BLOCK,
+			STEP,
+			RENDER_RULE,
 			LIST_BULLET,
 			AGENT_KEY,
 			KEY,
 			DECLARATION,
+			EMPTY,
 			TYPE,
 			LOGIC_ARROW,
 			ASK_FOR,
+			SAY,
 			WITH_PARAM,
 			WITH_QUOTED_PARAM,
 			...EXPRESSION

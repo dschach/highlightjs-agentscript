@@ -19,11 +19,11 @@
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">location</span><span class="hljs-operator">=</span><span class="hljs-symbol">...</span>
 
                 <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.messaging</span>
-                    <span class="hljs-attr">render</span>: <span class="hljs-built_in">@response_formats</span><span class="hljs-variable">.messaging_rich_link</span>
+                    <span class="hljs-keyword">render</span>: <span class="hljs-built_in">@response_formats</span><span class="hljs-variable">.messaging_rich_link</span>
 
                 <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.customer_web_client</span>
-                    <span class="hljs-attr">render</span>: <span class="hljs-built_in">@connection</span><span class="hljs-variable">.customer_web_client</span><span class="hljs-variable">.response_formats</span><span class="hljs-variable">.es_type_message</span>
-                        <span class="hljs-attr">show_and_return</span>: <span class="hljs-literal">True</span>
+                    <span class="hljs-keyword">render</span>: <span class="hljs-built_in">@connection</span><span class="hljs-variable">.customer_web_client</span><span class="hljs-variable">.response_formats</span><span class="hljs-variable">.es_type_message</span>
+                        <span class="hljs-keyword">show_and_return</span>: <span class="hljs-literal">True</span>
             <span class="hljs-attr">chained</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.GetOrder</span>
                 <span class="hljs-keyword">with</span> <span class="hljs-attr">orderNumber</span> <span class="hljs-operator">=</span> <span class="hljs-symbol">...</span>
                 <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.orderDetails</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@outputs</span><span class="hljs-variable">.orderDetails</span>

@@ -14,7 +14,7 @@
     <span class="hljs-attr">contact_id</span>: <span class="hljs-keyword">linked</span> <span class="hljs-type">string</span>
         <span class="hljs-attr">source</span>: <span class="hljs-built_in">@MessagingEndUser</span><span class="hljs-variable">.ContactId</span>
 
-<span class="hljs-attr">actions</span>:
+<span class="hljs-keyword">actions</span>:
     <span class="hljs-attr">lookup_order</span>:
         <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Get an order.&quot;</span>
         <span class="hljs-attr">inputs</span>:
