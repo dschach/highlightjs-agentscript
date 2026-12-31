@@ -6,8 +6,11 @@ variables:
   east: mutable datetime = 2025-09-04T12:01:59+10:00
   west: mutable datetime = 2025-09-04T12:01-05:00
   ratio: mutable number = .5
+  whole: mutable number = 5.
+  steps: mutable list[number] = [1., 2.5, 3.]
 reasoning:
   instructions: ->
     if @variables.seen_at > 2025-01-01 and @variables.ratio < .75:
       set @variables.ratio = (.25 + 1.5) - @variables.list[0].name
-    | The date is {!2025-09-04}.
+      set @variables.whole = max(5., 10.) - 2. * 3 # not 5.
+    | Wait 5. The date is {!2025-09-04}.
