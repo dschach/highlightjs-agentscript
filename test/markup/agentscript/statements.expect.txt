@@ -1,0 +1,87 @@
+<span class="hljs-keyword">variables</span>:
+    <span class="hljs-attr">say</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">string</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;say it&quot;</span>
+    <span class="hljs-attr">end_session_date</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">date</span>
+    <span class="hljs-attr">start_date</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">date</span>
+    <span class="hljs-attr">subagent_list</span>: <span class="hljs-keyword">mutable</span> <span class="hljs-type">list[string]</span>
+
+<span class="hljs-keyword">workflow</span> <span class="hljs-title">Close_Request</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;This step runs when the customer is ready.&quot;</span>
+    <span class="hljs-keyword">step</span> <span class="hljs-title">confirm</span>: <span class="hljs-punctuation">-&gt;</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.end_session_date</span> <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">say</span> <span class="hljs-string">&quot;We close request <span class="hljs-subst">{!<span class="hljs-built_in">@variables</span><span class="hljs-variable">.request_id</span>}</span>. Then we say goodbye, and end_session.&quot;</span>
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">say</span> <span class="hljs-string">&quot;Goodbye&quot;</span>
+            <span class="hljs-keyword">run</span> <span class="hljs-built_in">@actions</span><span class="hljs-variable">.Close_Request</span>
+                <span class="hljs-keyword">with</span> <span class="hljs-attr">say</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;yes&quot;</span>
+                <span class="hljs-keyword">set</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.say</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">@outputs</span><span class="hljs-variable">.end_session</span>
+    <span class="hljs-attr">step</span>: <span class="hljs-string">&quot;a key&quot;</span>
+
+<span class="hljs-keyword">subagent</span> <span class="hljs-title">Goodbye</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Use this to say goodbye, set a date, or end_session.&quot;</span>
+    <span class="hljs-attr">reasoning</span>:
+        <span class="hljs-attr">instructions</span>: <span class="hljs-punctuation">-&gt;</span>
+            <span class="hljs-punctuation">|</span> <span class="hljs-string">If the customer has no more questions, say &quot;Goodbye&quot; and then
+              end_session</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.is_urgent</span>:
+                <span class="hljs-keyword">escalate</span>
+            <span class="hljs-keyword">elif</span> <span class="hljs-built_in">@variables</span><span class="hljs-variable">.is_closed</span> <span class="hljs-keyword">or</span> elif_count <span class="hljs-operator">==</span> <span class="hljs-number">1</span>:
+                <span class="hljs-keyword">run</span> <span class="hljs-built_in">@actions</span><span class="hljs-variable">.elif_report</span>
+            <span class="hljs-keyword">end_session</span> <span class="hljs-comment"># end_session stops the script</span>
+        <span class="hljs-attr">actions</span>:
+            <span class="hljs-attr">say_goodbye</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.say_goodbye</span>
+            <span class="hljs-attr">end_session</span>: <span class="hljs-built_in">@utils</span>.<span class="hljs-keyword">end_session</span>
+
+<span class="hljs-keyword">mcp_servers</span>:
+    <span class="hljs-attr">order_server</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">mcp://</span><span class="hljs-title class_">Orders</span>&quot;</span>
+        <span class="hljs-attr">read_timeout_seconds</span>: <span class="hljs-number">30</span>
+
+<span class="hljs-keyword">live</span>:
+    <span class="hljs-attr">enabled</span>: <span class="hljs-literal">True</span>
+
+<span class="hljs-keyword">skill_definitions</span>:
+    <span class="hljs-attr">order_help</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">skill://</span><span class="hljs-title class_">Order_Help</span>&quot;</span>
+        <span class="hljs-attr">live</span>: <span class="hljs-string">&quot;a nested key&quot;</span>
+        <span class="hljs-attr">elif</span>: <span class="hljs-string">&quot;a nested key&quot;</span>
+
+<span class="hljs-keyword">connection</span> <span class="hljs-title">messaging</span>:
+    <span class="hljs-attr">inputs</span>: <span class="hljs-literal">empty</span>
+    <span class="hljs-attr">response_formats</span>:
+        <span class="hljs-attr">order_card</span>:
+            <span class="hljs-attr">inputs</span>:
+                <span class="hljs-attr">items</span>:
+                    <span class="hljs-attr">type</span>: <span class="hljs-type">list</span>
+                        <span class="hljs-attr">value</span>: <span class="hljs-type">object</span>
+                <span class="hljs-attr">list</span>: <span class="hljs-type">list[string]</span>
+                <span class="hljs-attr">empty</span>: <span class="hljs-type">string</span> <span class="hljs-comment"># an empty list</span>
+        <span class="hljs-attr">plain_card</span>:
+            <span class="hljs-attr">inputs</span>:
+                <span class="hljs-literal">empty</span>
+
+<span class="hljs-keyword">actions</span>:
+    <span class="hljs-attr">show_order</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">flow://</span><span class="hljs-title class_">Show_Order</span>&quot;</span>
+
+<span class="hljs-keyword">workflows</span>:
+    <span class="hljs-attr">refund</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">workflow://</span><span class="hljs-title class_">refund</span>&quot;</span>
+
+<span class="hljs-keyword">bundles</span>:
+    <span class="hljs-attr">outreach</span>:
+        <span class="hljs-attr">target</span>: <span class="hljs-string">&quot;<span class="hljs-built_in">bundle://</span><span class="hljs-title class_">outreach</span>&quot;</span>
+
+<span class="hljs-keyword">subagent</span> <span class="hljs-title">Orders</span>:
+    <span class="hljs-attr">description</span>: <span class="hljs-punctuation">|</span>
+        <span class="hljs-string">Render: @response_formats.order_card is text, and
+        empty</span>
+    <span class="hljs-attr">reasoning</span>:
+        <span class="hljs-attr">actions</span>:
+            <span class="hljs-attr">render</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.render</span>
+            <span class="hljs-attr">show_order</span>: <span class="hljs-built_in">@actions</span><span class="hljs-variable">.show_order</span>
+                <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.messaging</span>
+                    <span class="hljs-keyword">render</span>: <span class="hljs-built_in">@response_formats</span><span class="hljs-variable">.order_card</span>
+                        <span class="hljs-keyword">with</span> <span class="hljs-attr">title</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;Order&quot;</span>
+                        <span class="hljs-keyword">show_and_return</span>: <span class="hljs-literal">True</span>
+                <span class="hljs-keyword">when</span> <span class="hljs-built_in">@connection</span><span class="hljs-variable">.service_email</span>
+                    <span class="hljs-keyword">render</span>: <span class="hljs-built_in">@connection</span><span class="hljs-variable">.service_email</span><span class="hljs-variable">.response_formats</span><span class="hljs-variable">.order_email</span>

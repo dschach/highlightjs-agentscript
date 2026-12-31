@@ -1,0 +1,87 @@
+variables:
+    say: mutable string = "say it"
+    end_session_date: mutable date
+    start_date: mutable date
+    subagent_list: mutable list[string]
+
+workflow Close_Request:
+    description: "This step runs when the customer is ready."
+    step confirm: ->
+        if @variables.end_session_date is None:
+            say "We close request {!@variables.request_id}. Then we say goodbye, and end_session."
+        else:
+            say "Goodbye"
+            run @actions.Close_Request
+                with say="yes"
+                set @variables.say = @outputs.end_session
+    step: "a key"
+
+subagent Goodbye:
+    description: "Use this to say goodbye, set a date, or end_session."
+    reasoning:
+        instructions: ->
+            | If the customer has no more questions, say "Goodbye" and then
+              end_session
+            if @variables.is_urgent:
+                escalate
+            elif @variables.is_closed or elif_count == 1:
+                run @actions.elif_report
+            end_session # end_session stops the script
+        actions:
+            say_goodbye: @actions.say_goodbye
+            end_session: @utils.end_session
+
+mcp_servers:
+    order_server:
+        target: "mcp://Orders"
+        read_timeout_seconds: 30
+
+live:
+    enabled: True
+
+skill_definitions:
+    order_help:
+        target: "skill://Order_Help"
+        live: "a nested key"
+        elif: "a nested key"
+
+connection messaging:
+    inputs: empty
+    response_formats:
+        order_card:
+            inputs:
+                items:
+                    type: list
+                        value: object
+                list: list[string]
+                empty: string # an empty list
+        plain_card:
+            inputs:
+                empty
+
+actions:
+    show_order:
+        target: "flow://Show_Order"
+
+workflows:
+    refund:
+        target: "workflow://refund"
+
+bundles:
+    outreach:
+        target: "bundle://outreach"
+
+subagent Orders:
+    description: |
+        Render: @response_formats.order_card is text, and
+        empty
+    reasoning:
+        actions:
+            render: @actions.render
+            show_order: @actions.show_order
+                when @connection.messaging
+                    render: @response_formats.order_card
+                        with title = "Order"
+                        show_and_return: True
+                when @connection.service_email
+                    render: @connection.service_email.response_formats.order_email
